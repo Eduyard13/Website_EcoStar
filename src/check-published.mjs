@@ -1,18 +1,20 @@
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
+import { join, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { setTimeout } from 'node:timers/promises';
 
 const base = new URL('https://eduyard13.github.io/Website_EcoStar/');
-const dist = new URL('../dist/', import.meta.url);
+const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 
 const files = (await readdir(dist, { recursive: true, withFileTypes: true }))
   .filter((entry) => entry.isFile() && entry.name !== '.nojekyll')
-  .map((entry) => new URL(entry.name, new URL(entry.parentPath + '/', 'file:')))
-  .sort((a, b) => a.href.localeCompare(b.href));
+  .map((entry) => join(entry.parentPath, entry.name))
+  .sort();
 
 async function verify(file) {
-  const relative = file.href.slice(dist.href.length);
-  const route = relative.replace(/(^|\/)index\.html$/, '$1');
+  const relativePath = relative(dist, file).split(sep).map(encodeURIComponent).join('/');
+  const route = relativePath.replace(/(^|\/)index\.html$/, '$1');
   const url = new URL(route, base);
   const expected = await readFile(file);
   let response;
@@ -28,7 +30,7 @@ async function verify(file) {
 async function checkPublishedSite() {
   for (let attempt = 1; ; attempt += 1) {
     try {
-      await verify(new URL('index.html', dist));
+      await verify(join(dist, 'index.html'));
       break;
     } catch (error) {
       if (attempt === 5) throw error;
