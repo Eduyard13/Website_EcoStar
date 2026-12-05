@@ -57,8 +57,9 @@ const homeServices = (c) => `<section class="home-services" id="services" aria-l
     <a class="home-service-card" href="${c.path(route)}" aria-labelledby="home-service-title-${index}" aria-describedby="home-service-detail-${index}">
       <div class="home-service-photo">${c.picture(photo, alt)}</div>
       <div class="home-service-content">
-        <h3 id="home-service-title-${index}">${escape(title)}</h3>
-        <p id="home-service-detail-${index}">${escape(detail)}</p>
+        <h3 id="home-service-title-${index}">${escape(route === 'waste/' ? 'Приём и вывоз отходов' : title)}</h3>
+        <p id="home-service-detail-${index}">${escape(route === 'equipment/' ? 'Экскаваторы, фронтальные погрузчики, бульдозеры и дробильно-сортировочное оборудование.' : detail)}</p>
+        <span class="home-service-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M8 5h11v11"/></svg></span>
       </div>
     </a>`).join('')}</div>
 </section>`;

@@ -35,6 +35,10 @@ assert(serviceSection, 'Нет секции услуг');
 assert.equal((serviceSection.match(/<a class="home-service-card"/g) || []).length, 3);
 assert.equal((serviceSection.match(/<a\b/g) || []).length, 3, 'Лишние ссылки внутри карточек');
 assert(!serviceSection.includes('Подробнее'), 'Осталась отдельная ссылка Подробнее');
+assert.equal((serviceSection.match(/class="home-service-arrow"/g) || []).length, 3);
+assert.match(serviceSection, /id="home-service-title-0">Приём и вывоз отходов<\/h3>/);
+assert.match(serviceSection, /Экскаваторы, фронтальные погрузчики, бульдозеры и дробильно-сортировочное оборудование\./);
+
 for (const [route, image] of [['waste/', '01_camion'], ['gravel/', '02_gravel'], ['equipment/', '03_excavator']]) {
   assert(serviceSection.includes('href="./' + route + '"'));
   assert(serviceSection.includes('images/' + image + '.webp'));
