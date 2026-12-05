@@ -78,6 +78,16 @@ assert.equal([...pages.keys()].filter((route) => /^\/Website_EcoStar\/equipment\
 let checked = 0;
 for (const [route, html] of pages) {
   assert.match(html, /<h1(?:\s|>)/, route);
+  const primaryNav = html.match(/<nav id="primary-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  assert(primaryNav, 'Нет главного меню: ' + route);
+  const primaryItems = [...primaryNav.matchAll(/<a\b[^>]*>([^<]+)<\/a>/g)].map(match => match[1]);
+  assert.deepEqual(primaryItems, ['Услуги', 'О компании', 'Документы', 'Контакты'], route);
+  const expectedActive = route === prefix || /^\/Website_EcoStar\/(?:waste|gravel|equipment)\//.test(route) ? 'Услуги' :
+    ({ [prefix + 'about/']: 'О компании', [prefix + 'documents/']: 'Документы', [prefix + 'contacts/']: 'Контакты' })[route];
+  const activeItems = [...primaryNav.matchAll(/<a\b[^>]*aria-current="page"[^>]*>([^<]+)<\/a>/g)].map(match => match[1]);
+  assert.deepEqual(activeItems, expectedActive ? [expectedActive] : [], route);
+  assert(html.includes('site.css?v=eco-nav-v3'), 'Старая версия CSS: ' + route);
+
   assert(html.includes('id="footer-emerald-style"'), 'Нет встроенных стилей футера');
   const footer = html.match(/<footer class="footer footer-emerald"[\s\S]*?<\/footer>/)?.[0];
   assert(footer, 'Нет обновлённого футера');
