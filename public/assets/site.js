@@ -1,0 +1,129 @@
+const menu = document.querySelector('.menu-toggle');
+const nav = document.querySelector('#primary-nav');
+const mobile = matchMedia('(max-width: 860px)');
+
+function setMenu(open) {
+  menu.hidden = !mobile.matches;
+  nav.hidden = mobile.matches && !open;
+  menu.setAttribute('aria-expanded', String(mobile.matches && open));
+}
+setMenu(false);
+mobile.addEventListener('change', () => setMenu(false));
+menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') === 'false'));
+
+for (const group of document.querySelectorAll('[data-filter-group]')) {
+  const controls = group.querySelector('.filters');
+  controls.hidden = false;
+  controls.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-filter]');
+    if (!button) return;
+    for (const option of controls.children) option.setAttribute('aria-pressed', String(option === button));
+    let visible = 0;
+    for (const card of group.querySelectorAll('[data-category]')) {
+      card.hidden = button.dataset.filter !== 'all' && !card.dataset.category.split(' ').includes(button.dataset.filter);
+      if (!card.hidden) visible += 1;
+    }
+    group.querySelector('.filter-empty').hidden = visible > 0;
+  });
+}
+
+for (const gallery of document.querySelectorAll('[data-gallery]')) {
+  const thumbs = gallery.querySelector('.gallery-thumbs');
+  const main = gallery.querySelector('.gallery-main');
+  thumbs.hidden = false;
+  thumbs.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-photo]');
+    if (!button) return;
+    const photo = button.querySelector('img');
+    main.src = photo.src;
+    main.alt = photo.alt;
+    for (const option of thumbs.children) option.setAttribute('aria-pressed', String(option === button));
+  });
+}
+
+for (const link of document.querySelectorAll('[data-fraction]')) {
+  link.addEventListener('click', () => {
+    document.querySelector('select[name="fraction"]').value = link.dataset.fraction;
+  });
+}
+
+const labels = {
+  name: 'Имя', phone: 'Телефон', email: 'Электронная почта', message: 'Вопрос',
+  topic: 'Направление', waste: 'Вид отходов', volume: 'Объём', address: 'Адрес',
+  transport: 'Нужен ли вывоз', fkko: 'Код ФККО', fraction: 'Фракция',
+  date: 'Желаемые сроки', model: 'Модель', shifts: 'Количество смен',
+};
+for (const form of document.querySelectorAll('.request-form')) {
+  form.querySelector('button').disabled = false;
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const lines = [...new FormData(form)].filter(([, value]) => value.trim()).map(([key, value]) => labels[key] + ': ' + value.trim());
+    const href = 'mailto:' + form.dataset.email + '?subject=' + encodeURIComponent('Заявка для ЭкоСтар') +
+      '&body=' + encodeURIComponent(lines.join('\r\n'));
+    const status = form.querySelector('.form-status');
+    status.textContent = 'Отправьте письмо в почтовом приложении. При необходимости позвоните менеджеру.';
+    status.hidden = false;
+    location.href = href;
+  });
+}
+
+const key = 'ecostar-cookie-choice-v1';
+const banner = document.querySelector('.cookie-banner');
+const settings = document.querySelector('#cookie-settings');
+const optional = document.querySelector('#optional-cookies');
+const widget = document.querySelector('.widget');
+const panel = document.querySelector('#contact-panel');
+const toggle = document.querySelector('.widget-toggle');
+let choice;
+try { choice = localStorage.getItem(key); } catch { choice = null; }
+banner.hidden = choice === 'necessary' || choice === 'all';
+widget.hidden = false;
+
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--cookie-space', banner.hidden ? '0px' : banner.offsetHeight + 'px');
+}).observe(banner);
+
+function setWidget(open) {
+  panel.hidden = !open;
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.setAttribute('aria-label', open ? 'Закрыть панель связи' : 'Открыть панель связи');
+  if (open) panel.querySelector('a').focus();
+  else toggle.focus();
+}
+toggle.addEventListener('click', () => setWidget(panel.hidden));
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || settings.open) return;
+  if (!panel.hidden) setWidget(false);
+  else if (!nav.hidden && mobile.matches) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+
+for (const trigger of document.querySelectorAll('.cookie-open')) {
+  trigger.hidden = false;
+  trigger.addEventListener('click', () => {
+    optional.checked = choice === 'all';
+    settings.showModal();
+  });
+}
+for (const button of document.querySelectorAll('[data-choice]')) {
+  button.addEventListener('click', () => {
+    choice = button.dataset.choice === 'save' ? (optional.checked ? 'all' : 'necessary') : button.dataset.choice;
+    try { localStorage.setItem(key, choice); } catch { /* The choice applies to this page. */ }
+    if (settings.open) settings.close();
+    banner.hidden = true;
+  });
+}
+
+for (const map of document.querySelectorAll('[data-map]')) {
+  map.querySelector('button').addEventListener('click', () => {
+    const frame = document.createElement('iframe');
+    frame.title = 'Яндекс Карта площадки';
+    frame.src = map.dataset.map;
+    const link = document.createElement('a');
+    link.href = frame.src;
+    link.textContent = 'Открыть карту';
+    map.replaceChildren(frame, link);
+  });
+}
