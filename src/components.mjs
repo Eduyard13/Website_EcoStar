@@ -52,7 +52,7 @@ export function components(base, active) {
   const footerDirectionNames = { 'waste/': 'Приём и вывоз отходов', 'gravel/': 'Щебень и отсев' };
   const footer = `<footer class="footer" id="site-footer">
     <div class="footer-top"><div class="wrap footer-grid">
-      <div class="footer-brand"><a class="brand" href="${path('')}" aria-label="ЭкоСтар — главная"><img src="${asset('brand/footer-logo.webp')}" alt="ЭкоСтар" width="1172" height="485" loading="lazy"></a>
+      <div class="footer-brand"><a class="brand" href="${path('')}" aria-label="ЭкоСтар — главная"><img src="${asset('brand/footer-logo-transparent.webp')}" alt="ЭкоСтар" width="1172" height="485" loading="lazy"></a>
         <p>Строительные отходы · Щебень · Спецтехника</p></div>
       <a class="button footer-cta" href="${path(contactRoute)}">Оставить заявку <span aria-hidden="true">→</span></a>
       <div class="footer-columns">
