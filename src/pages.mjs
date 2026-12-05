@@ -80,16 +80,16 @@ const homeCorporate = (c) => `<section class="home-corporate" id="company-docume
 </section>`;
 
 export function home(c) {
-  return `<section class="wrap home-hero" aria-labelledby="home-hero-heading">
+  return `<section class="home-hero" aria-labelledby="home-hero-heading">
     <div class="home-hero-content">
-      <h1 id="home-hero-heading">От отходов —<br>к новым<br>материалам</h1>
+      <h1 id="home-hero-heading">От стройплощадки <span>к новому ресурсу</span></h1>
       <p class="home-hero-intro">Принимаем строительные отходы, производим вторичный щебень и помогаем с техникой</p>
       <p class="home-hero-region"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 4 4 9 7 13 3-4 7-9 7-13a7 7 0 0 0-7-7Zm0 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>${region}</p>
       <a class="button" href="${c.path(request)}">Обсудить проект <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
     </div>
     ${c.picture('05_recycling_equipment', 'Экскаватор и дробильно-сортировочное оборудование', 'home-hero-photo', true)}
   </section>` +
-    homeTrust() + homeServices(c) + homeCorporate(c);
+    `<div class="home-trust-backdrop">${homeTrust()}</div>` + homeServices(c) + homeCorporate(c);
 }
 
 export function waste(c) {

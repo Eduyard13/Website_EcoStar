@@ -22,6 +22,10 @@ async function collect(directory) {
 await collect(root);
 assert(pages.has(prefix), 'Нет главной страницы');
 const homepage = pages.get(prefix);
+assert.match(homepage, /<h1 id="home-hero-heading">От стройплощадки <span>к новому ресурсу<\/span><\/h1>/);
+assert.match(homepage, /<title>От стройплощадки к новому ресурсу — ЭкоСтар<\/title>/);
+assert(!homepage.includes('От отходов —'), 'Старый слоган остался на главной');
+
 assert.match(homepage, /<style id="home-heading-font">[\s\S]*?font-family: Georgia, 'Liberation Serif', 'Times New Roman', serif;[\s\S]*?<\/style>/);
 for (const [route, html] of pages) if (route !== prefix) assert(!html.includes('id="home-heading-font"'), 'Шрифт главной попал на другую страницу');
 
@@ -71,7 +75,7 @@ for (const [route, html] of pages) {
     const footer = html.match(/<footer class="footer footer-emerald"[\s\S]*?<\/footer>/)?.[0];
     assert(footer, 'Нет обновлённого футера');
     assert(!footer.includes('Адреса уточняются'));
-    assert(footer.includes('footer-logo-duotone') && footer.includes('footer-logo-clean.webp'));
+    assert.match(footer, /<img src="[^"]*assets\/brand\/footer-logo-emerald\.webp"/);
     assert.equal((footer.match(/class="footer-messenger-pill messenger-/g) || []).length, 3);
     for (const messenger of ['telegram','whatsapp','max']) assert(footer.includes('messenger-' + messenger));
     for (const contact of ['+7 926 994-59-99','+7 902 840-55-55','info@oooecostar.ru']) assert(footer.includes(contact));

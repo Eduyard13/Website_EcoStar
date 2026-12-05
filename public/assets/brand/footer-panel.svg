@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 370" preserveAspectRatio="none">
+  <defs>
+    <path id="panel" d="M-120-100H505L307 470H-120Z"/>
+    <clipPath id="panel-clip"><use href="#panel"/></clipPath>
+    <linearGradient id="base" x2="1" y2="1">
+      <stop stop-color="#034d38"/>
+      <stop offset=".52" stop-color="#022f24"/>
+      <stop offset="1" stop-color="#045641"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="1" y1="0" x2=".66" y2="1">
+      <stop stop-color="#6fffdc"/>
+      <stop offset=".57" stop-color="#2ff3c4"/>
+      <stop offset="1" stop-color="#cafdf0"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#5effd4" stop-opacity=".85"/>
+      <stop offset=".28" stop-color="#09e9ad" stop-opacity=".53"/>
+      <stop offset="1" stop-color="#07d99b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="beam">
+      <stop stop-color="#d0fff2" stop-opacity=".94"/>
+      <stop offset=".25" stop-color="#5dffd7" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#10deac" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="edge-glow" x="-.1" y="-.2" width="1.25" height="1.4" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#panel-clip)">
+    <use href="#panel" fill="url(#base)"/>
+    <ellipse cx="119" cy="68" rx="157" ry="56" fill="url(#glow)" transform="rotate(-36 119 68)"/>
+    <ellipse cx="119" cy="68" rx="86" ry="10" fill="url(#beam)" transform="rotate(-36 119 68)"/>
+    <ellipse cx="305" cy="368" rx="156" ry="46" fill="url(#glow)"/>
+    <ellipse cx="338" cy="367" rx="100" ry="15" fill="url(#beam)" opacity=".72"/>
+    <use href="#panel" fill="none" stroke="#1bffc2" stroke-width="24" opacity=".65" filter="url(#edge-glow)"/>
+  </g>
+  <use href="#panel" fill="none" stroke="url(#rim)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+</svg>
