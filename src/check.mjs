@@ -28,6 +28,19 @@ assert.equal((homepage.match(/class="trust-v2-card"/g) || []).length, 4);
 assert.equal((homepage.match(/class="trust-v2-icon" aria-hidden="true"><svg width="48" height="48"/g) || []).length, 4);
 for (const [route, html] of pages) if (route !== prefix) assert(!html.includes('id="home-trust-style"'), 'Стили преимуществ попали на другую страницу');
 
+
+assert.match(homepage, /<style id="home-services-style">[\s\S]*?\.home-services-grid[\s\S]*?<\/style>/, 'Нет встроенных стилей услуг');
+const serviceSection = homepage.match(/<section class="home-services"[\s\S]*?<\/section>/)?.[0];
+assert(serviceSection, 'Нет секции услуг');
+assert.equal((serviceSection.match(/<a class="home-service-card"/g) || []).length, 3);
+assert.equal((serviceSection.match(/<a\b/g) || []).length, 3, 'Лишние ссылки внутри карточек');
+assert(!serviceSection.includes('Подробнее'), 'Осталась отдельная ссылка Подробнее');
+for (const [route, image] of [['waste/', '01_camion'], ['gravel/', '02_gravel'], ['equipment/', '03_excavator']]) {
+  assert(serviceSection.includes('href="./' + route + '"'));
+  assert(serviceSection.includes('images/' + image + '.webp'));
+}
+for (const [route, html] of pages) if (route !== prefix) assert(!html.includes('id="home-services-style"'), 'Стили услуг попали на другую страницу');
+
 assert(pages.has(prefix + '404.html'), 'Нет страницы 404');
 assert.equal([...pages.keys()].filter((route) => /^\/Website_EcoStar\/equipment\/[^/]+\/$/.test(route)).length, 6);
 let checked = 0;

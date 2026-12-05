@@ -1,3 +1,4 @@
+import { homeServicesCss } from './home-services-style.mjs';
 import { homeTrustCss } from './home-trust-style.mjs';
 import { business, menu, services } from './data.mjs';
 
@@ -93,6 +94,7 @@ export function components(base, active) {
 <link rel="apple-touch-icon" href="${asset('brand/apple-touch-icon.png')}">
 <link rel="stylesheet" href="${asset('site.css')}"><script src="${asset('site.js')}" defer></script>
 ${body.includes('class="trust-v2"') ? `<style id="home-trust-style">${homeTrustCss}</style>` : ''}
+${body.includes('class="home-services"') ? `<style id="home-services-style">${homeServicesCss}</style>` : ''}
 ${assets.map((name) => `<link rel="stylesheet" href="${asset(name + '.css')}"><script src="${asset(name + '.js')}" defer></script>`).join('')}
 </head><body>${header}<main id="main">${body}</main>${footer}${overlays}</body></html>`;
   return { path, asset, link, button, picture, contacts, form, cta, cards, layout };

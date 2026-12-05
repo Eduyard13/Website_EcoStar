@@ -51,6 +51,18 @@ const homeTrust = () => `<section class="trust-v2" aria-labelledby="home-trust-h
       </li>`).join('')}</ul>
   </div></section>`;
 
+const homeServices = (c) => `<section class="home-services" id="services" aria-labelledby="home-services-heading">
+  <h2 id="home-services-heading">Услуги <span>и материалы</span></h2>
+  <div class="home-services-grid">${services.map(([route, title, detail, photo, alt], index) => `
+    <a class="home-service-card" href="${c.path(route)}" aria-labelledby="home-service-title-${index}" aria-describedby="home-service-detail-${index}">
+      <div class="home-service-photo">${c.picture(photo, alt)}</div>
+      <div class="home-service-content">
+        <h3 id="home-service-title-${index}">${escape(title)}</h3>
+        <p id="home-service-detail-${index}">${escape(detail)}</p>
+      </div>
+    </a>`).join('')}</div>
+</section>`;
+
 export function home(c) {
   return `<section class="wrap home-hero" aria-labelledby="home-hero-heading">
     <div class="home-hero-content">
@@ -61,7 +73,7 @@ export function home(c) {
     </div>
     ${c.picture('05_recycling_equipment', 'Экскаватор и дробильно-сортировочное оборудование', 'home-hero-photo', true)}
   </section>` +
-    homeTrust() + wrap(section('Услуги и материалы', c.cards(), 'services') +
+    homeTrust() + homeServices(c) + wrap(
       `<div class="grid two pale"><article><h2>О компании</h2><p>Принимаем строительные отходы и обрабатываем материалы для повторного применения.</p>${c.link('about/', 'Подробнее о компании ↗', 'more')}</article>
       <article><h2>Документы</h2><p>Перечни, договоры и формы заявок для работы с ЭкоСтар.</p>${c.link('documents/', 'Смотреть документы ↗', 'more')}</article></div>` + c.cta('Обсудим ваш объект'));
 }
