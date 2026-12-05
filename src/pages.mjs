@@ -12,8 +12,8 @@ const filter = (categories, label) => `<div class="filters" aria-label="${label}
   `<button type="button" data-filter="${id}" aria-pressed="false">${name}</button>`).join('')}
 </div><p class="filter-empty" hidden>В этой категории пока нет карточек.</p>`;
 
-function hero(c, title, detail, photo, alt, actions = '', home = false) {
-  return `<section class="hero ${home ? 'hero-home' : ''}"><div class="wrap hero-grid">
+function hero(c, title, detail, photo, alt, actions = '') {
+  return `<section class="hero"><div class="wrap hero-grid">
     <div class="hero-content">${actions ? `<p class="region">${region}</p>` : ''}<h1>${title}</h1>
     <p class="intro">${detail}</p>${actions ? `<div class="actions">${actions}</div>` : ''}</div>
     ${c.picture(photo, alt, 'hero-photo', true)}</div></section>`;
@@ -28,9 +28,15 @@ const sharedBenefits = [
 const wrap = (body) => `<div class="wrap">${body}</div>`;
 
 export function home(c) {
-  return hero(c, 'Строительные отходы —<br>в переработку', 'Приём и вывоз отходов, продажа щебня и аренда спецтехники.',
-    '05_recycling_equipment', 'Экскаватор и дробильно-сортировочное оборудование',
-    c.button('#services', 'Смотреть услуги') + c.link(request, 'Обсудить задачу ↗', 'outline'), true) +
+  return `<section class="wrap home-hero" aria-labelledby="home-hero-heading">
+    <div class="home-hero-content">
+      <h1 id="home-hero-heading">От отходов —<br>к новым<br>материалам</h1>
+      <p class="home-hero-intro">Принимаем строительные отходы, производим вторичный щебень и помогаем с техникой</p>
+      <p class="home-hero-region"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 4 4 9 7 13 3-4 7-9 7-13a7 7 0 0 0-7-7Zm0 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>${region}</p>
+      <a class="button" href="${c.path(request)}">Обсудить проект <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+    </div>
+    ${c.picture('05_recycling_equipment', 'Экскаватор и дробильно-сортировочное оборудование', 'home-hero-photo', true)}
+  </section>` +
     wrap(benefits(sharedBenefits) + section('Услуги и материалы', c.cards(), 'services') +
       `<div class="grid two pale"><article><h2>О компании</h2><p>Принимаем строительные отходы и обрабатываем материалы для повторного применения.</p>${c.link('about/', 'Подробнее о компании ↗', 'more')}</article>
       <article><h2>Документы</h2><p>Перечни, договоры и формы заявок для работы с ЭкоСтар.</p>${c.link('documents/', 'Смотреть документы ↗', 'more')}</article></div>` + c.cta('Обсудим ваш объект'));

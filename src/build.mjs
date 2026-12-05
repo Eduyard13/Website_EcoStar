@@ -12,7 +12,7 @@ await cp(new URL('../public/', import.meta.url), output, { recursive: true });
 await writeFile(new URL('.nojekyll', output), '');
 
 const routes = [
-  ['', '', 'Строительные отходы — в переработку', pages.home],
+  ['', '', 'От отходов — к новым материалам', pages.home],
   ['waste/', '', 'Приём и вывоз отходов и грунта', pages.waste],
   ['gravel/', '', 'Вторичный щебень с доставкой', pages.gravel],
   ['equipment/', '', 'Аренда спецтехники', (c) => catalog(c, equipment), ['rental']],
