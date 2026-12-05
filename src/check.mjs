@@ -48,6 +48,8 @@ assert(corporate, 'Нет корпоративной навигации');
 assert.equal((corporate.match(/<a class="corporate-card /g) || []).length, 2);
 assert.equal((corporate.match(/<a\b/g) || []).length, 2);
 assert(corporate.includes('href="./about/"') && corporate.includes('href="./documents/"'));
+assert.equal((corporate.match(/class="corporate-arrow"/g) || []).length, 2);
+assert(!corporate.includes('corporate-visual') && !corporate.includes('ЭКОСТАР /'), 'Остались удалённые иллюстрации или маркировка');
 assert(!homepage.includes('Обсудим ваш объект'), 'Дублирующий CTA остался');
 assert(homepage.includes('class="button footer-cta"'), 'CTA футера отсутствует');
 for (const [route, html] of pages) if (route !== prefix) assert(!html.includes('id="home-corporate-style"'));

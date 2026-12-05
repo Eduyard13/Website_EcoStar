@@ -65,25 +65,13 @@ const homeServices = (c) => `<section class="home-services" id="services" aria-l
 
 const homeCorporate = (c) => `<section class="home-corporate" id="company-documents" aria-label="О компании и документы">
   <a class="corporate-card corporate-about" href="${c.path('about/')}" aria-labelledby="corporate-about-title" aria-describedby="corporate-about-detail">
-    <div class="corporate-top"><span>ЭКОСТАР / 01</span><span class="corporate-arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M8 5h11v11"/></svg></span></div>
-    <div class="corporate-visual" aria-hidden="true"><svg width="440" height="145" viewBox="0 0 440 145" fill="none">
-      <g stroke="#86b997" stroke-width=".8" opacity=".3"><path d="M4 140 140 4M54 140 190 4M104 140 240 4M154 140 290 4M204 140 340 4M254 140 390 4M304 140 440 4M354 140 490 4M0 112h440M0 78h440M0 44h440"/></g>
-      <g class="corporate-art" stroke="#9bcfa9" stroke-width="1.35" stroke-linejoin="round"><path d="M123 130V60l91-46 93 46v70M123 60l91 46 93-46M214 106v24M149 130V88l36 18v24M240 130v-24l39-20v44M107 130h244M307 60l44-23v93M329 49V22l22-12v27M214 14V3M130 67l84 42 86-42" opacity=".95"/><path d="M142 49l91-45M166 38l94 46M190 26l94 46M123 78l91 46 93-46M320 84l20-10v20l-20 10Z" opacity=".55"/><g fill="#c6ec91" stroke="none"><circle cx="214" cy="14" r="3.5"/><circle cx="123" cy="60" r="3.5"/><circle cx="307" cy="60" r="3.5"/><circle cx="214" cy="106" r="2.8"/></g></g>
-      <text x="5" y="23" fill="#b9d8c0" font-size="10" letter-spacing="2">ИНФРАСТРУКТУРА</text>
-    </svg></div>
+    <span class="corporate-arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M8 5h11v11"/></svg></span>
     <h2 id="corporate-about-title">О компании</h2>
     <p id="corporate-about-detail">Наш опыт, собственная инфраструктура и подход к переработке строительных отходов.</p>
     <div class="corporate-bottom">10+ лет на рынке</div>
   </a>
   <a class="corporate-card corporate-docs" href="${c.path('documents/')}" aria-labelledby="corporate-docs-title" aria-describedby="corporate-docs-detail">
-    <div class="corporate-top"><span>ЭКОСТАР / 02</span><span class="corporate-arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M8 5h11v11"/></svg></span></div>
-    <div class="corporate-visual" aria-hidden="true"><svg width="440" height="145" viewBox="0 0 440 145" fill="none">
-      <defs><linearGradient id="corp-paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dcefe1"/></linearGradient><linearGradient id="corp-check" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#409555"/><stop offset="1" stop-color="#1b6338"/></linearGradient></defs>
-      <ellipse cx="227" cy="131" rx="117" ry="10" fill="#91b49b" opacity=".13"/>
-      <g class="corporate-art"><g transform="translate(207 13) rotate(12 55 55)"><rect width="110" height="110" rx="10" fill="#c4ddc9" stroke="#b3d2bc"/><path d="M18 25h75M18 41h75M18 57h56" stroke="#98b9a2" stroke-width="2.5" stroke-linecap="round"/></g>
-      <g transform="translate(145 7) rotate(-8 55 60)"><rect x="3" y="5" width="112" height="122" rx="10" fill="#bfd6c3" opacity=".4"/><rect width="112" height="122" rx="10" fill="url(#corp-paper)" stroke="#b5d3b9"/><path d="M17 19h42" stroke="#35794c" stroke-width="5" stroke-linecap="round"/><path d="M17 38h78M17 52h78M17 66h78M17 80h58" stroke="#a1bda6" stroke-width="3" stroke-linecap="round"/><path d="M18 105l14-10 9 6 13-8" stroke="#568962" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
-      <circle cx="276" cy="108" r="26" fill="#d2e8d5"/><circle cx="276" cy="105" r="24" fill="url(#corp-check)"/><path d="m265 105 8 8 14-16" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
-    </svg></div>
+    <span class="corporate-arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M8 5h11v11"/></svg></span>
     <h2 id="corporate-docs-title">Документы</h2>
     <p id="corporate-docs-detail">Перечни, договоры и формы заявок для работы с компанией ЭКОСТАР.</p>
     <div class="corporate-bottom"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-5 8-8 9-3-1-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg>Официальное сотрудничество</div>
