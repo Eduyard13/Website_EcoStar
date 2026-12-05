@@ -28,26 +28,26 @@ const sharedBenefits = [
 const wrap = (body) => `<div class="wrap">${body}</div>`;
 
 const homeTrustIcons = [
-  '<rect x="5" y="7" width="22" height="21" rx="3"/><path d="M5 13h22M10 4v6M22 4v6M11 18h1m4 0h1m4 0h1m-11 5h1m4 0h1m4 0h1"/>',
-  '<path d="M3 27h26M5 27V14l11-7 11 7v13M12 27v-9h8v9M21 10V4h5v9M8 15v4m16-4v4"/>',
-  '<path d="M3 7h17l-2 12H6L3 7Zm17 6h5l4 5v5h-3M7 23H5v-4m9 4h7"/><circle cx="11" cy="24" r="3"/><circle cx="24" cy="24" r="3"/>',
-  '<path d="M8 3h12l7 7v19H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm12 0v7h7M10 14h12M10 19h8m-8 6 3-3 3 2 3-2"/>',
+  '<rect x="4" y="7" width="24" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 7h18a3 3 0 0 1 3 3v4H4v-4a3 3 0 0 1 3-3Z"/><path d="M10 4v6M22 4v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="10" cy="18" r="1.2"/><circle cx="16" cy="18" r="1.2"/><circle cx="22" cy="18" r="1.2"/><circle cx="10" cy="23" r="1.2"/><circle cx="16" cy="23" r="1.2"/><circle cx="22" cy="23" r="1.2"/>',
+  '<path d="M2 28V18l4-3v13H2Zm5 0V15l9-6 10 6v13h-4V18l-6-4-6 4v10H7Zm6 0v-8h6v8h-2v-6h-2v6h-2ZM20 5V2l7 5v8l-3-2V8l-4-3Zm7 12 3 2v9h-3Z"/>',
+  '<path d="M2 8h19l-3 10H5L2 8Zm18 5h5l5 6v6h-3a4.5 4.5 0 0 0-9 0h-4a4.5 4.5 0 0 0-9 0H3v-4h16l1-8Zm2 2-1 5h6l-4-5h-1Z" fill-rule="evenodd"/><circle cx="9.5" cy="25" r="3.3"/><circle cx="22.5" cy="25" r="3.3"/>',
+  '<path d="M7 3h12l7 7v19H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm12 0v7h7M10 14h11m-11 5h9m-9 6 3-3 3 2 4-2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
 ];
 const homeTrustItems = [
-  ['<span class="home-trust-number">10+</span> лет', 'Опыт работы в сфере приёма, вывоза и переработки строительных отходов', 'Опыт на рынке'],
-  ['Собственная площадка', 'Приём, обработка и размещение материалов на собственной инфраструктуре', 'Москва и МО'],
+  ['<span class="trust-v2-number">10+</span> лет', 'Опыт работы в сфере приёма, вывоза и переработки строительных отходов', 'Опыт на рынке'],
+  ['Собственная<br>площадка', 'Приём, обработка и размещение материалов на собственной инфраструктуре', 'Москва и МО'],
   ['Своя техника', 'Собственный парк техники для вывоза, дробления и сортировки материалов', 'Собственный автопарк'],
-  ['Работаем по договору', 'Официальное сопровождение и соответствие требованиям отраслевых систем', 'АИС «ОССиГ» · «Тринити»'],
+  ['Работаем<br>по договору', 'Официальное сопровождение и соответствие требованиям отраслевых систем', 'АИС «ОССиГ» · «Тринити»'],
 ];
-const homeTrust = () => `<section class="home-trust wrap" aria-labelledby="home-trust-heading">
-  <div class="home-trust-inner">
-    <p class="home-trust-kicker">Преимущества</p>
-    <h2 id="home-trust-heading">Почему ЭкоСтар выбирают <span>в Москве и Московской области</span></h2>
-    <ul class="home-trust-grid">${homeTrustItems.map(([title, detail, note], i) => `
-      <li class="home-trust-card">
-        <div class="home-trust-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${homeTrustIcons[i]}</svg></div>
+const homeTrust = () => `<section class="trust-v2" aria-labelledby="home-trust-heading">
+  <div class="trust-v2-inner">
+    <p class="trust-v2-kicker">Преимущества</p>
+    <h2 id="home-trust-heading">Почему ЭКОСТАР выбирают <span>в Москве и Московской области</span></h2>
+    <ul class="trust-v2-grid">${homeTrustItems.map(([title, detail, note], i) => `
+      <li class="trust-v2-card">
+        <div class="trust-v2-icon" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">${homeTrustIcons[i]}</svg></div>
         <h3>${title}</h3><p>${detail}</p>
-        <span class="home-trust-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></svg>${note}</span>
+        <span class="trust-v2-note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></svg><span>${note}</span></span>
       </li>`).join('')}</ul>
   </div></section>`;
 

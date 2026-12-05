@@ -21,6 +21,13 @@ async function collect(directory) {
 
 await collect(root);
 assert(pages.has(prefix), 'Нет главной страницы');
+const homepage = pages.get(prefix);
+assert.match(homepage, /<style id="home-trust-style">[\s\S]*?\.trust-v2-grid[\s\S]*?<\/style>/, 'Нет встроенных стилей преимуществ');
+assert.match(homepage, /Почему ЭКОСТАР выбирают <span>в Москве и Московской области<\/span>/);
+assert.equal((homepage.match(/class="trust-v2-card"/g) || []).length, 4);
+assert.equal((homepage.match(/class="trust-v2-icon" aria-hidden="true"><svg width="48" height="48"/g) || []).length, 4);
+for (const [route, html] of pages) if (route !== prefix) assert(!html.includes('id="home-trust-style"'), 'Стили преимуществ попали на другую страницу');
+
 assert(pages.has(prefix + '404.html'), 'Нет страницы 404');
 assert.equal([...pages.keys()].filter((route) => /^\/Website_EcoStar\/equipment\/[^/]+\/$/.test(route)).length, 6);
 let checked = 0;

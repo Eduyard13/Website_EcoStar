@@ -1,3 +1,4 @@
+import { homeTrustCss } from './home-trust-style.mjs';
 import { business, menu, services } from './data.mjs';
 
 export const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({
@@ -91,6 +92,7 @@ export function components(base, active) {
 <link rel="icon" href="${asset('brand/favicon-48.png')}" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="${asset('brand/apple-touch-icon.png')}">
 <link rel="stylesheet" href="${asset('site.css')}"><script src="${asset('site.js')}" defer></script>
+${body.includes('class="trust-v2"') ? `<style id="home-trust-style">${homeTrustCss}</style>` : ''}
 ${assets.map((name) => `<link rel="stylesheet" href="${asset(name + '.css')}"><script src="${asset(name + '.js')}" defer></script>`).join('')}
 </head><body>${header}<main id="main">${body}</main>${footer}${overlays}</body></html>`;
   return { path, asset, link, button, picture, contacts, form, cta, cards, layout };
