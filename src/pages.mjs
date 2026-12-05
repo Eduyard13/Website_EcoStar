@@ -45,11 +45,17 @@ const homeTrust = (c) => `<section class="trust-v2" aria-labelledby="home-trust-
       </li>`).join('')}</ul>
   </div></section>`;
 
+const homeServicePhotos = {
+  'waste/': ['home-services/01-waste-truck', 'Самосвал со строительными отходами'],
+  'gravel/': ['home-services/02-gravel-conveyor', 'Щебень, поступающий с конвейера'],
+  'equipment/': ['home-services/03-equipment-loader', 'Фронтальный погрузчик с ковшом щебня'],
+};
+
 const homeServices = (c) => `<section class="home-services" id="services" aria-labelledby="home-services-heading">
   <h2 id="home-services-heading">Услуги <span>и материалы</span></h2>
-  <div class="home-services-grid">${services.map(([route, title, detail, photo, alt], index) => `
+  <div class="home-services-grid">${services.map(([route, title, detail], index) => `
     <a class="home-service-card" href="${c.path(route)}" aria-labelledby="home-service-title-${index}" aria-describedby="home-service-detail-${index}">
-      <div class="home-service-photo">${c.picture(photo, alt)}</div>
+      <div class="home-service-photo">${c.picture(...homeServicePhotos[route])}</div>
       <div class="home-service-content">
         <h3 id="home-service-title-${index}">${escape(route === 'waste/' ? 'Приём и вывоз отходов' : title)}</h3>
         <p id="home-service-detail-${index}">${escape(route === 'equipment/' ? 'Экскаваторы, фронтальные погрузчики, бульдозеры и дробильно-сортировочное оборудование.' : detail)}</p>

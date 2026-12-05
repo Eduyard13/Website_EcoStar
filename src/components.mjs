@@ -40,9 +40,20 @@ export function components(base, active) {
     `<aside class="cta"><div><h2>${title}</h2><p>${detail}</p></div>${button(contactRoute, 'Связаться с нами')}</aside>`;
   const cards = () => `<div class="grid three">${services.map(([route, title, detail, photo, alt]) =>
     `<article class="card">${picture(photo, alt)}<div class="card-body"><h3>${link(route, title)}</h3><p>${detail}</p>${link(route, 'Подробнее ↗', 'more')}</div></article>`).join('')}</div>`;
+  const headerNav = menu.map(([route, label]) => {
+    if (route) return `<a class="primary-nav-item" href="${path(route)}" ${route === active ? 'aria-current="page"' : ''}>${label}</a>`;
+    return `<details class="services-disclosure">
+      <summary class="primary-nav-item" aria-controls="services-submenu"${active === '' ? ' aria-current="location"' : ''}>${label}</summary>
+      <ul class="services-submenu" id="services-submenu">
+        <li>${link('waste/', 'Сдать отходы')}</li>
+        <li>${link('gravel/', 'Купить щебень')}</li>
+        <li>${link('equipment/', 'Арендовать технику')}</li>
+      </ul>
+    </details>`;
+  }).join('');
   const header = `<a class="skip" href="#main">К содержанию</a><header class="site-header"><div class="wrap header-inner">
     ${logo}<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" hidden>Меню</button>
-    <nav id="primary-nav" aria-label="Главное меню">${nav}</nav>
+    <nav id="primary-nav" aria-label="Главное меню">${headerNav}</nav>
     <div class="header-actions"><a class="header-phone" href="tel:${business.phones[0][2]}">${business.phones[0][1]}</a>${button(contactRoute)}</div>
   </div></header>`;
   const footerIcon = (shape) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${shape}"/></svg>`;
@@ -102,7 +113,7 @@ export function components(base, active) {
 <link rel="icon" href="${asset('brand/favicon.ico')}" sizes="16x16 32x32">
 <link rel="icon" href="${asset('brand/favicon-48.png')}" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="${asset('brand/apple-touch-icon.png')}">
-<link rel="stylesheet" href="${asset('site.css')}?v=eco-nav-v3"><script src="${asset('site.js')}" defer></script>
+<link rel="stylesheet" href="${asset('site.css')}?v=services-dropdown"><script src="${asset('site.js')}?v=services-dropdown" defer></script>
 ${body.includes('class="trust-v2"') ? `<style id="home-trust-style">${homeTrustCss}</style>` : ''}
 ${body.includes('class="home-services"') ? `<style id="home-services-style">${homeServicesCss}</style>` : ''}
 ${body.includes('class="home-corporate"') ? `<style id="home-corporate-style">${homeCorporateCss}</style>` : ''}

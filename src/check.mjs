@@ -49,11 +49,14 @@ assert.equal((serviceSection.match(/class="home-service-arrow"/g) || []).length,
 assert.match(serviceSection, /id="home-service-title-0">Приём и вывоз отходов<\/h3>/);
 assert.match(serviceSection, /Экскаваторы, фронтальные погрузчики, бульдозеры и дробильно-сортировочное оборудование\./);
 
-for (const [route, image] of [['waste/', '01_camion'], ['gravel/', '02_gravel'], ['equipment/', '03_excavator']]) {
+for (const [route, image] of [['waste/', '01-waste-truck'], ['gravel/', '02-gravel-conveyor'], ['equipment/', '03-equipment-loader']]) {
   assert(serviceSection.includes('href="./' + route + '"'));
-  assert(serviceSection.includes('images/' + image + '.webp'));
+  assert(serviceSection.includes('images/home-services/' + image + '.webp'));
 }
-for (const [route, html] of pages) if (route !== prefix) assert(!html.includes('id="home-services-style"'), 'Стили услуг попали на другую страницу');
+for (const [route, html] of pages) if (route !== prefix) {
+  assert(!html.includes('id="home-services-style"'), 'Стили услуг попали на другую страницу');
+  assert(!html.includes('images/home-services/'), 'Фото карточек попали на другую страницу: ' + route);
+}
 
 
 assert.match(homepage, /<style id="home-corporate-style">[\s\S]*?\.home-corporate[\s\S]*?<\/style>/);
@@ -80,13 +83,25 @@ for (const [route, html] of pages) {
   assert.match(html, /<h1(?:\s|>)/, route);
   const primaryNav = html.match(/<nav id="primary-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert(primaryNav, 'Нет главного меню: ' + route);
-  const primaryItems = [...primaryNav.matchAll(/<a\b[^>]*>([^<]+)<\/a>/g)].map(match => match[1]);
+  const submenu = primaryNav.match(/<ul class="services-submenu" id="services-submenu">([\s\S]*?)<\/ul>/);
+  assert(submenu, 'Нет подменю услуг: ' + route);
+  const primaryBar = primaryNav.replace(submenu[0], '');
+  const primaryItems = [...primaryBar.matchAll(/<(a|summary)\b[^>]*>([^<]+)<\/\1>/g)].map((match) => match[2]);
   assert.deepEqual(primaryItems, ['Услуги', 'О компании', 'Документы', 'Контакты'], route);
+  assert.match(primaryBar, /<summary class="primary-nav-item" aria-controls="services-submenu"/);
+  const submenuItems = [...submenu[1].matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([^<]+)<\/a>/g)]
+    .map((match) => [match[2], new URL(match[1], origin + route).pathname]);
+  assert.deepEqual(submenuItems, [
+    ['Сдать отходы', prefix + 'waste/'],
+    ['Купить щебень', prefix + 'gravel/'],
+    ['Арендовать технику', prefix + 'equipment/'],
+  ], route);
   const expectedActive = route === prefix || /^\/Website_EcoStar\/(?:waste|gravel|equipment)\//.test(route) ? 'Услуги' :
     ({ [prefix + 'about/']: 'О компании', [prefix + 'documents/']: 'Документы', [prefix + 'contacts/']: 'Контакты' })[route];
-  const activeItems = [...primaryNav.matchAll(/<a\b[^>]*aria-current="page"[^>]*>([^<]+)<\/a>/g)].map(match => match[1]);
+  const activeItems = [...primaryBar.matchAll(/<(a|summary)\b[^>]*aria-current="(?:page|location)"[^>]*>([^<]+)<\/\1>/g)]
+    .map((match) => match[2]);
   assert.deepEqual(activeItems, expectedActive ? [expectedActive] : [], route);
-  assert(html.includes('site.css?v=eco-nav-v3'), 'Старая версия CSS: ' + route);
+  assert(html.includes('site.css?v=services-dropdown') && html.includes('site.js?v=services-dropdown'), 'Старая версия ресурсов меню: ' + route);
 
   assert(html.includes('id="footer-emerald-style"'), 'Нет встроенных стилей футера');
   const footer = html.match(/<footer class="footer footer-emerald"[\s\S]*?<\/footer>/)?.[0];

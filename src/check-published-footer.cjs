@@ -23,6 +23,37 @@ async function open(page, route, expectedStatus = 200) {
   return footer;
 }
 
+async function checkHomeServices(page, mobile) {
+  const services = page.locator('#services');
+  const photos = services.locator('.home-service-photo img');
+  assert.deepEqual(await photos.evaluateAll(async (images) => Promise.all(images.map(async (image) => {
+    image.loading = 'eager';
+    await image.decode();
+    return new URL(image.src).pathname.split('/').pop();
+  }))), ['01-waste-truck.webp', '02-gravel-conveyor.webp', '03-equipment-loader.webp']);
+  if (!mobile) await services.screenshot({ path: output + '/pages-services.png' });
+  await page.evaluate(() => scrollTo(0, 0));
+  const summary = page.locator('#primary-nav .services-disclosure summary');
+  if (mobile) {
+    await page.locator('.menu-toggle').tap();
+    await summary.tap();
+  } else {
+    await summary.hover();
+  }
+  const submenu = page.locator('#services-submenu');
+  await submenu.waitFor();
+  const links = submenu.locator('a');
+  const destinations = await links.evaluateAll((items) => items.map((item) => new URL(item.href).pathname));
+  assert.deepEqual(destinations, ['waste/', 'gravel/', 'equipment/'].map((route) => new URL(route, base).pathname));
+  if (!mobile) {
+    await links.nth(1).hover();
+    assert.equal(await links.nth(1).evaluate((link) => getComputedStyle(link).backgroundColor), 'rgb(233, 243, 231)');
+  }
+  await page.screenshot({ path: output + (mobile ? '/pages-menu-mobile.png' : '/pages-menu-hover.png') });
+  await page.keyboard.press('Escape');
+  await submenu.waitFor({ state: 'hidden' });
+}
+
 async function main() {
   await mkdir(output, { recursive: true });
   const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN });
@@ -40,6 +71,7 @@ async function main() {
         getComputedStyle(aboutLink).textDecorationLine === 'none';
     });
     await footer.screenshot({ path: output + '/pages-hover.png' });
+    await checkHomeServices(desktop, false);
     await open(desktop, 'equipment/');
     await open(desktop, 'equipment/hitachi-zx240-lc3/');
     await open(desktop, '404.html');
@@ -48,7 +80,8 @@ async function main() {
     const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     const mobileFooter = await open(mobile, '');
     await mobileFooter.screenshot({ path: output + '/pages-mobile.png' });
-    console.log('Published footer verified in Chromium, including hover and a nested 404.');
+    await checkHomeServices(mobile, true);
+    console.log('Published footer, home service cards and navigation verified in Chromium, including hover and a nested 404.');
   } finally {
     await browser.close();
   }

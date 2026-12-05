@@ -1,8 +1,38 @@
 const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#primary-nav');
 const mobile = matchMedia('(max-width: 860px)');
+const servicesDisclosure = nav.querySelector('.services-disclosure');
+const servicesToggle = servicesDisclosure.querySelector('summary');
+const servicesSubmenu = servicesDisclosure.querySelector('.services-submenu');
+const hover = matchMedia('(hover: hover)');
+
+function syncServices() {
+  servicesToggle.setAttribute('aria-expanded', String(servicesDisclosure.open));
+}
+
+function setServices(open) {
+  servicesDisclosure.open = open;
+  syncServices();
+}
+
+servicesDisclosure.addEventListener('toggle', syncServices);
+servicesDisclosure.addEventListener('pointerenter', (event) => {
+  if (hover.matches && !mobile.matches && event.pointerType === 'mouse') setServices(true);
+});
+servicesDisclosure.addEventListener('pointerleave', (event) => {
+  if (hover.matches && !mobile.matches && event.pointerType === 'mouse' && !servicesSubmenu.contains(document.activeElement)) {
+    setServices(false);
+  }
+});
+servicesDisclosure.addEventListener('focusout', (event) => {
+  if (!servicesDisclosure.contains(event.relatedTarget)) setServices(false);
+});
+document.addEventListener('click', (event) => {
+  if (!servicesDisclosure.contains(event.target)) setServices(false);
+});
 
 function setMenu(open) {
+  setServices(false);
   menu.hidden = !mobile.matches;
   nav.hidden = mobile.matches && !open;
   menu.setAttribute('aria-expanded', String(mobile.matches && open));
@@ -93,7 +123,10 @@ function setWidget(open) {
 toggle.addEventListener('click', () => setWidget(panel.hidden));
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape' || settings.open) return;
-  if (!panel.hidden) setWidget(false);
+  if (servicesDisclosure.open) {
+    setServices(false);
+    servicesToggle.focus();
+  } else if (!panel.hidden) setWidget(false);
   else if (!nav.hidden && mobile.matches) {
     setMenu(false);
     menu.focus();
