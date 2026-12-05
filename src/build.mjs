@@ -30,6 +30,11 @@ for (const [route, active, title, render, assets] of routes) {
   await mkdir(dirname(target.pathname), { recursive: true });
   await writeFile(target, c.layout(title, render(c), assets));
 }
-// GitHub Pages serves the same error file even for deeply nested unknown URLs.
-await writeFile(new URL('404.html', output), '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Страница не найдена — ЭкоСтар</title><h1>Страница не найдена</h1><p><a href="/Website_EcoStar/">Перейти на главную ЭкоСтар</a></p></html>');
+// GitHub Pages can render this document at any missing URL under the project.
+const notFound = components('/Website_EcoStar/', null);
+const notFoundBody = `<section class="wrap page-heading">
+  <h1>Страница не найдена</h1>
+  <p>${notFound.link('', 'Перейти на главную ЭкоСтар')}</p>
+</section>`;
+await writeFile(new URL('404.html', output), notFound.layout('Страница не найдена', notFoundBody));
 console.log(`Собрано страниц: ${routes.length} + 404`);

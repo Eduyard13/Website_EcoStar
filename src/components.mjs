@@ -49,7 +49,7 @@ export function components(base, active) {
   const phoneIcon = footerIcon('M7 3 4 5c-1 1-1 3 0 5 2 4 6 8 10 10 2 1 4 1 5 0l2-3-5-3-2 2c-3-1-5-3-6-6l2-2-3-5Z');
   const footerContacts = business.phones.map(([label, number, tel]) => `<li><a href="tel:${tel}">${phoneIcon}<span><span class="footer-contact-role">${label}</span>${number}</span></a></li>`).join('');
   const messengers = [
-    ['telegram', 'Telegram', '<path d="m2 10 19-7-4 18-5-5-3 3v-6Zm7 3L21 3m-9 13-3-3"/>'],
+    ['telegram', 'Telegram', '<path d="M3 9.8 21 3 17.4 21l-5.8-4.8-3.1 3-.1-5.2 9.7-8-11.4 6.6L3 11.4c-1.1-.4-1.1-1.1 0-1.6Z" fill="currentColor" stroke="none"/>'],
     ['whatsapp', 'WhatsApp', '<path d="M4 20l1-4a8 8 0 1 1 4 3l-5 1Z"/><path d="M9 8c0 3 3 6 6 6l1-2-2-1-1 1-2-2 1-1-1-2Z"/>'],
     ['max', 'MAX', '<path d="M12 2.5a9.5 9.5 0 0 0-9.5 9.7c0 3.2 1.4 6 1.5 8.6.1.7.7.9 1.3.6l3.3-1.2a9.5 9.5 0 1 0 3.4-17.7Z" fill="currentColor" stroke="none"/><path d="M12 6.6a5.4 5.4 0 0 0-5.3 5.5c0 1.7.6 3.1.8 4.7l2.4-.8a5.5 5.5 0 1 0 2.1-9.4Z" fill="#192b4d" stroke="none"/>'],
   ];
@@ -62,7 +62,7 @@ export function components(base, active) {
   }).join('');
   const footerDirectionNames = { 'waste/': 'Приём и вывоз отходов', 'gravel/': 'Щебень и отсев' };
   const footer = `<footer class="footer footer-emerald" id="site-footer">
-    <div class="footer-top"><img class="footer-panel-art" src="${asset('brand/footer-panel.svg')}?v=2" alt="" aria-hidden="true">
+    <div class="footer-top"><img class="footer-panel-art" src="${asset('brand/footer-panel.svg')}?v=3" alt="" aria-hidden="true">
       <div class="wrap footer-grid">
       <div class="footer-brand"><a class="brand" href="${path('')}" aria-label="ЭКОСТАР — главная"><img src="${asset('brand/footer-logo-emerald.webp')}?v=2" alt="ЭКОСТАР" width="1172" height="485" loading="lazy"></a>
         <p>Строительные отходы · Щебень · Спецтехника</p></div>

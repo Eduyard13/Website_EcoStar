@@ -59,3 +59,14 @@ jobs:
       - run: node src/build.mjs
       - name: Check published pages and assets
         run: node src/check-published.mjs
+      - name: Capture the published footer in Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ecostar-browser" --no-audit --no-fund playwright-core@1.65.2
+          export NODE_PATH="$RUNNER_TEMP/ecostar-browser/node_modules"
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROME_BIN"
+          node src/check-published-footer.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: published-footer-screenshots
+          path: footer-screenshots/

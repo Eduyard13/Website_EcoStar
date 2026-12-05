@@ -68,21 +68,25 @@ assert(!homepage.includes('Обсудим ваш объект'), 'Дублиру
 assert(homepage.includes('class="button footer-cta"'), 'CTA футера отсутствует');
 for (const [route, html] of pages) if (route !== prefix) assert(!html.includes('id="home-corporate-style"'));
 
-assert(pages.has(prefix + '404.html'), 'Нет страницы 404');
+const notFoundPage = pages.get(prefix + '404.html');
+assert(notFoundPage, 'Нет страницы 404');
+assert.match(notFoundPage, /<a class="" href="\/Website_EcoStar\/">Перейти на главную ЭкоСтар<\/a>/);
+for (const [, url] of notFoundPage.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+  assert(!url.startsWith('.') && !url.startsWith('assets/'), 'Относительный путь на странице 404: ' + url);
+}
 assert.equal([...pages.keys()].filter((route) => /^\/Website_EcoStar\/equipment\/[^/]+\/$/.test(route)).length, 6);
 let checked = 0;
 for (const [route, html] of pages) {
   assert.match(html, /<h1(?:\s|>)/, route);
-  if (route !== prefix + '404.html') {
-    assert(html.includes('id="footer-emerald-style"'), 'Нет встроенных стилей футера');
-    const footer = html.match(/<footer class="footer footer-emerald"[\s\S]*?<\/footer>/)?.[0];
-    assert(footer, 'Нет обновлённого футера');
-    assert(!footer.includes('Адреса уточняются'));
-    assert.match(footer, /<img src="[^"]*assets\/brand\/footer-logo-emerald\.webp\?v=2"/);
-    assert.equal((footer.match(/class="footer-messenger-pill messenger-/g) || []).length, 3);
-    for (const messenger of ['telegram','whatsapp','max']) assert(footer.includes('messenger-' + messenger));
-    for (const contact of ['+7 926 994-59-99','+7 902 840-55-55','info@oooecostar.ru']) assert(footer.includes(contact));
-  }
+  assert(html.includes('id="footer-emerald-style"'), 'Нет встроенных стилей футера');
+  const footer = html.match(/<footer class="footer footer-emerald"[\s\S]*?<\/footer>/)?.[0];
+  assert(footer, 'Нет обновлённого футера');
+  assert.equal((html.match(/id="site-footer"/g) || []).length, 1, route);
+  assert(!footer.includes('Адреса уточняются'));
+  assert.match(footer, /<img src="[^"]*assets\/brand\/footer-logo-emerald\.webp\?v=2"/);
+  assert.equal((footer.match(/class="footer-messenger-pill messenger-/g) || []).length, 3);
+  for (const messenger of ['telegram','whatsapp','max']) assert(footer.includes('messenger-' + messenger));
+  for (const contact of ['+7 926 994-59-99','+7 902 840-55-55','info@oooecostar.ru']) assert(footer.includes(contact));
 
   for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
     const url = new URL(match[1].replaceAll('&amp;', '&'), origin + route);
