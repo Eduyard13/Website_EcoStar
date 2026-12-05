@@ -51,7 +51,7 @@ const labels = {
   name: 'Имя', phone: 'Телефон', email: 'Электронная почта', message: 'Вопрос',
   topic: 'Направление', waste: 'Вид отходов', volume: 'Объём', address: 'Адрес',
   transport: 'Нужен ли вывоз', fkko: 'Код ФККО', fraction: 'Фракция',
-  date: 'Желаемые сроки', model: 'Модель', shifts: 'Количество смен',
+  date: 'Желаемые сроки', task: 'Задача', period: 'Срок аренды', model: 'Модель', shifts: 'Количество смен',
 };
 for (const form of document.querySelectorAll('.request-form')) {
   form.querySelector('button').disabled = false;

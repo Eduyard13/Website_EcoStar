@@ -64,13 +64,14 @@ export function components(base, active) {
     </section><button class="widget-toggle" type="button" aria-controls="contact-panel" aria-expanded="false" aria-label="Открыть панель связи">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 11a7 7 0 0 1-7 7H8l-4 3v-6a7 7 0 0 1 0-4 8 8 0 0 1 16 0Z"/><path d="M8 11h8m-8 3h5"/></svg><span aria-hidden="true">×</span>
     </button></div>`;
-  const layout = (title, body) => `<!doctype html>
+  const layout = (title, body, assets = []) => `<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)} — ЭкоСтар</title>
 <link rel="icon" href="${asset('brand/favicon.ico')}" sizes="16x16 32x32">
 <link rel="icon" href="${asset('brand/favicon-48.png')}" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="${asset('brand/apple-touch-icon.png')}">
 <link rel="stylesheet" href="${asset('site.css')}"><script src="${asset('site.js')}" defer></script>
+${assets.map((name) => `<link rel="stylesheet" href="${asset(name + '.css')}"><script src="${asset(name + '.js')}" defer></script>`).join('')}
 </head><body>${header}<main id="main">${body}</main>${footer}${overlays}</body></html>`;
   return { path, asset, link, button, picture, contacts, form, cta, cards, layout };
 }

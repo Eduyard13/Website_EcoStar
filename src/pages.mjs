@@ -1,4 +1,4 @@
-import { business, documents, documentCategories, fractions, machineCategories, services } from './data.mjs';
+import { business, documents, documentCategories, fractions, services } from './data.mjs';
 import { escape } from './components.mjs';
 
 const section = (title, body, id = '') => `<section class="section" ${id ? `id="${id}"` : ''}><h2>${title}</h2>${body}</section>`;
@@ -66,16 +66,6 @@ export function gravel(c) {
     section('Где применяют', `<div class="grid three">${['Дорожное строительство', 'Подъездные дороги', 'Подготовка площадок'].map((name) =>
       `<article class="pale"><h3>${name}</h3></article>`).join('')}</div>`) +
     section('Как происходит доставка', '<ol class="steps"><li>Заявка и расчёт</li><li>Согласование сроков</li><li>Доставка на объект</li><li>Выгрузка в согласованном месте</li></ol>'));
-}
-
-export function catalog(c, equipment) {
-  return wrap(`<div class="page-heading"><h1>Аренда спецтехники</h1><p class="intro">Подберите технику по типу работ. Наличие, комплектацию и условия аренды уточняйте при заявке.</p></div>
-    <section data-filter-group>${filter(machineCategories, 'Вся техника')}<div class="grid three">${equipment.map((m) =>
-    `<article class="card" data-category="${m.category}">${c.picture(m.slug + '-1', m.model)}<div class="card-body">
-    <p class="eyebrow">${m.kind}</p><h2>${c.link('equipment/' + m.slug + '/', m.model)}</h2><p>${m.purpose}</p>
-    ${c.link('equipment/' + m.slug + '/', 'Характеристики и фото ↗', 'more')}</div></article>`).join('')}</div></section>
-    <p class="notice">Измельчитель DH-20 и троммель Dunalex 14.50 — наличие и параметры уточняются.</p>` +
-    c.cta('Подберём технику под объект', 'Для оценки укажите модель или вид работ, количество смен, адрес объекта и сроки.'));
 }
 
 export function model(c, m) {
