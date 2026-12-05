@@ -27,6 +27,30 @@ const sharedBenefits = [
 ];
 const wrap = (body) => `<div class="wrap">${body}</div>`;
 
+const homeTrustIcons = [
+  '<rect x="5" y="7" width="22" height="21" rx="3"/><path d="M5 13h22M10 4v6M22 4v6M11 18h1m4 0h1m4 0h1m-11 5h1m4 0h1m4 0h1"/>',
+  '<path d="M3 27h26M5 27V14l11-7 11 7v13M12 27v-9h8v9M21 10V4h5v9M8 15v4m16-4v4"/>',
+  '<path d="M3 7h17l-2 12H6L3 7Zm17 6h5l4 5v5h-3M7 23H5v-4m9 4h7"/><circle cx="11" cy="24" r="3"/><circle cx="24" cy="24" r="3"/>',
+  '<path d="M8 3h12l7 7v19H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm12 0v7h7M10 14h12M10 19h8m-8 6 3-3 3 2 3-2"/>',
+];
+const homeTrustItems = [
+  ['<span class="home-trust-number">10+</span> лет', 'Опыт работы в сфере приёма, вывоза и переработки строительных отходов', 'Опыт на рынке'],
+  ['Собственная площадка', 'Приём, обработка и размещение материалов на собственной инфраструктуре', 'Москва и МО'],
+  ['Своя техника', 'Собственный парк техники для вывоза, дробления и сортировки материалов', 'Собственный автопарк'],
+  ['Работаем по договору', 'Официальное сопровождение и соответствие требованиям отраслевых систем', 'АИС «ОССиГ» · «Тринити»'],
+];
+const homeTrust = () => `<section class="home-trust wrap" aria-labelledby="home-trust-heading">
+  <div class="home-trust-inner">
+    <p class="home-trust-kicker">Преимущества</p>
+    <h2 id="home-trust-heading">Почему ЭкоСтар выбирают <span>в Москве и Московской области</span></h2>
+    <ul class="home-trust-grid">${homeTrustItems.map(([title, detail, note], i) => `
+      <li class="home-trust-card">
+        <div class="home-trust-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${homeTrustIcons[i]}</svg></div>
+        <h3>${title}</h3><p>${detail}</p>
+        <span class="home-trust-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></svg>${note}</span>
+      </li>`).join('')}</ul>
+  </div></section>`;
+
 export function home(c) {
   return `<section class="wrap home-hero" aria-labelledby="home-hero-heading">
     <div class="home-hero-content">
@@ -37,7 +61,7 @@ export function home(c) {
     </div>
     ${c.picture('05_recycling_equipment', 'Экскаватор и дробильно-сортировочное оборудование', 'home-hero-photo', true)}
   </section>` +
-    wrap(benefits(sharedBenefits) + section('Услуги и материалы', c.cards(), 'services') +
+    homeTrust() + wrap(section('Услуги и материалы', c.cards(), 'services') +
       `<div class="grid two pale"><article><h2>О компании</h2><p>Принимаем строительные отходы и обрабатываем материалы для повторного применения.</p>${c.link('about/', 'Подробнее о компании ↗', 'more')}</article>
       <article><h2>Документы</h2><p>Перечни, договоры и формы заявок для работы с ЭкоСтар.</p>${c.link('documents/', 'Смотреть документы ↗', 'more')}</article></div>` + c.cta('Обсудим ваш объект'));
 }
