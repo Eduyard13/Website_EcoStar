@@ -41,11 +41,31 @@ export function components(base, active) {
     <nav id="primary-nav" aria-label="Главное меню">${nav}</nav>
     <div class="header-actions"><a class="header-phone" href="tel:${business.phones[0][2]}">${business.phones[0][1]}</a>${button(contactRoute)}</div>
   </div></header>`;
-  const footer = `<footer class="footer"><div class="wrap"><div class="footer-top"><div class="footer-brand">${logo}<p>Строительные отходы · Щебень · Спецтехника</p></div>
-    <div><h2>Навигация</h2>${nav}</div>
-    <div><h2>Направления</h2>${services.map(([route, title]) => link(route, title)).join('')}</div>
-    <div><h2>Контакты</h2>${contacts}${button(contactRoute)}</div>
-    </div><div class="legal"><span>© ЭкоСтар</span>${policies}${link('contacts/#details', 'Реквизиты')}${link('cookies/', 'Политика cookies')}<button class="text-button cookie-open" type="button" hidden>Настройки cookies</button></div></div></footer>`;
+  const footerIcon = (shape) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${shape}"/></svg>`;
+  const phoneIcon = footerIcon('M7 3 4 5c-1 1-1 3 0 5 2 4 6 8 10 10 2 1 4 1 5 0l2-3-5-3-2 2c-3-1-5-3-6-6l2-2-3-5Z');
+  const footerContacts = business.phones.map(([label, number, tel]) => `<li><a href="tel:${tel}">${phoneIcon}<span><span class="footer-contact-role">${label}</span>${number}</span></a></li>`).join('');
+  const messengers = [
+    ['Telegram', 'm3 10 18-7-4 18-5-5-3 3v-6Zm6 3L21 3m-9 13-3-3'],
+    ['WhatsApp', 'M4 20l1-4a8 8 0 1 1 4 3l-5 1ZM9 8c0 3 3 6 6 6l1-2-2-1-1 1-2-2 1-1-1-2Z'],
+    ['MAX', 'M4 12a8 8 0 1 1 6 8l-5 1 1-4a8 8 0 0 1-2-5Z'],
+  ];
+  const footerDirectionNames = { 'waste/': 'Приём и вывоз отходов', 'gravel/': 'Щебень и отсев' };
+  const footer = `<footer class="footer" id="site-footer">
+    <div class="footer-top"><div class="wrap footer-grid">
+      <div class="footer-brand"><a class="brand" href="${path('')}" aria-label="ЭкоСтар — главная"><img src="${asset('brand/footer-logo.webp')}" alt="ЭкоСтар" width="1172" height="485" loading="lazy"></a>
+        <p>Строительные отходы · Щебень · Спецтехника</p></div>
+      <a class="button footer-cta" href="${path(contactRoute)}">Оставить заявку <span aria-hidden="true">→</span></a>
+      <div class="footer-columns">
+        <nav class="footer-column" aria-labelledby="footer-navigation"><h2 id="footer-navigation">Навигация</h2><div class="footer-links">${nav}</div></nav>
+        <nav class="footer-column" aria-labelledby="footer-directions"><h2 id="footer-directions">Направления</h2><div class="footer-links">
+          ${services.map(([route, title]) => link(route, footerDirectionNames[route] ?? title)).join('')}</div></nav>
+        <section class="footer-column"><h2>Контакты</h2><ul class="footer-contacts">${footerContacts}
+          <li><a href="mailto:${business.email}">${footerIcon('M3 5h18v14H3Zm0 1 9 7 9-7')}<span>${business.email}</span></a></li></ul></section>
+        <section class="footer-column"><h2>Связь</h2><ul class="footer-messengers">${messengers.map(([name, icon]) => `<li>${footerIcon(icon)}${name}</li>`).join('')}</ul><p class="footer-messenger-note">Адреса уточняются</p></section>
+      </div>
+    </div></div>
+    <div class="wrap legal"><span>© ЭкоСтар</span>${policies}${link('contacts/#details', 'Реквизиты')}${link('cookies/', 'Политика cookies')}<button class="text-button cookie-open" type="button" hidden>Настройки cookies</button></div>
+  </div></footer>`;
   const overlays = `<aside class="cookie-banner" aria-label="Выбор cookies" hidden>
       <p><strong>Настройки cookies</strong><br>Сохраняем ваш выбор в браузере. ${link('cookies/', 'Подробнее о cookies')}</p>
       <div class="cookie-actions"><button class="outline" type="button" data-choice="necessary">Только необходимые</button>
