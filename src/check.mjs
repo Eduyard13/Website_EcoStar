@@ -41,6 +41,17 @@ for (const [route, image] of [['waste/', '01_camion'], ['gravel/', '02_gravel'],
 }
 for (const [route, html] of pages) if (route !== prefix) assert(!html.includes('id="home-services-style"'), 'Стили услуг попали на другую страницу');
 
+
+assert.match(homepage, /<style id="home-corporate-style">[\s\S]*?\.home-corporate[\s\S]*?<\/style>/);
+const corporate = homepage.match(/<section class="home-corporate"[\s\S]*?<\/section>/)?.[0];
+assert(corporate, 'Нет корпоративной навигации');
+assert.equal((corporate.match(/<a class="corporate-card /g) || []).length, 2);
+assert.equal((corporate.match(/<a\b/g) || []).length, 2);
+assert(corporate.includes('href="./about/"') && corporate.includes('href="./documents/"'));
+assert(!homepage.includes('Обсудим ваш объект'), 'Дублирующий CTA остался');
+assert(homepage.includes('class="button footer-cta"'), 'CTA футера отсутствует');
+for (const [route, html] of pages) if (route !== prefix) assert(!html.includes('id="home-corporate-style"'));
+
 assert(pages.has(prefix + '404.html'), 'Нет страницы 404');
 assert.equal([...pages.keys()].filter((route) => /^\/Website_EcoStar\/equipment\/[^/]+\/$/.test(route)).length, 6);
 let checked = 0;
