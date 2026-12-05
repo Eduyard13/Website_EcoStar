@@ -63,6 +63,17 @@ assert.equal([...pages.keys()].filter((route) => /^\/Website_EcoStar\/equipment\
 let checked = 0;
 for (const [route, html] of pages) {
   assert.match(html, /<h1(?:\s|>)/, route);
+  if (route !== prefix + '404.html') {
+    assert(html.includes('id="footer-emerald-style"'), 'Нет встроенных стилей футера');
+    const footer = html.match(/<footer class="footer footer-emerald"[\s\S]*?<\/footer>/)?.[0];
+    assert(footer, 'Нет обновлённого футера');
+    assert(!footer.includes('Адреса уточняются'));
+    assert(footer.includes('footer-logo-duotone') && footer.includes('footer-logo-clean.webp'));
+    assert.equal((footer.match(/class="footer-messenger-pill messenger-/g) || []).length, 3);
+    for (const messenger of ['telegram','whatsapp','max']) assert(footer.includes('messenger-' + messenger));
+    for (const contact of ['+7 926 994-59-99','+7 902 840-55-55','info@oooecostar.ru']) assert(footer.includes(contact));
+  }
+
   for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
     const url = new URL(match[1].replaceAll('&amp;', '&'), origin + route);
     if (url.origin !== origin) continue;

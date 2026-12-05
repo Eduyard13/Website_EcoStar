@@ -1,3 +1,4 @@
+import { footerEmeraldCss } from './footer-emerald-style.mjs';
 import { homeCorporateCss } from './home-corporate-style.mjs';
 import { homeServicesCss } from './home-services-style.mjs';
 import { homeTrustCss } from './home-trust-style.mjs';
@@ -48,27 +49,35 @@ export function components(base, active) {
   const phoneIcon = footerIcon('M7 3 4 5c-1 1-1 3 0 5 2 4 6 8 10 10 2 1 4 1 5 0l2-3-5-3-2 2c-3-1-5-3-6-6l2-2-3-5Z');
   const footerContacts = business.phones.map(([label, number, tel]) => `<li><a href="tel:${tel}">${phoneIcon}<span><span class="footer-contact-role">${label}</span>${number}</span></a></li>`).join('');
   const messengers = [
-    ['Telegram', 'm3 10 18-7-4 18-5-5-3 3v-6Zm6 3L21 3m-9 13-3-3'],
-    ['WhatsApp', 'M4 20l1-4a8 8 0 1 1 4 3l-5 1ZM9 8c0 3 3 6 6 6l1-2-2-1-1 1-2-2 1-1-1-2Z'],
-    ['MAX', 'M4 12a8 8 0 1 1 6 8l-5 1 1-4a8 8 0 0 1-2-5Z'],
+    ['telegram', 'Telegram', '<path d="m2 10 19-7-4 18-5-5-3 3v-6Zm7 3L21 3m-9 13-3-3"/>'],
+    ['whatsapp', 'WhatsApp', '<path d="M4 20l1-4a8 8 0 1 1 4 3l-5 1Z"/><path d="M9 8c0 3 3 6 6 6l1-2-2-1-1 1-2-2 1-1-1-2Z"/>'],
+    ['max', 'MAX', '<path d="M12 2.5a9.5 9.5 0 0 0-9.5 9.7c0 3.2 1.4 6 1.5 8.6.1.7.7.9 1.3.6l3.3-1.2a9.5 9.5 0 1 0 3.4-17.7Z" fill="currentColor" stroke="none"/><path d="M12 6.6a5.4 5.4 0 0 0-5.3 5.5c0 1.7.6 3.1.8 4.7l2.4-.8a5.5 5.5 0 1 0 2.1-9.4Z" fill="#192b4d" stroke="none"/>'],
   ];
+  const messengerPills = messengers.map(([key, name, shape]) => {
+    const url = business.messengers?.[key];
+    const icon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape}</svg>`;
+    const content = `${icon}<span>${name}</span>`;
+    const cls = `footer-messenger-pill messenger-${key}`;
+    return `<li>${url ? `<a class="${cls}" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${content}</a>` : `<span class="${cls}" role="link" aria-disabled="true" aria-label="${name} — ссылка пока не подключена">${content}</span>`}</li>`;
+  }).join('');
   const footerDirectionNames = { 'waste/': 'Приём и вывоз отходов', 'gravel/': 'Щебень и отсев' };
-  const footer = `<footer class="footer" id="site-footer">
+  const footer = `<footer class="footer footer-emerald" id="site-footer">
+    <svg class="footer-logo-filter" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="footer-logo-duotone" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-1.5 0 0 0 1.15  -.27 0 0 0 1.04  -2.7 0 0 0 1.23  0 0 0 1 0"/></filter></defs></svg>
     <div class="footer-top"><div class="wrap footer-grid">
-      <div class="footer-brand"><a class="brand" href="${path('')}" aria-label="ЭкоСтар — главная"><img src="${asset('brand/footer-logo-clean.webp')}" alt="ЭкоСтар" width="1172" height="485" loading="lazy"></a>
+      <div class="footer-brand"><a class="brand" href="${path('')}" aria-label="ЭКОСТАР — главная"><img src="${asset('brand/footer-logo-clean.webp')}" alt="ЭКОСТАР" width="1172" height="485" loading="lazy"></a>
         <p>Строительные отходы · Щебень · Спецтехника</p></div>
-      <a class="button footer-cta" href="${path(contactRoute)}">Оставить заявку <span aria-hidden="true">→</span></a>
+      <a class="button footer-cta" href="${path(contactRoute)}">Оставить заявку <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-7-7 7 7-7 7"/></svg></a>
       <div class="footer-columns">
         <nav class="footer-column" aria-labelledby="footer-navigation"><h2 id="footer-navigation">Навигация</h2><div class="footer-links">${nav}</div></nav>
         <nav class="footer-column" aria-labelledby="footer-directions"><h2 id="footer-directions">Направления</h2><div class="footer-links">
           ${services.map(([route, title]) => link(route, footerDirectionNames[route] ?? title)).join('')}</div></nav>
         <section class="footer-column"><h2>Контакты</h2><ul class="footer-contacts">${footerContacts}
           <li><a href="mailto:${business.email}">${footerIcon('M3 5h18v14H3Zm0 1 9 7 9-7')}<span>${business.email}</span></a></li></ul></section>
-        <section class="footer-column"><h2>Связь</h2><ul class="footer-messengers">${messengers.map(([name, icon]) => `<li>${footerIcon(icon)}${name}</li>`).join('')}</ul><p class="footer-messenger-note">Адреса уточняются</p></section>
+        <section class="footer-column"><h2>Связь</h2><ul class="footer-messengers">${messengerPills}</ul></section>
       </div>
     </div></div>
-    <div class="wrap legal"><span>© ЭкоСтар</span>${policies}${link('contacts/#details', 'Реквизиты')}${link('cookies/', 'Политика cookies')}<button class="text-button cookie-open" type="button" hidden>Настройки cookies</button></div>
-  </div></footer>`;
+    <div class="wrap legal"><span>© ЭКОСТАР</span>${policies}${link('contacts/#details', 'Реквизиты')}${link('cookies/', 'Политика cookies')}<button class="text-button cookie-open" type="button" hidden>Настройки cookies</button></div>
+  </footer>`;
   const overlays = `<aside class="cookie-banner" aria-label="Выбор cookies" hidden>
       <p><strong>Настройки cookies</strong><br>Сохраняем ваш выбор в браузере. ${link('cookies/', 'Подробнее о cookies')}</p>
       <div class="cookie-actions"><button class="outline" type="button" data-choice="necessary">Только необходимые</button>
@@ -98,6 +107,7 @@ ${body.includes('class="trust-v2"') ? `<style id="home-trust-style">${homeTrustC
 ${body.includes('class="home-services"') ? `<style id="home-services-style">${homeServicesCss}</style>` : ''}
 ${body.includes('class="home-corporate"') ? `<style id="home-corporate-style">${homeCorporateCss}</style>` : ''}
 ${assets.map((name) => `<link rel="stylesheet" href="${asset(name + '.css')}"><script src="${asset(name + '.js')}" defer></script>`).join('')}
+<style id="footer-emerald-style">${footerEmeraldCss}</style>
 </head><body>${header}<main id="main">${body}</main>${footer}${overlays}</body></html>`;
   return { path, asset, link, button, picture, contacts, form, cta, cards, layout };
 }
