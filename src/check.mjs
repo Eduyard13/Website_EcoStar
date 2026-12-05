@@ -22,6 +22,9 @@ async function collect(directory) {
 await collect(root);
 assert(pages.has(prefix), 'Нет главной страницы');
 const homepage = pages.get(prefix);
+assert.match(homepage, /<style id="home-heading-font">[\s\S]*?font-family: Georgia, 'Liberation Serif', 'Times New Roman', serif;[\s\S]*?<\/style>/);
+for (const [route, html] of pages) if (route !== prefix) assert(!html.includes('id="home-heading-font"'), 'Шрифт главной попал на другую страницу');
+
 assert.match(homepage, /<style id="home-trust-style">[\s\S]*?\.trust-v2-grid[\s\S]*?<\/style>/, 'Нет встроенных стилей преимуществ');
 assert.match(homepage, /Почему ЭКОСТАР выбирают <span>в Москве и Московской области<\/span>/);
 assert.equal((homepage.match(/class="trust-v2-card"/g) || []).length, 4);
