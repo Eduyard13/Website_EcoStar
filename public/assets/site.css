@@ -57,9 +57,9 @@ li + li { margin-top: .3em; }
   overflow: hidden;
   color: #102c20;
   background:
-    radial-gradient(ellipse at 43% 9%, #d7e1d3b8 0 24%, transparent 25%),
-    radial-gradient(ellipse at 57% 110%, #d9e3d5 0 29%, transparent 29.3%),
-    linear-gradient(120deg, #edf2e8, #e1e9de 64%);
+    radial-gradient(ellipse at 43% 9%, #cfdfc8b8 0 24%, transparent 25%),
+    radial-gradient(ellipse at 57% 110%, #d2e1cd 0 29%, transparent 29.3%),
+    linear-gradient(120deg, #e9f1e4, #dce8d7 64%);
 }
 .home-hero-content {
   position: relative;
@@ -101,9 +101,9 @@ li + li { margin-top: .3em; }
   width: 65%;
   height: 100%;
   object-fit: cover;
-  object-position: center 23%;
+  object-position: center 44%;
   pointer-events: none;
-  --photo-fade: linear-gradient(to right, transparent 6%, #000 34%);
+  --photo-fade: linear-gradient(to right, transparent 6%, #000 29%);
   -webkit-mask-image: var(--photo-fade);
   mask-image: var(--photo-fade);
 }

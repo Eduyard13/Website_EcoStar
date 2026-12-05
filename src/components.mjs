@@ -62,9 +62,9 @@ export function components(base, active) {
   }).join('');
   const footerDirectionNames = { 'waste/': 'Приём и вывоз отходов', 'gravel/': 'Щебень и отсев' };
   const footer = `<footer class="footer footer-emerald" id="site-footer">
-    <div class="footer-top"><img class="footer-panel-art" src="${asset('brand/footer-panel.svg')}" alt="" aria-hidden="true">
+    <div class="footer-top"><img class="footer-panel-art" src="${asset('brand/footer-panel.svg')}?v=2" alt="" aria-hidden="true">
       <div class="wrap footer-grid">
-      <div class="footer-brand"><a class="brand" href="${path('')}" aria-label="ЭКОСТАР — главная"><img src="${asset('brand/footer-logo-emerald.webp')}" alt="ЭКОСТАР" width="1172" height="485" loading="lazy"></a>
+      <div class="footer-brand"><a class="brand" href="${path('')}" aria-label="ЭКОСТАР — главная"><img src="${asset('brand/footer-logo-emerald.webp')}?v=2" alt="ЭКОСТАР" width="1172" height="485" loading="lazy"></a>
         <p>Строительные отходы · Щебень · Спецтехника</p></div>
       <a class="button footer-cta" href="${path(contactRoute)}">Оставить заявку <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-7-7 7 7-7 7"/></svg></a>
       <div class="footer-columns">
@@ -102,7 +102,7 @@ export function components(base, active) {
 <link rel="icon" href="${asset('brand/favicon.ico')}" sizes="16x16 32x32">
 <link rel="icon" href="${asset('brand/favicon-48.png')}" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="${asset('brand/apple-touch-icon.png')}">
-<link rel="stylesheet" href="${asset('site.css')}?v=full-width-hero"><script src="${asset('site.js')}" defer></script>
+<link rel="stylesheet" href="${asset('site.css')}?v=eco-v2"><script src="${asset('site.js')}" defer></script>
 ${body.includes('class="trust-v2"') ? `<style id="home-trust-style">${homeTrustCss}</style>` : ''}
 ${body.includes('class="home-services"') ? `<style id="home-services-style">${homeServicesCss}</style>` : ''}
 ${body.includes('class="home-corporate"') ? `<style id="home-corporate-style">${homeCorporateCss}</style>` : ''}

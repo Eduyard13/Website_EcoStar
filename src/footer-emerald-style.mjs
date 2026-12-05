@@ -6,8 +6,8 @@ export const footerEmeraldCss = `
 }
 .footer-emerald .footer-top {
   position:relative;isolation:isolate;
-  background:radial-gradient(ellipse at 42% 0%,#064633 0%,transparent 65%),#032b21;
-  padding:clamp(28px,3vw,48px) 0 clamp(32px,3.8vw,56px);
+  background:radial-gradient(ellipse at 31% 5%,#074632 0%,transparent 67%),#03291f;
+  padding:clamp(28px,3vw,48px) 0 clamp(30px,3.35vw,52px);
   border-bottom:0;
 }
 .footer-emerald .footer-top::before {display:none;}
@@ -16,7 +16,7 @@ export const footerEmeraldCss = `
   width:min(100%,1504px);height:100%;max-width:none;pointer-events:none;
 }
 .footer-emerald .footer-top::after {
-  content:"";position:absolute;inset:auto 0 0;height:2px;pointer-events:none;
+  content:"";position:absolute;inset:auto 0 0;height:1px;pointer-events:none;
   background:
     radial-gradient(ellipse at 24% 50%,#baffeb,transparent 11%),
     radial-gradient(ellipse at 52% 50%,#70e5bb,transparent 6%),
@@ -30,8 +30,8 @@ export const footerEmeraldCss = `
 .footer-emerald .footer-brand p {color:#e1f4e9;font-size:clamp(.75rem,.98vw,.97rem);line-height:1.5;}
 .footer-emerald .footer-cta {
   display:inline-flex;align-items:center;justify-content:space-between;gap:clamp(24px,2.4vw,36px);
-  min-height:54px;padding:.65em 1.7em;
-  color:#f2faf5;background:linear-gradient(180deg,#0b553c,#032c22 86%);
+  min-height:54px;padding:.6em 1.82em;
+  color:#f2faf5;background:linear-gradient(180deg,#0b523a,#022a20 88%);
   border:1.5px solid #cdebdc;border-radius:999px;
   box-shadow:0 6px 16px #001c1550,inset 0 1px 0 #c4f4d322;
   font-size:clamp(1.05rem,1.35vw,1.3rem);font-weight:550;
@@ -62,13 +62,13 @@ export const footerEmeraldCss = `
 .footer-emerald .footer-contacts a {padding:4px 3px;}
 .footer-emerald .footer-contacts svg {color:#a7dfbf;flex:0 0 19px;width:19px;height:19px;}
 .footer-emerald .footer-links a:is(:hover,:focus-visible),.footer-emerald .footer-contacts a:is(:hover,:focus-visible) {
-  color:#fff;background:linear-gradient(180deg,#096944,#064731 60%,#08714d);border-color:#54c49774;box-shadow:inset 0 0 10px #6de0a640,0 0 9px #35b97e25;text-decoration:none!important;
+  color:#fff;background:linear-gradient(180deg,#08734c,#064c32 56%,#0a8153);border-color:#53d8969c;box-shadow:inset 0 1px 5px #85f1b85c,inset 0 -2px 6px #38d88955,0 1px 8px #2fd3922c;text-decoration:none!important;
 }
 .footer-emerald .footer-links a:is(:hover,:focus-visible)::after {opacity:1;transform:translate(0,-50%) rotate(45deg);}
 .footer-emerald .footer-messengers {gap:9px;}
 .footer-emerald .footer-messengers li {margin:0;min-height:0;display:block;}
 .footer-emerald .footer-messenger-pill {
-  --messenger-color:#82d8f6;--messenger-bg:#123e4b;
+  --messenger-color:#4bc4e7;--messenger-bg:#0d3949;
   display:flex;align-items:center;justify-content:center;gap:8px;
   width:100%;min-height:36px;padding:6px 8px;box-sizing:border-box;
   color:#f1f6f7;border:1px solid var(--messenger-color);border-radius:999px;
@@ -76,8 +76,8 @@ export const footerEmeraldCss = `
   font-size:clamp(.8rem,1vw,.99rem);font-weight:500;line-height:1.2;text-decoration:none!important;
   transition:background .22s ease,box-shadow .22s ease,transform .22s ease;
 }
-.footer-emerald .messenger-whatsapp {--messenger-color:#72dba0;--messenger-bg:#10553d;}
-.footer-emerald .messenger-max {--messenger-color:#a99af1;--messenger-bg:#222d58;}
+.footer-emerald .messenger-whatsapp {--messenger-color:#74d59a;--messenger-bg:#06452e;}
+.footer-emerald .messenger-max {--messenger-color:#a194f4;--messenger-bg:#1e2755;}
 .footer-emerald .footer-messenger-pill svg {color:var(--messenger-color);width:20px;height:20px;flex:0 0 20px;}
 .footer-emerald a.footer-messenger-pill:hover {box-shadow:0 0 14px color-mix(in srgb,var(--messenger-color) 35%,transparent);transform:translateY(-1px);}
 .footer-emerald .footer-messenger-pill[aria-disabled="true"] {cursor:default;}
@@ -85,6 +85,9 @@ export const footerEmeraldCss = `
 .footer-emerald .legal a,.footer-emerald .legal button {text-decoration:none!important;border-radius:5px;}
 .footer-emerald .legal a:hover,.footer-emerald .legal button:hover {color:#d5f4e1;background:#ffffff0b;}
 .footer-emerald :is(a,button):focus-visible {outline:2px solid #c0efd6;outline-offset:3px;}
+@media (min-width:951px){
+  .footer-emerald .footer-brand {align-self:start;}
+}
 @media (max-width:1120px) and (min-width:951px){
   .footer-emerald .footer-grid {grid-template-columns:minmax(0,.85fr) minmax(0,2.6fr);gap:24px;}
   .footer-emerald .footer-panel-art {width:86%;}
@@ -100,7 +103,7 @@ export const footerEmeraldCss = `
   .footer-emerald .footer-brand::before {
     display:block;clip-path:polygon(0 0,100% 0,88% 100%,0 100%);
     background:
-      radial-gradient(ellipse at 19% 10%,#23be9359,transparent 46%),
+      radial-gradient(ellipse at 17% 5%,#25c49a78,transparent 53%),
       radial-gradient(ellipse at 70% 100%,#1faf8763,transparent 50%),
       linear-gradient(150deg,#064c38,#022e24);
   }

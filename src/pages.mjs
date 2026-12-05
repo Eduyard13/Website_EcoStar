@@ -27,25 +27,19 @@ const sharedBenefits = [
 ];
 const wrap = (body) => `<div class="wrap">${body}</div>`;
 
-const homeTrustIcons = [
-  '<rect x="4" y="7" width="24" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 7h18a3 3 0 0 1 3 3v4H4v-4a3 3 0 0 1 3-3Z"/><path d="M10 4v6M22 4v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="10" cy="18" r="1.2"/><circle cx="16" cy="18" r="1.2"/><circle cx="22" cy="18" r="1.2"/><circle cx="10" cy="23" r="1.2"/><circle cx="16" cy="23" r="1.2"/><circle cx="22" cy="23" r="1.2"/>',
-  '<path d="M2 28V18l4-3v13H2Zm5 0V15l9-6 10 6v13h-4V18l-6-4-6 4v10H7Zm6 0v-8h6v8h-2v-6h-2v6h-2ZM20 5V2l7 5v8l-3-2V8l-4-3Zm7 12 3 2v9h-3Z"/>',
-  '<path d="M2 8h19l-3 10H5L2 8Zm18 5h5l5 6v6h-3a4.5 4.5 0 0 0-9 0h-4a4.5 4.5 0 0 0-9 0H3v-4h16l1-8Zm2 2-1 5h6l-4-5h-1Z" fill-rule="evenodd"/><circle cx="9.5" cy="25" r="3.3"/><circle cx="22.5" cy="25" r="3.3"/>',
-  '<path d="M7 3h12l7 7v19H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm12 0v7h7M10 14h11m-11 5h9m-9 6 3-3 3 2 4-2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
-];
 const homeTrustItems = [
-  ['<span class="trust-v2-number">10+</span> лет', 'Опыт работы в сфере приёма, вывоза и переработки строительных отходов', 'Опыт на рынке'],
-  ['Собственная<br>площадка', 'Приём, обработка и размещение материалов на собственной инфраструктуре', 'Москва и МО'],
-  ['Своя техника', 'Собственный парк техники для вывоза, дробления и сортировки материалов', 'Собственный автопарк'],
-  ['Работаем<br>по договору', 'Официальное сопровождение и соответствие требованиям отраслевых систем', 'АИС «ОССиГ» · «Тринити»'],
+  ['01-experience', '<span class="trust-v2-number">10+</span> лет', 'Опыт работы в сфере приёма, вывоза и переработки строительных отходов', 'Опыт на рынке'],
+  ['02-site', 'Собственная площадка', 'Приём, обработка и размещение материалов на собственной инфраструктуре', 'Москва и МО'],
+  ['03-fleet', 'Своя техника', 'Собственный парк техники для вывоза, дробления и сортировки материалов', 'Собственный автопарк'],
+  ['04-contract', 'Работаем по договору', 'Официальное сопровождение и соответствие требованиям отраслевых систем', 'АИС «ОССиГ» · «Тринити»'],
 ];
-const homeTrust = () => `<section class="trust-v2" aria-labelledby="home-trust-heading">
+const homeTrust = (c) => `<section class="trust-v2" aria-labelledby="home-trust-heading">
   <div class="trust-v2-inner">
     <p class="trust-v2-kicker">Преимущества</p>
     <h2 id="home-trust-heading">Почему ЭКОСТАР выбирают <span>в Москве и Московской области</span></h2>
-    <ul class="trust-v2-grid">${homeTrustItems.map(([title, detail, note], i) => `
+    <ul class="trust-v2-grid">${homeTrustItems.map(([photo, title, detail, note]) => `
       <li class="trust-v2-card">
-        <div class="trust-v2-icon" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">${homeTrustIcons[i]}</svg></div>
+        ${c.picture('advantages/' + photo, '', 'trust-v2-photo')}
         <h3>${title}</h3><p>${detail}</p>
         <span class="trust-v2-note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></svg><span>${note}</span></span>
       </li>`).join('')}</ul>
@@ -87,9 +81,9 @@ export function home(c) {
       <p class="home-hero-region"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 4 4 9 7 13 3-4 7-9 7-13a7 7 0 0 0-7-7Zm0 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>${region}</p>
       <a class="button" href="${c.path(request)}">Обсудить проект <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
     </div>
-    ${c.picture('05_recycling_equipment', 'Экскаватор и дробильно-сортировочное оборудование', 'home-hero-photo', true)}
+    ${c.picture('hero-approved', 'Самосвал и дробилка с конвейером на площадке у леса', 'home-hero-photo', true)}
   </section>` +
-    `<div class="home-trust-backdrop">${homeTrust()}</div>` + homeServices(c) + homeCorporate(c);
+    homeTrust(c) + homeServices(c) + homeCorporate(c);
 }
 
 export function waste(c) {

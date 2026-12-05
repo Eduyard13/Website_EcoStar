@@ -32,7 +32,10 @@ for (const [route, html] of pages) if (route !== prefix) assert(!html.includes('
 assert.match(homepage, /<style id="home-trust-style">[\s\S]*?\.trust-v2-grid[\s\S]*?<\/style>/, 'Нет встроенных стилей преимуществ');
 assert.match(homepage, /Почему ЭКОСТАР выбирают <span>в Москве и Московской области<\/span>/);
 assert.equal((homepage.match(/class="trust-v2-card"/g) || []).length, 4);
-assert.equal((homepage.match(/class="trust-v2-icon" aria-hidden="true"><svg width="48" height="48"/g) || []).length, 4);
+assert(!homepage.includes('class="trust-v2-icon"'), 'Остались старые иконки преимуществ');
+const trustPhotos = [...homepage.matchAll(/<img class="trust-v2-photo" src="[^"]*\/advantages\/([^"]+)\.webp"/g)].map((match) => match[1]);
+assert.deepEqual(trustPhotos, ['01-experience', '02-site', '03-fleet', '04-contract']);
+assert.match(homepage, /<img class="home-hero-photo" src="[^"]*\/hero-approved\.webp"/);
 for (const [route, html] of pages) if (route !== prefix) assert(!html.includes('id="home-trust-style"'), 'Стили преимуществ попали на другую страницу');
 
 
@@ -75,7 +78,7 @@ for (const [route, html] of pages) {
     const footer = html.match(/<footer class="footer footer-emerald"[\s\S]*?<\/footer>/)?.[0];
     assert(footer, 'Нет обновлённого футера');
     assert(!footer.includes('Адреса уточняются'));
-    assert.match(footer, /<img src="[^"]*assets\/brand\/footer-logo-emerald\.webp"/);
+    assert.match(footer, /<img src="[^"]*assets\/brand\/footer-logo-emerald\.webp\?v=2"/);
     assert.equal((footer.match(/class="footer-messenger-pill messenger-/g) || []).length, 3);
     for (const messenger of ['telegram','whatsapp','max']) assert(footer.includes('messenger-' + messenger));
     for (const contact of ['+7 926 994-59-99','+7 902 840-55-55','info@oooecostar.ru']) assert(footer.includes(contact));
