@@ -31,7 +31,6 @@ const comparisonRows = [
 ];
 
 const icon = (path) => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
-const recycle = icon('M8 5l2-3a2 2 0 0 1 4 0l4 7m-5-1 5 1 1-5M20 12l2 4a2 2 0 0 1-2 3h-8m3-4-3 4 3 4M8 19H4a2 2 0 0 1-2-3l4-7m1 5L6 9l-5 1');
 const calculator = icon('M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm2 5h8m-8 5h1m6 0h1m-8 5h1m6 0h1');
 
 function card(c, m, eager) {
@@ -80,7 +79,6 @@ export function catalog(c, equipment) {
     <nav class="rental-breadcrumb" aria-label="Хлебные крошки">${c.link('', 'Главная')} <span aria-hidden="true">/</span> <span aria-current="page">Спецтехника в аренду</span></nav>
     <div class="rental-intro"><h1>Аренда спецтехники</h1>
       <p>Спецтехника для земляных работ, планировки площадок, погрузки и перемещения материалов. Условия аренды и подачу согласуем под ваш объект.</p>
-      <div class="rental-mark">${recycle}<span>Техника<br> для строительных<br> и рециклинг-проектов</span></div>
     </div>
     <div class="rental-controls" hidden>
       <div class="rental-typebar">

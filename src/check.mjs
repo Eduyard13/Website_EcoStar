@@ -22,6 +22,14 @@ async function collect(directory) {
 await collect(root);
 assert(pages.has(prefix), 'Нет главной страницы');
 const homepage = pages.get(prefix);
+const rentalPage = pages.get(prefix + 'equipment/');
+assert(rentalPage, 'Нет каталога аренды');
+const rentalIntro = rentalPage.match(/<div class="rental-intro">([\s\S]*?)<\/div>/)?.[1];
+assert(rentalIntro, 'Нет заголовка аренды');
+assert.match(rentalIntro, /^<h1>Аренда спецтехники<\/h1>\s*<p>Спецтехника для земляных работ, планировки площадок, погрузки и перемещения материалов\. Условия аренды и подачу согласуем под ваш объект\.<\/p>\s*$/);
+assert(!rentalIntro.includes('rental-mark') && !rentalIntro.includes('<svg'));
+assert(rentalPage.includes('rental.css?v=rental-intro-v2'));
+
 assert.match(homepage, /<h1 id="home-hero-heading">От стройплощадки <span>к новому ресурсу<\/span><\/h1>/);
 assert.match(homepage, /<title>От стройплощадки к новому ресурсу — ЭкоСтар<\/title>/);
 assert(!homepage.includes('От отходов —'), 'Старый слоган остался на главной');
