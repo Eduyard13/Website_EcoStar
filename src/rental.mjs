@@ -38,14 +38,16 @@ function card(c, m, eager) {
   const route = 'equipment/' + m.slug + '/';
   const purpose = m.purpose[0].toUpperCase() + m.purpose.slice(1);
   return `<article class="rental-card" data-machine="${m.slug}" data-type="${m.category}" data-tasks="${(jobsByModel[m.slug] ?? []).join(' ')}">
-    <a class="rental-photo-link" href="${c.path(route)}">${c.picture(m.slug + '-1', title, 'rental-photo', eager)}</a>
-    <div class="rental-card-body"><div class="rental-card-heading">
-      <h2>${c.link(route, m.model)}</h2>
+    ${c.picture(m.slug + '-1', title, 'rental-photo', eager)}
+    <div class="rental-card-body">
+      <h2>${c.link(route, m.model, 'rental-card-link')}</h2>
+      <p><strong class="rental-model-kind">${escape(m.kind)}</strong> ${escape(purpose)}</p>
       <label class="rental-choice" hidden><input type="checkbox" data-compare value="${m.slug}" aria-label="Сравнить ${escape(m.model)}">Сравнить</label>
-    </div><p><strong class="rental-model-kind">${escape(m.kind)}</strong> ${escape(purpose)}</p><div class="rental-card-actions">
-      <a class="outline" href="${c.path(route)}" aria-label="Подробнее о ${escape(m.model)}">Подробнее <span aria-hidden="true">→</span></a>
-      <a class="button" href="${c.path(route)}#request" data-rental-request="${m.slug}" aria-label="Оставить заявку на ${escape(m.model)}">Оставить заявку</a>
-    </div></div>
+      <div class="rental-card-actions">
+        <a class="button" href="${c.path(route)}#request" data-rental-request="${m.slug}" aria-label="Оставить заявку на ${escape(m.model)}">Оставить заявку</a>
+        <span class="rental-card-arrow" aria-hidden="true">${icon('M6 18 18 6M8 6h10v10')}</span>
+      </div>
+    </div>
   </article>`;
 }
 

@@ -127,7 +127,7 @@ main .home-corporate h2 {
   font-family: Georgia, 'Liberation Serif', 'Times New Roman', serif;
 }
 </style>` : ''}
-${assets.map((name) => `<link rel="stylesheet" href="${asset(name + '.css')}${name === 'rental' ? '?v=rental-intro-v2' : ''}"><script src="${asset(name + '.js')}" defer></script>`).join('')}
+${assets.map((name) => `<link rel="stylesheet" href="${asset(name + '.css')}${name === 'rental' ? '?v=rental-cards-v3' : ''}"><script src="${asset(name + '.js')}" defer></script>`).join('')}
 <style id="footer-emerald-style">${footerEmeraldCss}</style>
 </head><body>${header}<main id="main">${body}</main>${footer}${overlays}</body></html>`;
   return { path, asset, link, button, picture, contacts, form, cta, cards, layout };

@@ -28,7 +28,22 @@ const rentalIntro = rentalPage.match(/<div class="rental-intro">([\s\S]*?)<\/div
 assert(rentalIntro, 'Нет заголовка аренды');
 assert.match(rentalIntro, /^<h1>Аренда спецтехники<\/h1>\s*<p>Спецтехника для земляных работ, планировки площадок, погрузки и перемещения материалов\. Условия аренды и подачу согласуем под ваш объект\.<\/p>\s*$/);
 assert(!rentalIntro.includes('rental-mark') && !rentalIntro.includes('<svg'));
-assert(rentalPage.includes('rental.css?v=rental-intro-v2'));
+assert(rentalPage.includes('rental.css?v=rental-cards-v3'));
+const rentalCards = [...rentalPage.matchAll(/<article class="rental-card" data-machine="([^"]+)"[\s\S]*?<\/article>/g)];
+assert.equal(rentalCards.length, 6);
+for (const [card, slug] of rentalCards) {
+  const links = [...card.matchAll(/<a\b[^>]*href="([^"]+)"/g)];
+  assert.equal(links.length, 2, slug);
+  assert.match(card, /<h2><a class="rental-card-link"/);
+  assert.equal(new URL(links[0][1], origin + prefix + 'equipment/').pathname, prefix + 'equipment/' + slug + '/');
+  const request = new URL(links[1][1], origin + prefix + 'equipment/');
+  assert.equal(request.pathname, prefix + 'equipment/' + slug + '/');
+  assert.equal(request.hash, '#request');
+  assert(card.includes('data-rental-request="' + slug + '"'));
+  assert(card.includes('data-compare value="' + slug + '"'));
+  assert(card.includes('class="rental-card-arrow" aria-hidden="true"'));
+  assert(!card.includes('Подробнее') && !card.includes('rental-photo-link'));
+}
 
 assert.match(homepage, /<h1 id="home-hero-heading">От стройплощадки <span>к новому ресурсу<\/span><\/h1>/);
 assert.match(homepage, /<title>От стройплощадки к новому ресурсу — ЭкоСтар<\/title>/);
