@@ -22,6 +22,19 @@ async function collect(directory) {
 await collect(root);
 assert(pages.has(prefix), 'Нет главной страницы');
 const homepage = pages.get(prefix);
+const gravelPage = pages.get(prefix + 'gravel/');
+assert(gravelPage, 'Нет страницы щебня');
+const gravelHero = gravelPage.match(/<section class="home-hero gravel-hero"[\s\S]*?<\/section>/)?.[0];
+assert(gravelHero, 'Нет обновлённого первого экрана щебня');
+assert.match(gravelHero, /<h1 id="gravel-hero-heading">Вторичный <span>щебень с<\/span> <span>доставкой<\/span><\/h1>/);
+assert.match(gravelHero, /<img class="home-hero-photo" src="[^"]*\/02_gravel\.webp"/);
+assert(gravelHero.includes('Бетонный щебень и отсев. Поможем подобрать фракцию и согласовать доставку.'));
+assert(gravelHero.includes('Запросить расчёт'));
+assert.match(gravelHero, /href="[^"]*gravel\/#request"/);
+assert(gravelPage.includes('id="gravel-hero-style"'));
+for (const [route, html] of pages) if (route !== prefix + 'gravel/') {
+  assert(!html.includes('class="home-hero gravel-hero"') && !html.includes('id="gravel-hero-style"'), 'Стили щебня попали на другую страницу: ' + route);
+}
 const rentalPage = pages.get(prefix + 'equipment/');
 assert(rentalPage, 'Нет каталога аренды');
 const rentalIntro = rentalPage.match(/<div class="rental-intro">([\s\S]*?)<\/div>/)?.[1];

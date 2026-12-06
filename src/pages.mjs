@@ -112,8 +112,15 @@ export function waste(c) {
 export function gravel(c) {
   const fields = select('fraction', 'Фракция', fractions) + input('volume', 'Объём, м³') +
     input('address', 'Адрес доставки') + input('date', 'Желаемые сроки');
-  return hero(c, 'Вторичный щебень с доставкой', 'Бетонный щебень и отсев. Поможем подобрать фракцию и согласовать доставку.',
-    '02_gravel', 'Насыпь щебня без указания фракции', c.button('gravel/#request', 'Запросить расчёт')) +
+  return `<section class="home-hero gravel-hero" aria-labelledby="gravel-hero-heading">
+    <div class="home-hero-content">
+      <p class="region">${region}</p>
+      <h1 id="gravel-hero-heading">Вторичный <span>щебень с</span> <span>доставкой</span></h1>
+      <p class="home-hero-intro">Бетонный щебень и отсев. Поможем подобрать фракцию и согласовать доставку.</p>
+      <a class="button" href="${c.path('gravel/#request')}">Запросить расчёт <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+    </div>
+    ${c.picture('02_gravel', 'Насыпь щебня без указания фракции', 'home-hero-photo', true)}
+  </section>` +
     wrap(benefits([sharedBenefits[0], ['Собственное производство', 'Дробление и сортировка'], ['Доставка на объект', 'По согласованию']]) +
     section('Выберите фракцию', `<div class="grid four">${fractions.map((f) =>
       `<article class="card fraction"><div class="fraction-placeholder">Фото уточняется</div><div class="card-body"><h3>${f}</h3>

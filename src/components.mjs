@@ -115,6 +115,23 @@ export function components(base, active) {
 <link rel="apple-touch-icon" href="${asset('brand/apple-touch-icon.png')}">
 <link rel="stylesheet" href="${asset('site.css')}?v=services-dropdown"><script src="${asset('site.js')}?v=services-dropdown" defer></script>
 ${body.includes('class="trust-v2"') ? `<style id="home-trust-style">${homeTrustCss}</style>` : ''}
+${body.includes('class="home-hero gravel-hero"') ? `<style id="gravel-hero-style">
+/* Reuse the approved homepage hero and its responsive image mask. Only the gravel page has these refinements. */
+.gravel-hero { min-height: clamp(440px, 42vw, 980px); }
+.gravel-hero .region { font-size: clamp(.88rem, 1.25vw, 1.15rem); margin-bottom: clamp(18px, 2.2vw, 36px); }
+.gravel-hero h1 { line-height: 1.06; margin-bottom: .42em; }
+.gravel-hero .home-hero-intro { max-width: 42ch; margin-bottom: clamp(20px, 2.4vw, 42px); }
+.gravel-hero .home-hero-photo { object-position: center 45%; }
+@media (max-width: 860px) {
+  .gravel-hero { min-height: 390px; }
+}
+@media (max-width: 640px) {
+  .gravel-hero { min-height: 0; }
+  .gravel-hero .region { margin-bottom: 14px; }
+  .gravel-hero .home-hero-intro { margin-bottom: 18px; }
+}
+</style>` : ''}
+
 ${body.includes('class="home-services"') ? `<style id="home-services-style">${homeServicesCss}</style>` : ''}
 ${body.includes('class="home-corporate"') ? `<style id="home-corporate-style">${homeCorporateCss}</style>` : ''}
 ${body.includes('class="home-services"') ? `<style id="home-heading-font">/* Match the rental catalogue heading font; retain all other typography and layout. */
