@@ -121,8 +121,7 @@ export function gravel(c) {
     </div>
     ${c.picture('02_gravel', 'Насыпь щебня без указания фракции', 'home-hero-photo', true)}
   </section>` +
-    wrap(benefits([sharedBenefits[0], ['Собственное производство', 'Дробление и сортировка'], ['Доставка на объект', 'По согласованию']]) +
-    section('Выберите фракцию', `<div class="grid four">${fractions.map((f) =>
+    wrap(section('Выберите фракцию', `<div class="grid four">${fractions.map((f) =>
       `<article class="card fraction"><div class="fraction-placeholder">Фото уточняется</div><div class="card-body"><h3>${f}</h3>
       <a class="button fraction-link" href="#request" data-fraction="${f}">Запросить цену ↗</a></div></article>`).join('')}</div>`) +
     section('Рассчитаем стоимость поставки', `<div class="pale"><p>Стоимость партии менее 16 м³ уточняется отдельно.</p>${c.form({fields})}</div>`, 'request') +

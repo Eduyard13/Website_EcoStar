@@ -32,6 +32,9 @@ assert(gravelHero.includes('Бетонный щебень и отсев. Пом�
 assert(gravelHero.includes('Запросить расчёт'));
 assert.match(gravelHero, /href="[^"]*gravel\/#request"/);
 assert(gravelPage.includes('id="gravel-hero-style"'));
+assert(!gravelPage.includes('<ul class="benefits">'), 'Удалённый блок преимуществ остался на странице щебня');
+assert(gravelPage.includes('Выберите фракцию'), 'Нет выбора фракции');
+assert(pages.get(prefix + 'waste/')?.includes('<ul class="benefits">'), 'Затронут блок преимуществ страницы отходов');
 for (const [route, html] of pages) if (route !== prefix + 'gravel/') {
   assert(!html.includes('class="home-hero gravel-hero"') && !html.includes('id="gravel-hero-style"'), 'Стили щебня попали на другую страницу: ' + route);
 }
