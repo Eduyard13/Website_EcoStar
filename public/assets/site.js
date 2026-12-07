@@ -2,20 +2,25 @@ const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#primary-nav');
 const mobile = matchMedia('(max-width: 860px)');
 const servicesDisclosure = nav.querySelector('.services-disclosure');
-const servicesToggle = servicesDisclosure.querySelector('summary');
+const servicesToggle = servicesDisclosure.querySelector('.services-toggle');
+const servicesHomeLink = servicesDisclosure.querySelector('.services-home-link');
 const servicesSubmenu = servicesDisclosure.querySelector('.services-submenu');
 const hover = matchMedia('(hover: hover)');
 
-function syncServices() {
-  servicesToggle.setAttribute('aria-expanded', String(servicesDisclosure.open));
-}
-
 function setServices(open) {
-  servicesDisclosure.open = open;
-  syncServices();
+  servicesSubmenu.hidden = !open;
+  servicesToggle.setAttribute('aria-expanded', String(open));
+  servicesToggle.setAttribute('aria-label', open ? 'Закрыть список услуг' : 'Открыть список услуг');
 }
 
-servicesDisclosure.addEventListener('toggle', syncServices);
+servicesToggle.addEventListener('click', () => setServices(servicesSubmenu.hidden));
+servicesHomeLink.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowDown') {
+    event.preventDefault();
+    setServices(true);
+    servicesSubmenu.querySelector('a').focus();
+  }
+});
 servicesDisclosure.addEventListener('pointerenter', (event) => {
   if (hover.matches && !mobile.matches && event.pointerType === 'mouse') setServices(true);
 });
@@ -143,9 +148,10 @@ function setWidget(open) {
 toggle.addEventListener('click', () => setWidget(panel.hidden));
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape' || settings.open) return;
-  if (servicesDisclosure.open) {
+  if (!servicesSubmenu.hidden) {
     setServices(false);
-    servicesToggle.focus();
+    if (mobile.matches || !hover.matches) servicesToggle.focus();
+    else servicesHomeLink.focus();
   } else if (!panel.hidden) setWidget(false);
   else if (!nav.hidden && mobile.matches) {
     setMenu(false);

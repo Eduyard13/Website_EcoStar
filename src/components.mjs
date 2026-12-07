@@ -41,14 +41,15 @@ export function components(base, active) {
     `<article class="card">${picture(photo, alt)}<div class="card-body"><h3>${link(route, title)}</h3><p>${detail}</p>${link(route, 'Подробнее ↗', 'more')}</div></article>`).join('')}</div>`;
   const headerNav = menu.map(([route, label]) => {
     if (route) return `<a class="primary-nav-item" href="${path(route)}" ${route === active ? 'aria-current="page"' : ''}>${label}</a>`;
-    return `<details class="services-disclosure">
-      <summary class="primary-nav-item" aria-controls="services-submenu"${active === '' ? ' aria-current="location"' : ''}>${label}</summary>
-      <ul class="services-submenu" id="services-submenu">
+    return `<div class="services-disclosure">
+      <a class="primary-nav-item services-home-link" href="${path('')}"${active === '' ? ' aria-current="location"' : ''}>${label}</a>
+      <button class="services-toggle" type="button" aria-label="Открыть список услуг" aria-controls="services-submenu" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <ul class="services-submenu" id="services-submenu" hidden>
         <li>${link('waste/', 'Сдать отходы')}</li>
         <li>${link('gravel/', 'Купить щебень')}</li>
         <li>${link('equipment/', 'Арендовать технику')}</li>
       </ul>
-    </details>`;
+    </div>`;
   }).join('');
   const header = `<a class="skip" href="#main">К содержанию</a><header class="site-header"><div class="wrap header-inner">
     ${logo}<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" hidden>Меню</button>
@@ -112,7 +113,7 @@ export function components(base, active) {
 <link rel="icon" href="${asset('brand/favicon.ico')}" sizes="16x16 32x32">
 <link rel="icon" href="${asset('brand/favicon-48.png')}" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="${asset('brand/apple-touch-icon.png')}">
-<link rel="stylesheet" href="${asset('site.css')}?v=services-dropdown"><script src="${asset('site.js')}?v=services-dropdown" defer></script>
+<link rel="stylesheet" href="${asset('site.css')}?v=services-home-link"><script src="${asset('site.js')}?v=services-home-link" defer></script>
 ${body.includes('class="trust-v2"') ? `<style id="home-trust-style">${homeTrustCss}</style>` : ''}
 ${body.includes('class="home-hero gravel-hero"') ? `<style id="gravel-hero-style">
 /* Reuse the approved homepage hero and its responsive image mask. Only the gravel page has these refinements. */

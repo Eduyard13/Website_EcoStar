@@ -33,12 +33,13 @@ async function checkHomeServices(page, mobile) {
   }))), ['01-waste-truck.webp', '02-gravel-conveyor.webp', '03-equipment-loader.webp']);
   if (!mobile) await services.screenshot({ path: output + '/pages-services.png' });
   await page.evaluate(() => scrollTo(0, 0));
-  const summary = page.locator('#primary-nav .services-disclosure summary');
+  const homeLink = page.locator('#primary-nav .services-home-link');
+  assert.equal(new URL(await homeLink.getAttribute('href'), base).pathname, base.pathname);
   if (mobile) {
     await page.locator('.menu-toggle').tap();
-    await summary.tap();
+    await page.locator('#primary-nav .services-toggle').tap();
   } else {
-    await summary.hover();
+    await homeLink.hover();
   }
   const submenu = page.locator('#services-submenu');
   await submenu.waitFor();
@@ -52,6 +53,17 @@ async function checkHomeServices(page, mobile) {
   await page.screenshot({ path: output + (mobile ? '/pages-menu-mobile.png' : '/pages-menu-hover.png') });
   await page.keyboard.press('Escape');
   await submenu.waitFor({ state: 'hidden' });
+  await open(page, 'gravel/');
+  if (mobile) await page.locator('.menu-toggle').tap();
+  const link = page.locator('#primary-nav .services-home-link');
+  if (mobile) await link.tap();
+  else {
+    await link.hover();
+    await submenu.waitFor();
+    await link.click();
+  }
+  await page.waitForURL(url => url.pathname === base.pathname);
+  await page.locator('#services').waitFor();
 }
 
 async function main() {

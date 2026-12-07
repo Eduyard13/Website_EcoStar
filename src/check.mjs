@@ -195,7 +195,10 @@ for (const [route, html] of pages) {
   const primaryBar = primaryNav.replace(submenu[0], '');
   const primaryItems = [...primaryBar.matchAll(/<(a|summary)\b[^>]*>([^<]+)<\/\1>/g)].map((match) => match[2]);
   assert.deepEqual(primaryItems, ['Услуги', 'О компании', 'Документы', 'Контакты'], route);
-  assert.match(primaryBar, /<summary class="primary-nav-item" aria-controls="services-submenu"/);
+  const servicesHome = primaryBar.match(/<a class="primary-nav-item services-home-link" href="([^"]*)"[^>]*>Услуги<\/a>/);
+  assert(servicesHome, 'Услуги должны быть ссылкой на главную: ' + route);
+  assert.equal(new URL(servicesHome[1], origin + route).pathname, prefix);
+  assert.match(primaryBar, /<button class="services-toggle"[^>]*aria-controls="services-submenu" aria-expanded="false"/);
   const submenuItems = [...submenu[1].matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([^<]+)<\/a>/g)]
     .map((match) => [match[2], new URL(match[1], origin + route).pathname]);
   assert.deepEqual(submenuItems, [
@@ -208,7 +211,7 @@ for (const [route, html] of pages) {
   const activeItems = [...primaryBar.matchAll(/<(a|summary)\b[^>]*aria-current="(?:page|location)"[^>]*>([^<]+)<\/\1>/g)]
     .map((match) => match[2]);
   assert.deepEqual(activeItems, expectedActive ? [expectedActive] : [], route);
-  assert(html.includes('site.css?v=services-dropdown') && html.includes('site.js?v=services-dropdown'), 'Старая версия ресурсов меню: ' + route);
+  assert(html.includes('site.css?v=services-home-link') && html.includes('site.js?v=services-home-link'), 'Старая версия ресурсов меню: ' + route);
 
   assert(html.includes('id="footer-emerald-style"'), 'Нет встроенных стилей футера');
   const footer = html.match(/<footer class="footer footer-emerald"[\s\S]*?<\/footer>/)?.[0];

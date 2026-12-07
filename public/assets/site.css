@@ -57,9 +57,15 @@ li + li { margin-top: .3em; }
 #primary-nav .primary-nav-item:hover::after, #primary-nav .primary-nav-item:focus-visible::after { opacity: .48; transform: scaleX(1); }
 #primary-nav .primary-nav-item[aria-current] { color: #103f29; background: transparent; font-weight: 700; }
 #primary-nav .primary-nav-item[aria-current]::after { opacity: 1; transform: scaleX(1); }
-#primary-nav .services-disclosure { position: relative; min-width: 0; }
-#primary-nav summary.primary-nav-item { cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
-#primary-nav summary.primary-nav-item::-webkit-details-marker { display: none; }
+#primary-nav .services-disclosure { position: relative; min-width: 0; display: flex; align-items: stretch; }
+#primary-nav .services-home-link { flex: 1; }
+#primary-nav .services-toggle { position: absolute; inset: 5px 0 5px auto; width: 24px; display: grid; place-items: center; padding: 0; border: 0; background: #fff; color: #164c33; border-radius: 6px; opacity: 0; pointer-events: none; }
+#primary-nav .services-toggle:focus-visible { opacity: 1; pointer-events: auto; }
+#primary-nav .services-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+@media (max-width: 860px), (hover: none), (any-pointer: coarse) {
+  #primary-nav .services-toggle { position: static; width: 34px; min-height: 44px; flex: 0 0 34px; opacity: 1; pointer-events: auto; background: transparent; }
+  #primary-nav .services-home-link { padding-inline: .5rem .15rem; }
+}
 .services-submenu {
   position: absolute;
   inset: calc(100% + 6px) auto auto 0;
@@ -97,16 +103,8 @@ li + li { margin-top: .3em; }
   font-weight: 650;
   text-decoration: none;
 }
-@supports selector(details::details-content) {
-  .services-disclosure::details-content { opacity: 0; }
-  .services-disclosure:not(:focus-within)::details-content {
-    transition: opacity .15s ease, content-visibility .15s allow-discrete;
-  }
-  .services-disclosure[open]::details-content { opacity: 1; }
-  .services-disclosure:not([open]) .services-submenu { pointer-events: none; }
-}
 @media (prefers-reduced-motion: reduce) {
-  #primary-nav .primary-nav-item, #primary-nav .primary-nav-item::after, .services-disclosure:not(:focus-within)::details-content { transition: none; }
+  #primary-nav .primary-nav-item, #primary-nav .primary-nav-item::after { transition: none; }
 }
 .header-actions { display: flex; align-items: center; gap: 14px; }
 .header-phone { white-space: nowrap; border-inline-start: 1px solid var(--line); padding-inline-start: 14px; font-size: .9rem; font-weight: 750; text-decoration: none; }
