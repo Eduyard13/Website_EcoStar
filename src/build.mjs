@@ -14,7 +14,7 @@ await writeFile(new URL('.nojekyll', output), '');
 const routes = [
   ['', '', 'От стройплощадки к новому ресурсу', pages.home],
   ['waste/', '', 'Приём и вывоз отходов и грунта', pages.waste],
-  ['gravel/', '', 'Вторичный щебень с доставкой', pages.gravel],
+  ['gravel/', '', 'Вторичный щебень самовывозом', pages.gravel],
   ['equipment/', '', 'Аренда спецтехники', (c) => catalog(c, equipment), ['rental']],
   ['about/', 'about/', 'О компании', pages.about],
   ['documents/', 'documents/', 'Документы', pages.documentPage],

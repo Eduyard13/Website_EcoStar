@@ -26,9 +26,9 @@ const gravelPage = pages.get(prefix + 'gravel/');
 assert(gravelPage, 'Нет страницы щебня');
 const gravelHero = gravelPage.match(/<section class="home-hero gravel-hero"[\s\S]*?<\/section>/)?.[0];
 assert(gravelHero, 'Нет обновлённого первого экрана щебня');
-assert.match(gravelHero, /<h1 id="gravel-hero-heading">Вторичный <span>щебень с<\/span> <span>доставкой<\/span><\/h1>/);
+assert.match(gravelHero, /<h1 id="gravel-hero-heading">Вторичный <span>щебень<\/span> <span>самовывозом<\/span><\/h1>/);
 assert.match(gravelHero, /<img class="home-hero-photo" src="[^"]*\/02_gravel\.webp"/);
-assert(gravelHero.includes('Бетонный щебень и отсев. Поможем подобрать фракцию и согласовать доставку.'));
+assert(gravelHero.includes('Бетонный щебень и отсев. Поможем подобрать фракцию и согласовать самовывоз.'));
 assert(gravelHero.includes('Запросить расчёт'));
 assert.match(gravelHero, /href="[^"]*gravel\/#request"/);
 assert(gravelPage.includes('id="gravel-hero-style"'));
@@ -46,7 +46,13 @@ assert.match(gravelPage, /<a class="gravel-pickup-phone" href="tel:\+79269945999
 assert.match(gravelPage, /<a class="button" href="[^"]*\/contacts\/">Связаться с нами/);
 assert.match(gravelPage, /<section class="gravel-pickup-request" id="request"/);
 assert.equal((gravelPage.match(/id="request"/g)||[]).length,1);
-for (const name of ['name','phone','email','fraction','volume','address','date','message']) assert.match(gravelPage, new RegExp('name="' + name + '"'));
+const gravelRequest = gravelPage.match(/<section class="gravel-pickup-request"[\s\S]*?<\/section>/)?.[0];
+assert(gravelRequest);
+for (const name of ['name','phone','email','fraction','volume','message']) assert.match(gravelRequest, new RegExp('name="' + name + '"'));
+assert(!/name="(?:address|date)"|Адрес доставки|Желаемые сроки|Ваш вопрос/.test(gravelRequest));
+assert.match(gravelRequest, /<label class="wide">Объём, м³<input name="volume"/);
+assert.match(gravelRequest, /<label class="wide">Описание <span/);
+assert(gravelRequest.includes('data-message-label="Описание"'));
 for (const [route, html] of pages) {
   if (route !== prefix + 'gravel/') assert(!html.includes('id="gravel-pickup-style"'));
   if (html.includes('class="request-form"')) {

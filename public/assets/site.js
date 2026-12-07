@@ -108,7 +108,7 @@ for (const form of document.querySelectorAll('.request-form')) {
       }
       return;
     }
-    const lines = [...new FormData(form)].filter(([, value]) => value.trim()).map(([key, value]) => labels[key] + ': ' + value.trim());
+    const lines = [...new FormData(form)].filter(([, value]) => value.trim()).map(([key, value]) => (key === 'message' && form.dataset.messageLabel === 'Описание' ? 'Описание' : labels[key]) + ': ' + value.trim());
     const href = 'mailto:' + form.dataset.email + '?subject=' + encodeURIComponent('Заявка для ЭкоСтар') +
       '&body=' + encodeURIComponent(lines.join('\r\n'));
     status.textContent = 'Для завершения отправки подтвердите письмо в почтовом приложении. При необходимости позвоните менеджеру.';

@@ -21,13 +21,13 @@ export function components(base, active) {
   const email = `<a href="mailto:${business.email}">${business.email}</a>`;
   const contacts = business.phones.map(phone).join('') + `<div class="contact-item"><span>Электронная почта</span>${email}</div>`;
   const policies = link('privacy/', 'Политика обработки персональных данных') + link('consent/', 'Согласие на обработку персональных данных');
-  const form = ({ fields = '', compact = false } = {}) => `<form class="request-form" method="post" data-email="${business.email}" data-endpoint="${escape(business.requestEndpoint || '')}">
+  const form = ({ fields = '', compact = false, messageLabel = 'Ваш вопрос' } = {}) => `<form class="request-form" method="post" data-email="${business.email}" data-endpoint="${escape(business.requestEndpoint || '')}" data-message-label="${escape(messageLabel)}">
     <div class="fields">
     <label>Имя <span aria-hidden="true">*</span><input name="name" autocomplete="name" required maxlength="100"></label>
     <label>Телефон <span aria-hidden="true">*</span><input name="phone" type="tel" autocomplete="tel" required pattern="[+0-9 \\(\\)\\-]{7,25}" maxlength="25"></label>
     ${compact ? '' : '<label>Электронная почта<input name="email" type="email" autocomplete="email" maxlength="160"></label>'}
     ${fields}
-    <label class="wide">Ваш вопрос <span aria-hidden="true">*</span><textarea name="message" rows="3" required maxlength="1000"></textarea></label>
+    <label class="wide">${escape(messageLabel)} <span aria-hidden="true">*</span><textarea name="message" rows="3" required maxlength="1000"></textarea></label>
     </div>
     <label class="consent"><input type="checkbox" required><span>Я даю ${link('consent/', 'согласие на обработку персональных данных')} для рассмотрения обращения.</span></label>
     <p class="form-note">${link('privacy/', 'Политика обработки персональных данных')}</p>
@@ -169,6 +169,16 @@ ${body.includes('class="gravel-pickup"') ? `<style id="gravel-pickup-style">
 .gravel-request-panel .form-note { margin: 6px 0 9px; }
 .gravel-request-panel button[type="submit"] { width: min(100%, 300px); margin-top: 6px; min-height: 46px; }
 .gravel-request-panel :is(input, select, textarea):focus-visible { outline: 2px solid #80ba92; outline-offset: 1px; }
+@media (min-width: 951px) {
+  .gravel-pickup-grid { align-items: stretch; }
+  .gravel-pickup-info, .gravel-pickup-request { display: flex; flex-direction: column; }
+  .gravel-pickup-info { padding-bottom: clamp(18px, 2vw, 30px); }
+  .gravel-pickup-self { margin-top: auto; }
+  .gravel-request-panel { flex: 1; display: flex; flex-direction: column; }
+  .gravel-request-panel .request-form { flex: 1; display: flex; flex-direction: column; }
+  .gravel-request-panel .form-note { margin-bottom: 12px; }
+  .gravel-request-panel button[type="submit"] { margin-top: auto; align-self: flex-start; }
+}
 @media (max-width: 950px) {
   .gravel-pickup-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .gravel-pickup h2 { font-size: clamp(1.65rem, 4vw, 2.3rem); }
