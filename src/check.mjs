@@ -44,10 +44,14 @@ for (const [index, label] of ['5–20 мм','20–40 мм','40–70 мм','0–5
   const card = fractionCards[index];
   assert(card.includes('<h3>' + label + '</h3>'));
   assert(card.includes('href="#request" data-fraction="' + label + '"'));
-  assert(card.includes('data-photo-status="' + (index === 0 ? 'confirmed' : 'illustrative') + '"'));
-  assert(card.includes('/gravel-fractions/' + ['fraction-5-20','preview-20-40','preview-40-70','preview-0-5'][index] + '.webp'));
+  assert(card.includes('data-photo-status="confirmed"'));
+  assert(card.includes('/gravel-fractions/' + ['fraction-5-20','fraction-20-40','fraction-40-70','fraction-0-5'][index] + '.webp'));
 }
 assert(!fractionBlock.includes('fraction-placeholder'));
+assert(!fractionBlock.includes('Иллюстрация') && !fractionBlock.includes('preview-'));
+assert(!gravelPage.includes('.gravel-fraction-card[data-photo-status='));
+assert(gravelPage.includes('.gravel-fraction-card:hover { border-color: #80ba92;'));
+assert(gravelPage.includes('background: #eff7ee;'));
 for (const [route, html] of pages) if (route !== prefix + 'gravel/') assert(!html.includes('id="gravel-fractions-style"') && !html.includes('class="gravel-fractions"'), 'Блок фракций на чужой странице: ' + route);
 assert(pages.get(prefix + 'waste/')?.includes('<ul class="benefits">'), 'Затронут блок преимуществ страницы отходов');
 for (const [route, html] of pages) if (route !== prefix + 'gravel/') {

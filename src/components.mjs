@@ -163,18 +163,16 @@ ${body.includes('class="gravel-fractions"') ? `<style id="gravel-fractions-style
   background: #fff; box-shadow: 0 12px 26px rgba(20, 52, 33, .075);
   transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease, background-color .2s ease;
 }
-.gravel-fraction-card[data-photo-status="confirmed"] { border-color: #83b75a; box-shadow: 0 10px 24px rgba(70, 134, 45, .13); }
 .gravel-fraction-media { position: relative; overflow: hidden; border-radius: clamp(11px, 1.05vw, 20px); aspect-ratio: 1.52; background: #e7eee3; }
 .gravel-fraction-photo { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.gravel-fraction-preview-note { position: absolute; right: 7px; bottom: 7px; padding: 3px 7px; border-radius: 6px; background: rgba(255,255,255,.84); color: #3c5845; font-size: .68rem; line-height: 1.2; }
 .gravel-fraction-content { display: flex; flex: 1; flex-direction: column; align-items: stretch; text-align: center; padding: clamp(17px, 1.7vw, 32px) clamp(9px, 2.15vw, 42px) clamp(16px, 1.7vw, 34px); }
 .gravel-fraction-content h3 { font-size: clamp(1.15rem, 2vw, 2.35rem); font-weight: 700; color: #12392a; line-height: 1.14; letter-spacing: -.035em; margin: 0 0 clamp(15px, 1.5vw, 28px); }
 .gravel-fraction-content .button { display: flex; align-items: center; justify-content: center; gap: .45em; margin-top: auto; width: 100%; min-height: clamp(44px, 3.85vw, 74px); padding: .65em .5em; border-radius: clamp(9px, .9vw, 17px); font-size: clamp(.85rem, 1.22vw, 1.4rem); font-weight: 700; white-space: normal; background: linear-gradient(160deg, #1d603f, #10452d); border-color: #174e34; color: #fff; text-decoration: none; }
 .gravel-fraction-content .button svg { flex: 0 0 1em; width: 1em; height: 1em; }
 .gravel-fraction-content .button:is(:hover, :focus-visible) { background: #0e3927; text-decoration: none; }
-.gravel-fraction-card:focus-within { border-color: #83b75a; box-shadow: 0 12px 28px rgba(56, 125, 53, .16); }
+.gravel-fraction-card:has(:focus-visible) { background: #eff7ee; border-color: #80ba92; box-shadow: 0 12px 28px rgba(40, 125, 70, .16); }
 @media (hover: hover) {
-  .gravel-fraction-card:hover { border-color: #83b75a; box-shadow: 0 14px 30px rgba(56,125,53,.17); transform: translateY(-2px); background: #fbfdfb; }
+  .gravel-fraction-card:hover { border-color: #80ba92; box-shadow: 0 14px 30px rgba(40,125,70,.17); transform: translateY(-2px); background: #eff7ee; }
 }
 @media (max-width: 950px) {
   .gravel-fractions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

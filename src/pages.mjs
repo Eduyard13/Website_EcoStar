@@ -126,11 +126,10 @@ export function gravel(c) {
       <div class="wrap gravel-fractions-inner">
         <h2 id="gravel-fractions-heading">Выберите фракцию</h2>
         <div class="gravel-fractions-grid">${fractions.map((f, index) => {
-          const photo = ['fraction-5-20', 'preview-20-40', 'preview-40-70', 'preview-0-5'][index];
-          return `<article class="gravel-fraction-card" data-photo-status="${index === 0 ? 'confirmed' : 'illustrative'}">
+          const photo = ['fraction-5-20', 'fraction-20-40', 'fraction-40-70', 'fraction-0-5'][index];
+          return `<article class="gravel-fraction-card" data-photo-status="confirmed">
             <div class="gravel-fraction-media">
-              ${c.picture('gravel-fractions/' + photo, index === 0 ? 'Фотография вторичного щебня 5–20 мм' : 'Иллюстрация фракции ' + f, 'gravel-fraction-photo')}
-              ${index === 0 ? '' : '<span class="gravel-fraction-preview-note">Иллюстрация</span>'}
+              ${c.picture('gravel-fractions/' + photo, 'Фотография вторичного щебня, фракция ' + f, 'gravel-fraction-photo')}
             </div>
             <div class="gravel-fraction-content"><h3>${escape(f)}</h3>
               <a class="button fraction-link" href="#request" data-fraction="${escape(f)}">Запросить цену <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
