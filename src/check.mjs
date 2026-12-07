@@ -22,6 +22,14 @@ async function collect(directory) {
 await collect(root);
 assert(pages.has(prefix), 'Нет главной страницы');
 const homepage = pages.get(prefix);
+const aboutPage = pages.get(prefix + 'about/');
+const aboutHero = aboutPage?.match(/<section class="about-hero"[\s\S]*?<\/section>/)?.[0];
+assert(aboutHero && aboutPage.includes('id="about-hero-style"'));
+assert(aboutHero.includes('<h1 id="about-hero-heading">О КОМПАНИИ <span>«ЭКОСТАР»</span></h1>'));
+assert(aboutHero.includes('<p>Принимаем строительные отходы, реализуем обработанный щебень и предлагаем спецтехнику в аренду.</p>'));
+assert.match(aboutHero, /<img class="about-hero-photo" src="[^"]*\/04_site_panorama\.webp"/);
+for (const [route, html] of pages) if (route !== prefix + 'about/') assert(!html.includes('id="about-hero-style"') && !html.includes('class="about-hero"'));
+
 const contactsPage = pages.get(prefix + 'contacts/');
 assert(contactsPage && contactsPage.includes('id="contacts-layout-style"'));
 const contactsHero = contactsPage.match(/<section class="contacts-hero"[\s\S]*?<\/section>/)?.[0];

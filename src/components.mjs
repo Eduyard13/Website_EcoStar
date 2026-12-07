@@ -115,6 +115,23 @@ export function components(base, active) {
 <link rel="apple-touch-icon" href="${asset('brand/apple-touch-icon.png')}">
 <link rel="stylesheet" href="${asset('site.css')}?v=services-home-link"><script src="${asset('site.js')}?v=services-home-link" defer></script>
 ${body.includes('class="trust-v2"') ? `<style id="home-trust-style">${homeTrustCss}</style>` : ''}
+${body.includes('class="about-hero"') ? `<style id="about-hero-style">
+/* Approved about hero. Keep the existing source photograph and native text. */
+.about-hero { position: relative; display: flex; align-items: center; isolation: isolate; overflow: hidden; width: 100%; min-height: 0; aspect-ratio: 2048 / 575; background: linear-gradient(110deg,#e7f0e2,#e3eedb 54%,#dcebd4); border-radius: 16px; }
+.about-hero-photo { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 64%; height: 100%; max-width: none; object-fit: cover; object-position: center center; -webkit-mask-image: linear-gradient(to right,transparent 0%,#000 18%); mask-image: linear-gradient(to right,transparent 0%,#000 18%); }
+.about-hero-content { box-sizing: border-box; width: 40%; padding: 24px 0 24px 5.6vw; color: #142f21; font-family: Georgia,'Liberation Serif','Times New Roman',serif; }
+.about-hero h1 { font-family: inherit; font-size: clamp(2rem,4.7vw,7.2rem); font-weight: 400; line-height: 1.02; letter-spacing: -.025em; margin: 0 0 .4em; color: inherit; }
+.about-hero h1 span { display:block; white-space:nowrap; }
+.about-hero p { font-family: inherit; font-size: clamp(1rem,1.95vw,2.7rem); line-height: 1.3; letter-spacing: -.012em; margin: 0; }
+@media (max-width: 1000px) and (min-width: 761px) { .about-hero { min-height: 290px; } .about-hero-content { width: 43%; padding-inline-start: 4vw; } }
+@media (max-width: 760px) {
+  .about-hero { flex-direction: column; aspect-ratio: auto; align-items: stretch; border-radius: 0; }
+  .about-hero-content { width: 100%; padding: 28px 20px 10px; order: -1; }
+  .about-hero h1 { font-size: clamp(1.9rem,7.1vw,3.8rem); }
+  .about-hero p { font-size: clamp(1.05rem,3.8vw,1.45rem); max-width: 48ch; }
+  .about-hero-photo { position: static; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; -webkit-mask-image: linear-gradient(to bottom,transparent 0%,#000 15%); mask-image: linear-gradient(to bottom,transparent 0%,#000 15%); }
+}
+</style>` : ''}
 ${body.includes('class="contacts-hero"') ? `<style id="contacts-hero-style">
 /* Approved compact contacts panorama; native text, exact reference proportions. */
 .contacts-hero { position: relative; display: flex; align-items: center; isolation: isolate; overflow: hidden; width: 100%; min-height: 0; aspect-ratio: 2048 / 682; background: linear-gradient(110deg,#e4f0dc,#e4f1d8 40%,#dcebd4); }
