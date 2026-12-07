@@ -115,6 +115,22 @@ assert(gravelPage.includes('background: #eff7ee;'));
 for (const [route, html] of pages) if (route !== prefix + 'gravel/') assert(!html.includes('id="gravel-fractions-style"') && !html.includes('class="gravel-fractions"'), 'Блок фракций на чужой странице: ' + route);
 assert(!wastePage.includes('<ul class="benefits">'), 'Удалённый блок преимуществ остался на странице отходов');
 assert(wastePage.includes('Что принимаем') && wastePage.includes('Два варианта приёма'), 'Затронуты соседние блоки страницы отходов');
+const acceptance = wastePage.match(/<section class="waste-acceptance"[\s\S]*?<\/section>/)?.[0];
+assert(acceptance && wastePage.includes('id="waste-acceptance-style"'));
+assert(wastePage.indexOf('class="home-hero waste-hero"') < wastePage.indexOf('class="waste-acceptance"'));
+assert(wastePage.indexOf('class="waste-acceptance"') < wastePage.indexOf('Два варианта приёма'));
+const acceptanceCards = [...acceptance.matchAll(/<article class="waste-acceptance-card"[\s\S]*?<\/article>/g)].map(m=>m[0]);
+assert.equal(acceptanceCards.length,2);
+for (const [i,photo] of ['construction','soil'].entries()) {
+  const card = acceptanceCards[i];
+  assert(card.includes('/waste-acceptance/' + photo + '.webp'));
+  assert.equal((card.match(/<li>/g)||[]).length,3);
+  assert.equal((card.match(/<svg /g)||[]).length,3);
+  assert(card.includes('Другие виды — по согласованию состава и кода ФККО'));
+  assert(!card.includes('<details>'));
+}
+assert(acceptanceCards[1].includes('<span>Торф и буровые шламы</span>'));
+for (const [route, html] of pages) if (route !== prefix + 'waste/') assert(!html.includes('id="waste-acceptance-style"') && !html.includes('class="waste-acceptance"'));
 for (const [route, html] of pages) if (route !== prefix + 'gravel/') {
   assert(!html.includes('class="home-hero gravel-hero"') && !html.includes('id="gravel-hero-style"'), 'Стили щебня попали на другую страницу: ' + route);
 }

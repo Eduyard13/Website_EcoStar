@@ -104,12 +104,25 @@ export function waste(c) {
     </div>
     ${c.picture('waste-hero-approved', 'Экскаватор и строительные отходы на площадке', 'home-hero-photo', true)}
   </section>` +
-    wrap(section('Что принимаем', `<div class="grid two">
-      <article class="card">${c.picture('04_site_panorama', 'Строительные обломки и техника')}<div class="card-body"><h3>Строительные отходы</h3>${list(['Бетон и железобетон', 'Кирпич, асфальт и керамика', 'Отходы песка, щебня и песчано-гравийной смеси'])}
-      <details><summary>Другие виды по согласованию</summary><p>Ветки, пни, древесина, гипсокартон, кровельные и изоляционные материалы, стекло и пластик.</p></details></div></article>
-      <article class="card">${c.picture('03_excavator', 'Экскаватор у насыпи')}<div class="card-body"><h3>Грунт</h3>${list(['Грунт с котлованов и других земляных работ', 'Насыпной грунт с примесью строительных материалов', 'Отходы торфа и буровые шламы — после согласования состава и кода ФККО'])}</div></article>
-    </div><p class="notice">Смешанные и другие отходы — по согласованию.</p>`) +
-    section('Два варианта приёма', `<div class="grid two"><article class="pale"><h3>Привезти на площадку</h3><p>Самостоятельная доставка после согласования состава и условий.</p></article>
+    `<section class="waste-acceptance" aria-labelledby="waste-acceptance-heading">
+      <div class="waste-acceptance-inner">
+        <h2 id="waste-acceptance-heading">Что принимаем</h2>
+        <div class="waste-acceptance-grid">
+          ${[
+            ['waste-acceptance/construction', 'Строительные отходы: бетон, кирпич и другие материалы', 'Строительные отходы', ['Бетон и железобетон', 'Кирпич, асфальт и керамика', 'Песок, щебень и песчано-гравийная смесь']],
+            ['waste-acceptance/soil', 'Насыпи грунта на площадке', 'Грунт', ['Грунт с котлованов и других земляных работ', 'Насыпной грунт с примесью строительных материалов', 'Торф и буровые шламы']]
+          ].map(([photo, alt, heading, items]) => `<article class="waste-acceptance-card">
+            ${c.picture(photo, alt, 'waste-acceptance-photo')}
+            <div class="waste-acceptance-content">
+              <h3>${escape(heading)}</h3>
+              <ul class="waste-acceptance-items">${items.map(item => `<li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 17 7 8L28 6"/></svg><span>${escape(item)}</span></li>`).join('')}</ul>
+              <p class="waste-acceptance-note"><span>Другие виды — по согласованию состава и кода ФККО</span></p>
+            </div>
+          </article>`).join('')}
+        </div>
+      </div>
+    </section>` +
+    wrap(section('Два варианта приёма', `<div class="grid two"><article class="pale"><h3>Привезти на площадку</h3><p>Самостоятельная доставка после согласования состава и условий.</p></article>
     <article class="pale"><h3>Согласовать вывоз с объекта</h3><p>Обсудим адрес, объём, транспортирование, сроки и стоимость.</p></article></div>`) +
     c.cta('Работаем официально', 'Договор, АИС «ОССиГ» и платформа «Тринити». При необходимости уточняем код ФККО.') +
     section('Оставьте заявку', `<div class="pale">${c.form({fields})}</div>`, 'request'));

@@ -115,6 +115,35 @@ export function components(base, active) {
 <link rel="apple-touch-icon" href="${asset('brand/apple-touch-icon.png')}">
 <link rel="stylesheet" href="${asset('site.css')}?v=services-home-link"><script src="${asset('site.js')}?v=services-home-link" defer></script>
 ${body.includes('class="trust-v2"') ? `<style id="home-trust-style">${homeTrustCss}</style>` : ''}
+${body.includes('class="waste-acceptance"') ? `<style id="waste-acceptance-style">
+/* Approved acceptance cards: scoped typography and aligned check rows. */
+.waste-acceptance { padding: clamp(24px, 2.3vw, 46px) 0 clamp(32px, 3vw, 60px); background: linear-gradient(135deg,#faf9f4,#f6f7ed); }
+.waste-acceptance-inner { width: min(calc(100% - clamp(32px, 6.2vw, 120px)), 1840px); margin-inline: auto; container-type: inline-size; }
+.waste-acceptance, .waste-acceptance h2, .waste-acceptance h3 { font-family: Georgia, 'Liberation Serif', 'Times New Roman', serif; }
+.waste-acceptance h2 { font-size: clamp(2rem, 3.65vw, 4.25rem); color: #12392a; line-height: 1.08; margin: 0 0 clamp(24px, 2.5vw, 48px); }
+.waste-acceptance h2::after { content: ''; display: inline-block; vertical-align: .28em; margin-inline-start: .45em; width: clamp(30px, 4vw, 76px); height: 3px; border-radius: 2px; background: #748e35; }
+.waste-acceptance-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(16px, 1.4vw, 28px); align-items: stretch; }
+.waste-acceptance-card { display: grid; grid-template-rows: subgrid; grid-row: span 5; min-width: 0; overflow: hidden; border-radius: clamp(18px, 1.7vw, 30px); background: linear-gradient(145deg,#faf9f5,#f4f6ed); border: 1px solid #e0e5d7; box-shadow: 0 14px 28px -17px rgba(37,76,37,.32); }
+.waste-acceptance-photo { display: block; width: 100%; aspect-ratio: 2.16; object-fit: cover; border-radius: clamp(18px, 1.7vw, 30px); }
+.waste-acceptance-content { display: grid; grid-template-rows: subgrid; grid-row: span 4; min-width: 0; padding: 0 clamp(20px, 2.6cqw, 48px) clamp(24px, 2.8cqw, 50px); }
+.waste-acceptance-content h3 { color: #12392a; font-size: clamp(1.65rem, 2.95cqw, 3.4rem); line-height: 1.12; margin: 0; letter-spacing: -.025em; }
+.waste-acceptance-items { grid-row: span 2; list-style: none; padding: 0; margin: 0; display: grid; grid-template-rows: repeat(3,minmax(0,1fr)); }
+.waste-acceptance-items li { display: grid; grid-template-columns: clamp(24px,2.4cqw,44px) minmax(0,1fr); align-items: center; gap: clamp(15px,2.1cqw,38px); padding: clamp(10px,1.05cqw,20px) 0; font-size: clamp(1rem,1.7cqw,1.95rem); line-height: 1.16; color: #1b2b23; }
+.waste-acceptance-items li + li { border-top: 1px solid #d5deca; }
+.waste-acceptance-items svg { width: 100%; color: #21662f; }
+.waste-acceptance-note { display: flex; align-items: center; gap: 12px; color: #526d28; font-style: italic; font-size: clamp(.95rem,1.64cqw,1.85rem); line-height: 1.25; margin: 0; }
+.waste-acceptance-note::after { content: ''; height: 2px; background: #748e35; flex: 1 1 26px; min-width: 18px; }
+@media (min-width: 801px) { .waste-acceptance-grid { row-gap: clamp(14px,1.25vw,24px); } }
+@media (max-width: 800px) {
+  .waste-acceptance-grid { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .waste-acceptance-card, .waste-acceptance-content { display: flex; flex-direction: column; grid-row: auto; }
+  .waste-acceptance-content { gap: 14px; padding: 20px; }
+  .waste-acceptance-content h3 { font-size: clamp(1.65rem,5vw,2.4rem); }
+  .waste-acceptance-items { grid-template-rows: auto; }
+  .waste-acceptance-items li { font-size: clamp(1rem,3.8vw,1.25rem); padding-block: 14px; }
+  .waste-acceptance-note { font-size: 1rem; }
+}
+</style>` : ''}
 ${body.includes('class="home-hero waste-hero"') ? `<style id="waste-hero-style">
 /* Approved waste hero: full-bleed layout and native Georgia text. */
 .waste-hero { min-height: clamp(440px, 42.85vw, 980px); background: radial-gradient(ellipse at 57% 110%, #d2e6cc 0 29%, transparent 29.3%), linear-gradient(120deg,#e9f2e5,#dcebd7 64%); }
