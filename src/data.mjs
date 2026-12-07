@@ -29,15 +29,12 @@ export const documentCategories = [
 ];
 
 export const documents = [
-  { title: 'Перечень отходов и кодов ФККО', categories: ['waste'] },
-  { title: 'Коммерческое предложение на щебень', categories: ['gravel'] },
-  { title: 'Перечень техники и стоимость аренды', categories: ['equipment'] },
-  { title: 'Образец договора', categories: ['forms'] },
-  { title: 'Заявка на приём или вывоз отходов и грунта', categories: ['waste', 'forms'] },
-  { title: 'Заявка на покупку щебня', categories: ['gravel', 'forms'] },
-  { title: 'Заявка на аренду спецтехники', categories: ['equipment', 'forms'] },
-  { title: 'Карточка предприятия', categories: [] },
+  { id: 'company-card', title: 'Карточка предприятия', categories: [], kind: 'company' },
+  { id: 'fkko', title: 'Перечень отходов и кодов ФККО', categories: ['waste'], kind: 'fkko' },
+  { id: 'waste-license', title: 'Лицензия на сбор, транспортировку, обработку и утилизацию отходов III–IV класса опасности', categories: ['waste'], kind: 'license' },
 ];
+// When originals arrive, add file (relative to assets), preview (first-page image),
+// and sizeLabel (verified file size) to each entry. Never publish invented identifiers.
 
 export const fractions = ['5–20 мм', '20–40 мм', '40–70 мм', '0–5 мм · отсев'];
 export const machineCategories = [

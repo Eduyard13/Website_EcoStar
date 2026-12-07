@@ -115,6 +115,51 @@ export function components(base, active) {
 <link rel="apple-touch-icon" href="${asset('brand/apple-touch-icon.png')}">
 <link rel="stylesheet" href="${asset('site.css')}?v=services-home-link"><script src="${asset('site.js')}?v=services-home-link" defer></script>
 ${body.includes('class="trust-v2"') ? `<style id="home-trust-style">${homeTrustCss}</style>` : ''}
+${body.includes('class="documents-catalog"') ? `<style id="documents-catalog-style">
+/* Approved document catalogue. Scoped to this page; global header and footer unchanged. */
+.documents-catalog { width: min(calc(100% - clamp(32px,10vw,160px)),1840px); margin-inline: auto; font-family: Georgia,'Liberation Serif','Times New Roman',serif; }
+.documents-catalog .page-heading { margin: clamp(24px,3vw,52px) 0 clamp(20px,2vw,34px); padding: clamp(20px,2.1vw,38px); border-radius: 20px; background: linear-gradient(110deg,#e3eedb,#f3f6ef); }
+.documents-catalog :is(h1,h2,.intro,.filters button) { font-family: Georgia,'Liberation Serif','Times New Roman',serif; }
+.documents-catalog h1 { font-size: clamp(2.6rem,4.7vw,5.4rem); line-height: 1.05; color: #142e20; margin: 0 0 .18em; letter-spacing: -.025em; }
+.documents-catalog .intro { font-size: clamp(1.05rem,1.7vw,1.9rem); color: #172a21; margin: 0; }
+.documents-catalog .filters { margin-bottom: clamp(18px,1.6vw,28px); gap: 10px; }
+.documents-catalog .filters button { font-size: clamp(1rem,1.25vw,1.35rem); }
+.documents-catalog .filters button:hover { border-color: #79a979; }
+.documents-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(16px,1.15vw,24px); align-items: stretch; }
+.documents-catalog .doc-card { display: flex; flex-direction: column; min-width: 0; text-align: left; border: 1px solid #dce5d8; border-radius: 18px; box-shadow: 0 10px 24px -19px #23492a45; transition: border-color .2s,box-shadow .2s,background-color .2s; }
+.documents-catalog .doc-card[hidden] { display: none; }
+.documents-catalog .doc-card:hover { border-color: #83b28a; box-shadow: 0 12px 25px -14px #2b623b45; background: #f8fbf6; }
+.document-preview { position: relative; display: flex; justify-content: center; align-items: flex-start; aspect-ratio: 1.75; overflow: hidden; background: linear-gradient(135deg,#e4eddd,#f0f5eb); padding-top: 5.5%; container-type: inline-size; }
+.document-paper { width: 77%; min-height: 130%; background: #fff; padding: 3.5% 5%; color: #222; font-family: Arial,sans-serif; position: relative; border: 1px solid #e0e6dc; box-shadow: -7px 7px 0 -2px #f4f6f1,7px 7px 0 -3px #f9faf7,0 5px 16px #324b3340; font-size: 2.15cqw; }
+.document-mock-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid #4d883c; padding-bottom: 5%; margin-bottom: 5%; font-weight: 700; }
+.document-mock-header img { width: 34%; height: auto; }
+.document-mock-title { display: block; font-size: 2.65cqw; text-align: center; margin-bottom: 4%; }
+.document-mock-table { width: 100%; border-collapse: collapse; font-size: 2.05cqw; text-align: left; }
+.document-mock-table :is(th,td) { border: 1px solid #c8d0c6; padding: .5em .35em; }
+.document-mock-table th { font-weight: 400; }
+.document-mock-table thead th { font-weight: 700; background: #edf2eb; text-align: center; }
+.document-mock-line { display: block; width: 78%; height: .42em; background: #d7dfd4; border-radius: 2px; margin-block: .2em; }
+.document-paper--license { text-align: center; background: #f6f9ee; outline: 1px solid #92b39a; outline-offset: -9px; border: 4px double #6f9e79; font-family: Georgia,serif; padding: 6% 4%; }
+.document-license-ornament { width: 17%; aspect-ratio: 1; margin: 0 auto 3%; border: 3px double #87a78b; border-radius: 50%; background: repeating-linear-gradient(45deg,transparent 0 3px,#cbdcc8 3px 4px); }
+.document-mock-license-title { display: block; font-size: 4.9cqw; color: #24452f; }
+.document-paper--license p { font-size: 2.7cqw; line-height: 1.4; margin: .65em 0; }
+.document-paper--license .document-mock-license-note { font-size: 2.2cqw; color: #5d725e; }
+.document-preview-label { position: absolute; right: 9px; bottom: 9px; font: 11px/1.3 Arial,sans-serif; padding: 4px 8px; background: #fff; border: 1px solid #d9e3d5; border-radius: 5px; color: #47634b; }
+.document-original { width: 78%; height: auto; display: block; box-shadow: 0 5px 16px #324b3340; }
+.documents-catalog .card-body { display: flex; flex-direction: column; flex: 1; padding: clamp(18px,1.65vw,32px); }
+.documents-catalog .card-body h2 { font-size: clamp(1.18rem,1.65vw,2rem); color: #15291c; line-height: 1.12; letter-spacing: -.025em; margin: 0 0 18px; }
+.documents-catalog .doc-card:last-child .card-body h2 { font-size: clamp(1.12rem,1.47vw,1.85rem); }
+.document-meta { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-top: auto; }
+.document-file-label { display: flex; align-items: center; gap: 10px; color: #546651; font: clamp(.78rem,1vw,1.05rem)/1.4 Arial,sans-serif; }
+.document-pdf-icon { width: 28px; height: 36px; flex: 0 0 28px; color: #337640; }
+.document-download { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; color: #236331; background: #e8f1e2; }
+.document-download svg { width: 24px; height: 24px; }
+a.document-download:hover { background: #174e34; color: #fff; }
+.document-download-pending { cursor: default; opacity: .65; }
+@media(max-width:900px) { .documents-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:580px) { .documents-grid { grid-template-columns: minmax(0,1fr); } .documents-catalog .card-body h2,.documents-catalog .doc-card:last-child .card-body h2 { font-size: 1.45rem; } .documents-catalog .filters button { font-size: .95rem; padding-inline: 12px; } }
+@media(prefers-reduced-motion:reduce) { .documents-catalog .doc-card { transition: none; } }
+</style>` : ''}
 ${body.includes('class="waste-request-section"') ? `<style id="waste-request-style">
 /* Approved two-column waste request: native controls, no raster UI. */
 .waste-request-section { padding: clamp(28px,3vw,56px) 0 clamp(32px,3.2vw,60px); background: #fff; color: #172a21; }

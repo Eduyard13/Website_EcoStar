@@ -22,6 +22,18 @@ async function collect(directory) {
 await collect(root);
 assert(pages.has(prefix), 'Нет главной страницы');
 const homepage = pages.get(prefix);
+const documentsPage = pages.get(prefix + 'documents/');
+assert(documentsPage && documentsPage.includes('id="documents-catalog-style"'));
+const docCards = [...documentsPage.matchAll(/<article class="card doc-card" id="([^"]+)"[\s\S]*?<\/article>/g)];
+assert.deepEqual(docCards.map(m => m[1]), ['company-card','fkko','waste-license']);
+assert(docCards[0][0].includes('Карточка предприятия'));
+assert(docCards[1][0].includes('Перечень отходов и кодов ФККО'));
+assert(docCards[2][0].includes('Лицензия на сбор, транспортировку, обработку и утилизацию отходов III–IV класса опасности'));
+for (const card of docCards) {
+  if (!card[0].includes(' download ')) assert(card[0].includes('Образец превью') && card[0].includes('ожидается загрузка'));
+}
+for (const [route, html] of pages) if (route !== prefix + 'documents/') assert(!html.includes('id="documents-catalog-style"'));
+
 const wastePage = pages.get(prefix + 'waste/');
 assert(wastePage, 'Нет страницы отходов');
 const wasteHero = wastePage.match(/<section class="home-hero waste-hero"[\s\S]*?<\/section>/)?.[0];

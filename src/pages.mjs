@@ -263,13 +263,30 @@ export function about(c) {
     section('Наши направления', c.cards()) + section('Документы компании', c.link('documents/', 'Смотреть документы ↗', 'outline')) + c.cta());
 }
 
+function documentPreview(c, doc) {
+  if (doc.preview) return `<div class="document-preview"><img class="document-original" loading="lazy" src="${c.asset(doc.preview)}" alt="Первая страница: ${escape(doc.title)}"></div>`;
+  const line = '<span class="document-mock-line"></span>';
+  const companyTable = ['Полное наименование','Сокращённое наименование','ИНН','КПП','ОГРН'].map(label => `<tr><th>${label}</th><td>${line}</td></tr>`).join('');
+  const fkkoTable = Array.from({length: 4}, () => `<tr><td>${line}</td><td>${line}</td><td>${line}</td></tr>`).join('');
+  const content = doc.kind === 'license'
+    ? `<div class="document-license-ornament"></div><strong class="document-mock-license-title">ЛИЦЕНЗИЯ</strong><p>на сбор, транспортировку, обработку<br>и утилизацию отходов III–IV класса опасности</p><p class="document-mock-license-note">Демонстрационное превью</p>`
+    : `<div class="document-mock-header"><img src="${c.asset('brand/logo.webp')}" alt=""><span>ООО «ЭКОСТАР»</span></div><strong class="document-mock-title">${doc.kind === 'company' ? 'КАРТОЧКА ПРЕДПРИЯТИЯ' : 'ПЕРЕЧЕНЬ ОТХОДОВ И КОДОВ ФККО'}</strong><table class="document-mock-table">${doc.kind === 'company' ? companyTable : '<thead><tr><th>Код ФККО</th><th>Наименование отхода</th><th>Класс опасности</th></tr></thead><tbody>' + fkkoTable + '</tbody>'}</table>`;
+  return `<div class="document-preview" aria-label="Демонстрационное превью; оригинал пока не загружен"><div class="document-paper document-paper--${doc.kind}" aria-hidden="true">${content}</div><span class="document-preview-label">Образец превью</span></div>`;
+}
+
 export function documentPage(c) {
-  return wrap(`<div class="page-heading heading-pale"><h1>Документы</h1><p class="intro">Прайсы, перечни и формы заявок</p></div>
-    <section data-filter-group>${filter(documentCategories, 'Все документы')}<div class="grid three">${documents.map((doc) =>
-    `<article class="card doc-card" data-category="${doc.categories.join(' ')}">
-    ${doc.preview ? `<img class="doc-preview" loading="lazy" src="${c.asset(doc.preview)}" alt="Первая страница документа">` : '<div class="doc-placeholder" aria-hidden="true"><span>▤</span></div>'}
-    <div class="card-body"><h2>${doc.title}</h2>${doc.file ? `<a class="button" href="${c.asset(doc.file)}" download>Скачать</a>` : '<p class="status-label">Документ готовится</p>'}</div></article>`).join('')}</div></section>` +
-    c.cta('Нужна помощь с документами?', 'Уточните доступность документов у менеджера.'));
+  const pdfIcon = '<svg class="document-pdf-icon" viewBox="0 0 32 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h15l9 9v27H4zM19 2v10h9"/><text x="16" y="28" fill="currentColor" stroke="none" font-family="Arial,sans-serif" font-size="9" font-weight="700" text-anchor="middle">PDF</text></svg>';
+  const downloadIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m-6-6 6 6 6-6M5 21h14"/></svg>';
+  return `<div class="documents-catalog">
+    <div class="page-heading heading-pale"><h1>Документы</h1><p class="intro">Прайсы, перечни и формы заявок</p></div>
+    <section data-filter-group aria-label="Документы компании">${filter(documentCategories, 'Все документы')}<div class="documents-grid">${documents.map(doc =>
+    `<article class="card doc-card" id="${escape(doc.id)}" data-category="${doc.categories.join(' ')}">
+      ${documentPreview(c, doc)}
+      <div class="card-body"><h2>${escape(doc.title)}</h2>
+      <div class="document-meta"><span class="document-file-label">${pdfIcon}<span>${doc.file ? 'PDF-документ' + (doc.sizeLabel ? ' · ' + escape(doc.sizeLabel) : '') : 'PDF-документ · ожидается загрузка'}</span></span>
+      ${doc.file ? `<a class="document-download" href="${c.asset(doc.file)}" download aria-label="Скачать: ${escape(doc.title)}">${downloadIcon}</a>` : `<span class="document-download document-download-pending" aria-label="Скачивание пока недоступно" title="Документ ещё не загружен">${downloadIcon}</span>`}</div></div></article>`).join('')}</div></section>
+    ${c.cta('Нужна помощь с документами?', 'Уточните доступность документов у менеджера.')}
+  </div>`;
 }
 
 export function contactsPage(c) {
