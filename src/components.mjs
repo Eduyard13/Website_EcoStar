@@ -132,6 +132,73 @@ ${body.includes('class="home-hero gravel-hero"') ? `<style id="gravel-hero-style
 }
 </style>` : ''}
 
+${body.includes('class="gravel-fractions"') ? `<style id="gravel-fractions-style">
+/* Approved gravel fraction block. Scope every rule to this section. */
+.gravel-fractions {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: clamp(32px, 4.1vw, 82px) 0 clamp(30px, 3.2vw, 64px);
+  background: linear-gradient(180deg, #f8faf7 0%, #fff 62%);
+  color: #12392a;
+}
+.gravel-fractions-quarry {
+  position: absolute; z-index: -1; pointer-events: none;
+  top: 0; right: 0; width: min(52%, 1060px); height: auto;
+  aspect-ratio: 928 / 256; object-fit: cover; object-position: right top;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%);
+  mask-image: linear-gradient(90deg, transparent, #000 24%);
+}
+.gravel-fractions-inner { position: relative; }
+.gravel-fractions h2 {
+  display: flex; align-items: center; gap: .45em;
+  font-size: clamp(2rem, 3.25vw, 4rem); font-weight: 700;
+  letter-spacing: -.038em; line-height: 1.08; color: #12392a;
+  margin: 0 0 clamp(30px, 4.1vw, 76px);
+}
+.gravel-fractions h2::after { content: ''; width: clamp(30px, 3.3vw, 65px); height: 3px; border-radius: 2px; background: #6a9c46; flex: 0 0 auto; }
+.gravel-fractions-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.35vw, 26px); align-items: stretch; }
+.gravel-fraction-card {
+  min-width: 0; display: flex; flex-direction: column;
+  padding: clamp(5px, .42vw, 9px);
+  border: 1px solid #e8eee8; border-radius: clamp(16px, 1.6vw, 30px);
+  background: #fff; box-shadow: 0 12px 26px rgba(20, 52, 33, .075);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease, background-color .2s ease;
+}
+.gravel-fraction-card[data-photo-status="confirmed"] { border-color: #83b75a; box-shadow: 0 10px 24px rgba(70, 134, 45, .13); }
+.gravel-fraction-media { position: relative; overflow: hidden; border-radius: clamp(11px, 1.05vw, 20px); aspect-ratio: 1.52; background: #e7eee3; }
+.gravel-fraction-photo { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.gravel-fraction-preview-note { position: absolute; right: 7px; bottom: 7px; padding: 3px 7px; border-radius: 6px; background: rgba(255,255,255,.84); color: #3c5845; font-size: .68rem; line-height: 1.2; }
+.gravel-fraction-content { display: flex; flex: 1; flex-direction: column; align-items: stretch; text-align: center; padding: clamp(17px, 1.7vw, 32px) clamp(9px, 2.15vw, 42px) clamp(16px, 1.7vw, 34px); }
+.gravel-fraction-content h3 { font-size: clamp(1.15rem, 2vw, 2.35rem); font-weight: 700; color: #12392a; line-height: 1.14; letter-spacing: -.035em; margin: 0 0 clamp(15px, 1.5vw, 28px); }
+.gravel-fraction-content .button { display: flex; align-items: center; justify-content: center; gap: .45em; margin-top: auto; width: 100%; min-height: clamp(44px, 3.85vw, 74px); padding: .65em .5em; border-radius: clamp(9px, .9vw, 17px); font-size: clamp(.85rem, 1.22vw, 1.4rem); font-weight: 700; white-space: normal; background: linear-gradient(160deg, #1d603f, #10452d); border-color: #174e34; color: #fff; text-decoration: none; }
+.gravel-fraction-content .button svg { flex: 0 0 1em; width: 1em; height: 1em; }
+.gravel-fraction-content .button:is(:hover, :focus-visible) { background: #0e3927; text-decoration: none; }
+.gravel-fraction-card:focus-within { border-color: #83b75a; box-shadow: 0 12px 28px rgba(56, 125, 53, .16); }
+@media (hover: hover) {
+  .gravel-fraction-card:hover { border-color: #83b75a; box-shadow: 0 14px 30px rgba(56,125,53,.17); transform: translateY(-2px); background: #fbfdfb; }
+}
+@media (max-width: 950px) {
+  .gravel-fractions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gravel-fractions-quarry { width: 58%; opacity: .8; }
+  .gravel-fraction-content h3 { font-size: clamp(1.2rem, 2.6vw, 1.8rem); }
+}
+@media (max-width: 520px) {
+  .gravel-fractions-inner { width: calc(100% - 32px); }
+  .gravel-fractions h2 { font-size: clamp(1.7rem, 7vw, 2.1rem); gap: .35em; margin-bottom: 24px; }
+  .gravel-fractions-quarry { width: 66%; opacity: .45; }
+  .gravel-fractions-grid { gap: 10px; }
+  .gravel-fraction-card { padding: 5px; }
+  .gravel-fraction-content { padding: 13px 3px 8px; }
+  .gravel-fraction-content h3 { font-size: clamp(.98rem, 4vw, 1.25rem); }
+  .gravel-fraction-content .button { font-size: .75rem; min-height: 44px; }
+}
+@media (max-width: 345px) {
+  .gravel-fractions-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gravel-fraction-card { transition: none; }
+  .gravel-fraction-card:hover { transform: none; }
+}
+</style>` : ''}
 ${body.includes('class="home-services"') ? `<style id="home-services-style">${homeServicesCss}</style>` : ''}
 ${body.includes('class="home-corporate"') ? `<style id="home-corporate-style">${homeCorporateCss}</style>` : ''}
 ${body.includes('class="home-services"') ? `<style id="home-heading-font">/* Match the rental catalogue heading font; retain all other typography and layout. */

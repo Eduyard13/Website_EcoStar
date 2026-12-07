@@ -121,10 +121,25 @@ export function gravel(c) {
     </div>
     ${c.picture('02_gravel', 'Насыпь щебня без указания фракции', 'home-hero-photo', true)}
   </section>` +
-    wrap(section('Выберите фракцию', `<div class="grid four">${fractions.map((f) =>
-      `<article class="card fraction"><div class="fraction-placeholder">Фото уточняется</div><div class="card-body"><h3>${f}</h3>
-      <a class="button fraction-link" href="#request" data-fraction="${f}">Запросить цену ↗</a></div></article>`).join('')}</div>`) +
-    section('Рассчитаем стоимость поставки', `<div class="pale"><p>Стоимость партии менее 16 м³ уточняется отдельно.</p>${c.form({fields})}</div>`, 'request') +
+    `<section class="gravel-fractions" aria-labelledby="gravel-fractions-heading">
+      ${c.picture('gravel-fractions/quarry', '', 'gravel-fractions-quarry')}
+      <div class="wrap gravel-fractions-inner">
+        <h2 id="gravel-fractions-heading">Выберите фракцию</h2>
+        <div class="gravel-fractions-grid">${fractions.map((f, index) => {
+          const photo = ['fraction-5-20', 'preview-20-40', 'preview-40-70', 'preview-0-5'][index];
+          return `<article class="gravel-fraction-card" data-photo-status="${index === 0 ? 'confirmed' : 'illustrative'}">
+            <div class="gravel-fraction-media">
+              ${c.picture('gravel-fractions/' + photo, index === 0 ? 'Фотография вторичного щебня 5–20 мм' : 'Иллюстрация фракции ' + f, 'gravel-fraction-photo')}
+              ${index === 0 ? '' : '<span class="gravel-fraction-preview-note">Иллюстрация</span>'}
+            </div>
+            <div class="gravel-fraction-content"><h3>${escape(f)}</h3>
+              <a class="button fraction-link" href="#request" data-fraction="${escape(f)}">Запросить цену <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+            </div>
+          </article>`;
+        }).join('')}</div>
+      </div>
+    </section>` +
+    wrap(section('Рассчитаем стоимость поставки', `<div class="pale"><p>Стоимость партии менее 16 м³ уточняется отдельно.</p>${c.form({fields})}</div>`, 'request') +
     section('Где применяют', `<div class="grid three">${['Дорожное строительство', 'Подъездные дороги', 'Подготовка площадок'].map((name) =>
       `<article class="pale"><h3>${name}</h3></article>`).join('')}</div>`) +
     section('Как происходит доставка', '<ol class="steps"><li>Заявка и расчёт</li><li>Согласование сроков</li><li>Доставка на объект</li><li>Выгрузка в согласованном месте</li></ol>'));
