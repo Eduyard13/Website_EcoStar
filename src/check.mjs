@@ -130,6 +130,9 @@ for (const [i,photo] of ['construction','soil'].entries()) {
   assert(!card.includes('<details>'));
 }
 assert(acceptanceCards[1].includes('<span>Торф и буровые шламы</span>'));
+assert(!wastePage.includes('.waste-acceptance-note::after'), 'Лишняя декоративная полоска в подписи');
+assert(!wastePage.includes('Работаем официально'), 'Удалённый CTA остался на странице отходов');
+assert(wastePage.includes('Оставьте заявку'), 'Затронута форма заявки');
 for (const [route, html] of pages) if (route !== prefix + 'waste/') assert(!html.includes('id="waste-acceptance-style"') && !html.includes('class="waste-acceptance"'));
 for (const [route, html] of pages) if (route !== prefix + 'gravel/') {
   assert(!html.includes('class="home-hero gravel-hero"') && !html.includes('id="gravel-hero-style"'), 'Стили щебня попали на другую страницу: ' + route);

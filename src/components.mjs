@@ -125,14 +125,14 @@ ${body.includes('class="waste-acceptance"') ? `<style id="waste-acceptance-style
 .waste-acceptance-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(16px, 1.4vw, 28px); align-items: stretch; }
 .waste-acceptance-card { display: grid; grid-template-rows: subgrid; grid-row: span 5; min-width: 0; overflow: hidden; border-radius: clamp(18px, 1.7vw, 30px); background: linear-gradient(145deg,#faf9f5,#f4f6ed); border: 1px solid #e0e5d7; box-shadow: 0 14px 28px -17px rgba(37,76,37,.32); }
 .waste-acceptance-photo { display: block; width: 100%; aspect-ratio: 2.16; object-fit: cover; border-radius: clamp(18px, 1.7vw, 30px); }
-.waste-acceptance-content { display: grid; grid-template-rows: subgrid; grid-row: span 4; min-width: 0; padding: 0 clamp(20px, 2.6cqw, 48px) clamp(24px, 2.8cqw, 50px); }
+.waste-acceptance-content { display: grid; grid-template-rows: subgrid; grid-row: span 4; min-width: 0; padding: 0 clamp(20px, 2.6cqw, 48px) clamp(18px, 1.65cqw, 30px); }
 .waste-acceptance-content h3 { color: #12392a; font-size: clamp(1.65rem, 2.95cqw, 3.4rem); line-height: 1.12; margin: 0; letter-spacing: -.025em; }
 .waste-acceptance-items { grid-row: span 2; list-style: none; padding: 0; margin: 0; display: grid; grid-template-rows: repeat(3,minmax(0,1fr)); }
 .waste-acceptance-items li { display: grid; grid-template-columns: clamp(24px,2.4cqw,44px) minmax(0,1fr); align-items: center; gap: clamp(15px,2.1cqw,38px); padding: clamp(10px,1.05cqw,20px) 0; font-size: clamp(1rem,1.7cqw,1.95rem); line-height: 1.16; color: #1b2b23; }
 .waste-acceptance-items li + li { border-top: 1px solid #d5deca; }
 .waste-acceptance-items svg { width: 100%; color: #21662f; }
-.waste-acceptance-note { display: flex; align-items: center; gap: 12px; color: #526d28; font-style: italic; font-size: clamp(.95rem,1.64cqw,1.85rem); line-height: 1.25; margin: 0; }
-.waste-acceptance-note::after { content: ''; height: 2px; background: #748e35; flex: 1 1 26px; min-width: 18px; }
+.waste-acceptance-note { color: #526d28; font-style: italic; font-size: clamp(.85rem,1.39cqw,1.6rem); line-height: 1.25; margin: 0; }
+@media (min-width: 1100px) { .waste-acceptance-note { white-space: nowrap; } }
 @media (min-width: 801px) { .waste-acceptance-grid { row-gap: clamp(14px,1.25vw,24px); } }
 @media (max-width: 800px) {
   .waste-acceptance-grid { grid-template-columns: minmax(0,1fr); gap: 24px; }

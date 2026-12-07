@@ -116,7 +116,7 @@ export function waste(c) {
             <div class="waste-acceptance-content">
               <h3>${escape(heading)}</h3>
               <ul class="waste-acceptance-items">${items.map(item => `<li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 17 7 8L28 6"/></svg><span>${escape(item)}</span></li>`).join('')}</ul>
-              <p class="waste-acceptance-note"><span>Другие виды — по согласованию состава и кода ФККО</span></p>
+              <p class="waste-acceptance-note"><span>Другие виды — по согласованию состава и кода&nbsp;ФККО</span></p>
             </div>
           </article>`).join('')}
         </div>
@@ -124,7 +124,6 @@ export function waste(c) {
     </section>` +
     wrap(section('Два варианта приёма', `<div class="grid two"><article class="pale"><h3>Привезти на площадку</h3><p>Самостоятельная доставка после согласования состава и условий.</p></article>
     <article class="pale"><h3>Согласовать вывоз с объекта</h3><p>Обсудим адрес, объём, транспортирование, сроки и стоимость.</p></article></div>`) +
-    c.cta('Работаем официально', 'Договор, АИС «ОССиГ» и платформа «Тринити». При необходимости уточняем код ФККО.') +
     section('Оставьте заявку', `<div class="pale">${c.form({fields})}</div>`, 'request'));
 }
 
