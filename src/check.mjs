@@ -22,6 +22,20 @@ async function collect(directory) {
 await collect(root);
 assert(pages.has(prefix), 'Нет главной страницы');
 const homepage = pages.get(prefix);
+const contactsPage = pages.get(prefix + 'contacts/');
+assert(contactsPage && contactsPage.includes('id="contacts-layout-style"'));
+const contactAside = contactsPage.match(/<aside class="pale contact-box">[\s\S]*?<\/aside>/)?.[0];
+assert(contactAside && contactAside.includes('Бухгалтерия') && !contactAside.includes('<span>Менеджер</span>'));
+assert(contactAside.includes('Московская область, городской округ Чехов, д. Кулаково, Ланская ул., 2'));
+for (const value of ['7720499234','772001001','1207700124026']) assert(contactAside.includes(value));
+assert(!contactAside.includes('Юридический') && !contactsPage.includes('Юридический и фактический адрес:'));
+assert.equal((contactsPage.match(/id="details"/g)||[]).length,1);
+assert(contactsPage.includes('id="request"') && contactsPage.includes('Расскажите о вашей задаче'));
+assert(contactsPage.indexOf('id="request"') < contactsPage.indexOf('class="contacts-map-section"'));
+assert.match(contactsPage, /data-map="https:\/\/yandex\.ru\/map-widget\/v1\/\?mode=search&amp;text=/);
+assert(contactsPage.includes('Загрузить карту'));
+for(const [route, html] of pages) if(route !== prefix + 'contacts/') assert(!html.includes('id="contacts-layout-style"'));
+
 const documentsPage = pages.get(prefix + 'documents/');
 assert(documentsPage && documentsPage.includes('id="documents-catalog-style"'));
 assert(!documentsPage.includes('data-filter-group') && !documentsPage.includes('data-filter='), 'Фильтры документов должны быть удалены');

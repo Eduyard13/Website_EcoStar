@@ -115,6 +115,38 @@ export function components(base, active) {
 <link rel="apple-touch-icon" href="${asset('brand/apple-touch-icon.png')}">
 <link rel="stylesheet" href="${asset('site.css')}?v=services-home-link"><script src="${asset('site.js')}?v=services-home-link" defer></script>
 ${body.includes('class="trust-v2"') ? `<style id="home-trust-style">${homeTrustCss}</style>` : ''}
+${body.includes('class="grid contact-grid section contacts-layout"') ? `<style id="contacts-layout-style">
+/* Contacts only: address, company details and full-width map. */
+.contacts-layout { align-items: stretch; }
+.contacts-layout .contact-box { display: flex; flex-direction: column; min-width: 0; gap: 0; }
+.contacts-layout .contact-item { padding-block: 14px; border-bottom: 1px solid #d3dfd1; }
+.contacts-layout .contact-item:first-child { padding-top: 0; }
+.contacts-layout .contact-item a { text-decoration: none; }
+.contacts-layout .contact-item a:hover { color: #397c43; }
+.contacts-layout .contacts-address a { display: flex; align-items: flex-start; gap: 10px; font-weight: 400; line-height: 1.5; margin-top: 8px; }
+.contacts-address svg,.contacts-map-header svg { width: 23px; height: 23px; color: #76a850; flex: 0 0 23px; }
+.contacts-details { padding-top: 20px; scroll-margin-top: 110px; }
+.contacts-details h3,.contacts-layout h2,.contacts-map-section h2,.contacts-map-section h3 { font-family: Georgia,'Liberation Serif','Times New Roman',serif; color: #12392a; }
+.contacts-details h3 { margin: 0 0 12px; font-size: clamp(1.45rem,2vw,2rem); }
+.contacts-details strong { font-size: 1.05rem; }
+.contacts-details dl { margin: 12px 0 0; display: grid; gap: 8px; }
+.contacts-details dl div { display: grid; grid-template-columns: 65px minmax(0,1fr); gap: 12px; }
+.contacts-details dt { color: #53665a; }
+.contacts-details dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.contacts-map-section { width: 100%; padding: 0 0 clamp(28px,3vw,56px); background: #fff; }
+.contacts-map-header { width: min(calc(100% - clamp(32px,8vw,140px)),1840px); margin: 0 auto 20px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+.contacts-map-header h2 { font-size: clamp(1.9rem,3vw,3.4rem); margin: 0 0 10px; }
+.contacts-map-header p { display:flex; align-items:center; gap:9px; margin:0; }
+.contacts-map-section .contacts-map { border-radius: 0; border-block: 1px solid #dce5d8; width:100%; min-height: clamp(340px,31vw,560px); padding: 0; gap: 0; background: linear-gradient(125deg,#edf4e9,#f7f9f4); }
+.contacts-map-section .contacts-map iframe { display:block; width:100%; height:clamp(340px,31vw,560px); border:0; }
+.contacts-map-section .contacts-map > a { margin:10px; }
+.contacts-map-prompt { padding:24px; display:grid; justify-items:center; gap:12px; }
+.contacts-map-prompt > svg { width:46px; height:46px; color:#649d48; }
+.contacts-map-prompt h3 { font-size:1.75rem; margin:0; }
+.contacts-map-prompt p { margin:0; }
+.contacts-map-prompt small { color:#52665a; max-width:45ch; }
+@media(max-width:760px){.contacts-map-header { align-items:flex-start; } .contacts-layout .contact-item { padding-block:12px; }}
+</style>` : ''}
 ${body.includes('class="documents-catalog"') ? `<style id="documents-catalog-style">
 /* Approved document catalogue. Scoped to this page; global header and footer unchanged. */
 .documents-catalog { width: min(calc(100% - clamp(32px,10vw,160px)),1840px); margin-inline: auto; font-family: Georgia,'Liberation Serif','Times New Roman',serif; }

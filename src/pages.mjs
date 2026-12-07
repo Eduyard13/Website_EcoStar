@@ -290,11 +290,22 @@ export function documentPage(c) {
 
 export function contactsPage(c) {
   const fields = select('topic', 'Направление', ['Общий вопрос', ...services.map((service) => service[1])]);
-  const map = business.mapVerified
-    ? `<div class="map-placeholder" data-map="${escape(business.map)}"><p>При загрузке Яндекс Карт сторонний сервис может получить технические данные.</p><button class="button" type="button">Загрузить карту</button></div>`
-    : '<div class="map-placeholder"><p>Расположение метки уточняется. За схемой проезда обратитесь к менеджеру.</p></div>';
+  const address = 'Московская область, городской округ Чехов, д. Кулаково, Ланская ул., 2';
+  const mapQuery = encodeURIComponent('Россия, Московская область, Чехов, деревня Кулаково, Ланская улица, 2');
+  const mapUrl = 'https://yandex.ru/maps/?text=' + mapQuery;
+  const widgetUrl = 'https://yandex.ru/map-widget/v1/?mode=search&text=' + mapQuery + '&z=16';
+  const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
   return hero(c, 'Контакты', 'Свяжитесь с нами удобным способом.', '04_site_panorama', 'Работа техники со строительными материалами') +
-    wrap(`<div class="grid contact-grid section"><aside class="pale contact-box">${c.contacts}</aside><section class="pale" id="request"><h2>Расскажите о вашей задаче</h2>${c.form({fields})}</section></div>` +
-      section('Наша площадка', '<p>Схему проезда и условия приёма уточняйте заранее.</p>' + map) +
-      section('Реквизиты', `<div class="pale"><p><strong>ООО «ЭКОСТАР»</strong><br>${business.tax}</p><p>Юридический и фактический адрес: ${business.address}.</p></div>`, 'details'));
+    wrap(`<div class="grid contact-grid section contacts-layout">
+      <aside class="pale contact-box">
+        ${c.contacts.replace('<span>Менеджер</span>', '<span>Бухгалтерия</span>')}
+        <div class="contact-item contacts-address"><span>Собственный полигон</span><a href="${escape(mapUrl)}" target="_blank" rel="noopener noreferrer">${pin}<span>${escape(address)}</span></a></div>
+        <div class="contacts-details" id="details"><h3>Реквизиты</h3><strong>ООО «ЭКОСТАР»</strong><dl><div><dt>ИНН</dt><dd>7720499234</dd></div><div><dt>КПП</dt><dd>772001001</dd></div><div><dt>ОГРН</dt><dd>1207700124026</dd></div></dl></div>
+      </aside>
+      <section class="pale" id="request"><h2>Расскажите о вашей задаче</h2>${c.form({fields})}</section>
+    </div>`) +
+    `<section class="contacts-map-section" aria-labelledby="contacts-map-heading">
+      <div class="contacts-map-header"><div><h2 id="contacts-map-heading">Как нас найти</h2><p>${pin}<span>${escape(address)}</span></p></div><a class="button" href="${escape(mapUrl)}" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах ↗</a></div>
+      <div class="map-placeholder contacts-map" data-map="${escape(widgetUrl)}"><div class="contacts-map-prompt">${pin}<h3>Собственный полигон</h3><p>Загрузите интерактивную карту с указанным адресом.</p><button class="button" type="button">Загрузить карту</button><small>При загрузке Яндекс Карт сторонний сервис может получить технические данные.</small></div></div>
+    </section>`;
 }
