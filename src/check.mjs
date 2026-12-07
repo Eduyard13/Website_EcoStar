@@ -190,7 +190,7 @@ for (const [route, html] of pages) {
   assert.match(html, /<h1(?:\s|>)/, route);
   const primaryNav = html.match(/<nav id="primary-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert(primaryNav, 'Нет главного меню: ' + route);
-  const submenu = primaryNav.match(/<ul class="services-submenu" id="services-submenu">([\s\S]*?)<\/ul>/);
+  const submenu = primaryNav.match(/<ul class="services-submenu" id="services-submenu" hidden>([\s\S]*?)<\/ul>/);
   assert(submenu, 'Нет подменю услуг: ' + route);
   const primaryBar = primaryNav.replace(submenu[0], '');
   const primaryItems = [...primaryBar.matchAll(/<(a|summary)\b[^>]*>([^<]+)<\/\1>/g)].map((match) => match[2]);
