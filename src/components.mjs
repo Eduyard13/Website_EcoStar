@@ -171,7 +171,7 @@ ${body.includes('class="gravel-applications"') ? `<style id="gravel-applications
 ${body.includes('class="gravel-pickup"') ? `<style id="gravel-pickup-style">
 /* Approved pickup and request composition; page-local styles. */
 .gravel-pickup { position: relative; isolation: isolate; overflow: hidden; padding: clamp(24px, 3.2vw, 58px) 0 clamp(26px, 3vw, 54px); }
-.gravel-pickup-decor { position: absolute; z-index: -1; pointer-events: none; left: 0; bottom: 0; width: min(42%, 680px); height: clamp(65px, 8vw, 140px); object-fit: cover; object-position: center bottom; opacity: .16; filter: saturate(.35); mask-image: linear-gradient(0deg,#000,transparent), linear-gradient(90deg,#000 45%,transparent); mask-composite: intersect; }
+.gravel-pickup-decor { position: absolute; z-index: -1; pointer-events: none; left: 0; bottom: 0; width: 100%; max-width: none; height: clamp(65px, 8vw, 140px); object-fit: cover; object-position: center bottom; opacity: .16; filter: saturate(.35); -webkit-mask-image: linear-gradient(0deg,#000,transparent); mask-image: linear-gradient(0deg,#000,transparent); }
 .gravel-pickup-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: clamp(24px, 2.5vw, 48px); align-items: start; }
 .gravel-pickup-info, .gravel-pickup-request { min-width: 0; }
 .gravel-pickup h2 { font-size: clamp(1.5rem, 2.35vw, 2.55rem); line-height: 1.12; color: #12392a; letter-spacing: -.038em; margin: 0 0 clamp(18px, 2vw, 32px); }

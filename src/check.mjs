@@ -56,6 +56,11 @@ for (const [i, [photo, audience]] of [['road-construction','Дорожно-ст�
 }
 for (const [route, html] of pages) if (route !== prefix + 'gravel/') assert(!html.includes('id="gravel-applications-style"') && !html.includes('class="gravel-applications"'));
 assert(gravelPage.includes('id="gravel-pickup-style"'));
+const pickupDecorRule = gravelPage.match(/\.gravel-pickup-decor\s*\{([^}]+)\}/)?.[1];
+assert(pickupDecorRule, 'Нет декоративной полосы щебня');
+assert.match(pickupDecorRule, /(?:^|;\s*)width:\s*100%;/);
+assert.match(pickupDecorRule, /mask-image:\s*linear-gradient\(0deg,#000,transparent\);/);
+assert(!pickupDecorRule.includes('linear-gradient(90deg') && !pickupDecorRule.includes('mask-composite'), 'Полоса не должна затухать по горизонтали');
 assert(gravelPage.indexOf('class="gravel-fractions"') < gravelPage.indexOf('class="gravel-pickup"'));
 assert.match(gravelPage, /<img class="gravel-pickup-photo" src="[^"]*\/01_camion\.webp"/);
 assert(gravelPage.includes('Собственный полигон') && gravelPage.includes('Самовывоз щебня') && gravelPage.includes('в районе деревни Кулаково'));
