@@ -279,7 +279,7 @@ export function documentPage(c) {
   const downloadIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m-6-6 6 6 6-6M5 21h14"/></svg>';
   return `<div class="documents-catalog">
     <div class="page-heading heading-pale"><h1>Документы</h1><p class="intro">Прайсы, перечни и формы заявок</p></div>
-    <section data-filter-group aria-label="Документы компании">${filter(documentCategories, 'Все документы')}<div class="documents-grid">${documents.map(doc =>
+    <section aria-label="Документы компании"><div class="documents-grid">${documents.map(doc =>
     `<article class="card doc-card" id="${escape(doc.id)}" data-category="${doc.categories.join(' ')}">
       ${documentPreview(c, doc)}
       <div class="card-body"><h2>${escape(doc.title)}</h2>
