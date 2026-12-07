@@ -278,7 +278,7 @@ export function documentPage(c) {
   const pdfIcon = '<svg class="document-pdf-icon" viewBox="0 0 32 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 2h15l9 9v27H4zM19 2v10h9"/><text x="16" y="28" fill="currentColor" stroke="none" font-family="Arial,sans-serif" font-size="9" font-weight="700" text-anchor="middle">PDF</text></svg>';
   const downloadIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m-6-6 6 6 6-6M5 21h14"/></svg>';
   return `<div class="documents-catalog">
-    <div class="page-heading heading-pale"><h1>Документы</h1><p class="intro">Прайсы, перечни и формы заявок</p></div>
+    <div class="page-heading heading-pale"><h1>Документы</h1><p class="intro">Реквизиты, ФККО и лицензии</p></div>
     <section aria-label="Документы компании"><div class="documents-grid">${documents.map(doc =>
     `<article class="card doc-card" id="${escape(doc.id)}" data-category="${doc.categories.join(' ')}">
       ${documentPreview(c, doc)}
