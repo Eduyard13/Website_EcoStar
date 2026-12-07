@@ -25,6 +25,7 @@ const homepage = pages.get(prefix);
 const aboutPage = pages.get(prefix + 'about/');
 const aboutHero = aboutPage?.match(/<section class="about-hero"[\s\S]*?<\/section>/)?.[0];
 assert(aboutHero && aboutPage.includes('id="about-hero-style"'));
+assert(!aboutPage.includes('<ul class="benefits">'), 'Удалённый блок преимуществ остался на странице о компании');
 assert(aboutHero.includes('<h1 id="about-hero-heading">О КОМПАНИИ <span>«ЭКОСТАР»</span></h1>'));
 assert(aboutHero.includes('<p>Принимаем строительные отходы, реализуем обработанный щебень и предлагаем спецтехнику в аренду.</p>'));
 assert.match(aboutHero, /<img class="about-hero-photo" src="[^"]*\/04_site_panorama\.webp"/);
