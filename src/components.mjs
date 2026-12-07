@@ -115,6 +115,21 @@ export function components(base, active) {
 <link rel="apple-touch-icon" href="${asset('brand/apple-touch-icon.png')}">
 <link rel="stylesheet" href="${asset('site.css')}?v=services-home-link"><script src="${asset('site.js')}?v=services-home-link" defer></script>
 ${body.includes('class="trust-v2"') ? `<style id="home-trust-style">${homeTrustCss}</style>` : ''}
+${body.includes('class="contacts-hero"') ? `<style id="contacts-hero-style">
+/* Approved compact contacts panorama; native text, exact reference proportions. */
+.contacts-hero { position: relative; display: flex; align-items: center; isolation: isolate; overflow: hidden; width: 100%; min-height: 0; aspect-ratio: 2048 / 682; background: linear-gradient(110deg,#e4f0dc,#e4f1d8 40%,#dcebd4); }
+.contacts-hero-photo { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 70.21484375%; height: 100%; max-width: none; object-fit: cover; object-position: center center; -webkit-mask-image: linear-gradient(to right,transparent 0%,#000 7%); mask-image: linear-gradient(to right,transparent 0%,#000 7%); }
+.contacts-hero-content { box-sizing: border-box; width: 30.5%; padding: 22px 0 22px 3.65vw; font-family: Georgia,'Liberation Serif','Times New Roman',serif; color: #183c20; }
+.contacts-hero h1 { font-family: inherit; font-size: clamp(2.4rem,5.25vw,7.6rem); font-weight: 400; line-height: 1.03; letter-spacing: -.025em; margin: 0 0 .36em; color: inherit; }
+.contacts-hero p { font-family: inherit; font-size: clamp(1.05rem,2.02vw,2.8rem); line-height: 1.18; letter-spacing: -.012em; margin: 0; }
+@media (max-width: 760px) {
+  .contacts-hero { display: flex; flex-direction: column; aspect-ratio: auto; align-items: stretch; }
+  .contacts-hero-content { width: 100%; padding: 28px 20px 10px; order: -1; }
+  .contacts-hero h1 { font-size: clamp(2.4rem,8vw,3.8rem); }
+  .contacts-hero p { font-size: clamp(1.05rem,4vw,1.45rem); }
+  .contacts-hero-photo { position: static; width: 100%; height: auto; aspect-ratio: 1438 / 682; object-fit: cover; -webkit-mask-image: linear-gradient(to bottom,transparent 0%,#000 12%); mask-image: linear-gradient(to bottom,transparent 0%,#000 12%); }
+}
+</style>` : ''}
 ${body.includes('class="grid contact-grid section contacts-layout"') ? `<style id="contacts-layout-style">
 /* Contacts only: address, company details and full-width map. */
 .contacts-layout { align-items: stretch; }

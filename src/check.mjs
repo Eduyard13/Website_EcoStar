@@ -24,6 +24,13 @@ assert(pages.has(prefix), 'Нет главной страницы');
 const homepage = pages.get(prefix);
 const contactsPage = pages.get(prefix + 'contacts/');
 assert(contactsPage && contactsPage.includes('id="contacts-layout-style"'));
+const contactsHero = contactsPage.match(/<section class="contacts-hero"[\s\S]*?<\/section>/)?.[0];
+assert(contactsHero && contactsPage.includes('id="contacts-hero-style"'));
+assert(contactsHero.includes('<h1 id="contacts-hero-heading">Контакты</h1>'));
+assert(contactsHero.includes('<p>Свяжитесь с нами удобным способом.</p>'));
+assert.match(contactsHero, /<img class="contacts-hero-photo" src="[^"]*\/contacts-hero-approved\.webp"/);
+for (const [route, html] of pages) if (route !== prefix + 'contacts/') assert(!html.includes('id="contacts-hero-style"') && !html.includes('class="contacts-hero"'));
+
 const contactAside = contactsPage.match(/<aside class="pale contact-box">[\s\S]*?<\/aside>/)?.[0];
 assert(contactAside && contactAside.includes('Бухгалтерия') && !contactAside.includes('<span>Менеджер</span>'));
 assert(contactAside.includes('Московская область, городской округ Чехов, д. Кулаково, Ланская ул., 2'));

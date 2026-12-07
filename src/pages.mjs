@@ -295,7 +295,10 @@ export function contactsPage(c) {
   const mapUrl = 'https://yandex.ru/maps/?text=' + mapQuery;
   const widgetUrl = 'https://yandex.ru/map-widget/v1/?mode=search&text=' + mapQuery + '&z=16';
   const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
-  return hero(c, 'Контакты', 'Свяжитесь с нами удобным способом.', '04_site_panorama', 'Работа техники со строительными материалами') +
+  return `<section class="contacts-hero" aria-labelledby="contacts-hero-heading">
+    ${c.picture('contacts-hero-approved', 'Иллюстрация перерабатывающего комплекса: вид сверху', 'contacts-hero-photo', true)}
+    <div class="contacts-hero-content"><h1 id="contacts-hero-heading">Контакты</h1><p>Свяжитесь с нами удобным способом.</p></div>
+  </section>` +
     wrap(`<div class="grid contact-grid section contacts-layout">
       <aside class="pale contact-box">
         ${c.contacts.replace('<span>Менеджер</span>', '<span>Бухгалтерия</span>')}
