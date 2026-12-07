@@ -126,7 +126,7 @@ for (const [i,photo] of ['construction','soil'].entries()) {
   assert(card.includes('/waste-acceptance/' + photo + '.webp'));
   assert.equal((card.match(/<li>/g)||[]).length,3);
   assert.equal((card.match(/<svg /g)||[]).length,3);
-  assert(card.includes('Другие виды — по согласованию состава и кода ФККО'));
+  assert(card.includes('Другие виды — по согласованию состава и кода&nbsp;ФККО'));
   assert(!card.includes('<details>'));
 }
 assert(acceptanceCards[1].includes('<span>Торф и буровые шламы</span>'));
