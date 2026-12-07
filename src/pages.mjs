@@ -140,8 +140,7 @@ export function gravel(c) {
     </section>` +
     wrap(section('Рассчитаем стоимость поставки', `<div class="pale"><p>Стоимость партии менее 16 м³ уточняется отдельно.</p>${c.form({fields})}</div>`, 'request') +
     section('Где применяют', `<div class="grid three">${['Дорожное строительство', 'Подъездные дороги', 'Подготовка площадок'].map((name) =>
-      `<article class="pale"><h3>${name}</h3></article>`).join('')}</div>`) +
-    section('Как происходит доставка', '<ol class="steps"><li>Заявка и расчёт</li><li>Согласование сроков</li><li>Доставка на объект</li><li>Выгрузка в согласованном месте</li></ol>'));
+      `<article class="pale"><h3>${name}</h3></article>`).join('')}</div>`));
 }
 
 export function model(c, m) {

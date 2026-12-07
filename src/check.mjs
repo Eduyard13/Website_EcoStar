@@ -34,6 +34,8 @@ assert.match(gravelHero, /href="[^"]*gravel\/#request"/);
 assert(gravelPage.includes('id="gravel-hero-style"'));
 assert(!gravelPage.includes('<ul class="benefits">'), 'Удалённый блок преимуществ остался на странице щебня');
 assert(gravelPage.includes('Выберите фракцию'), 'Нет выбора фракции');
+assert(!gravelPage.includes('Как происходит доставка'), 'Удалённый блок доставки остался');
+assert(gravelPage.includes('Где применяют') && gravelPage.includes('Рассчитаем стоимость поставки'), 'Затронуты соседние блоки');
 const fractionBlock = gravelPage.match(/<section class="gravel-fractions"[\s\S]*?<\/section>/)?.[0];
 assert(fractionBlock, 'Нет нового блока фракций');
 assert(gravelPage.includes('id="gravel-fractions-style"'));
