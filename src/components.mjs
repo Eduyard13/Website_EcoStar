@@ -132,6 +132,12 @@ ${body.includes('class="home-hero gravel-hero"') ? `<style id="gravel-hero-style
 }
 </style>` : ''}
 
+${body.includes('class="home-hero gravel-hero"') ? `<style id="gravel-heading-font">
+/* Same heading family as the homepage and rental catalogue; preserve UI typography. */
+main#main :is(h1, h2, h3, h4, h5, h6) {
+  font-family: Georgia, 'Liberation Serif', 'Times New Roman', serif;
+}
+</style>` : ''}
 ${body.includes('class="gravel-fractions"') ? `<style id="gravel-fractions-style">
 /* Approved gravel fraction block. Scope every rule to this section. */
 .gravel-fractions {

@@ -32,6 +32,8 @@ assert(gravelHero.includes('Бетонный щебень и отсев. Пом�
 assert(gravelHero.includes('Запросить расчёт'));
 assert.match(gravelHero, /href="[^"]*gravel\/#request"/);
 assert(gravelPage.includes('id="gravel-hero-style"'));
+assert.match(gravelPage, /<style id="gravel-heading-font">[\s\S]*?main#main :is\(h1, h2, h3, h4, h5, h6\)\s*\{[\s\S]*?font-family: Georgia, 'Liberation Serif', 'Times New Roman', serif;[\s\S]*?<\/style>/);
+for (const [route, html] of pages) if (route !== prefix + 'gravel/') assert(!html.includes('id="gravel-heading-font"'), 'Типографика щебня попала на другую страницу: ' + route);
 assert(!gravelPage.includes('<ul class="benefits">'), 'Удалённый блок преимуществ остался на странице щебня');
 assert(gravelPage.includes('Выберите фракцию'), 'Нет выбора фракции');
 assert(!gravelPage.includes('Как происходит доставка'), 'Удалённый блок доставки остался');
