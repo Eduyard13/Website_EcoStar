@@ -104,8 +104,7 @@ export function waste(c) {
     </div>
     ${c.picture('waste-hero-approved', 'Экскаватор и строительные отходы на площадке', 'home-hero-photo', true)}
   </section>` +
-    wrap(benefits([sharedBenefits[0], sharedBenefits[1], sharedBenefits[3]]) +
-    section('Что принимаем', `<div class="grid two">
+    wrap(section('Что принимаем', `<div class="grid two">
       <article class="card">${c.picture('04_site_panorama', 'Строительные обломки и техника')}<div class="card-body"><h3>Строительные отходы</h3>${list(['Бетон и железобетон', 'Кирпич, асфальт и керамика', 'Отходы песка, щебня и песчано-гравийной смеси'])}
       <details><summary>Другие виды по согласованию</summary><p>Ветки, пни, древесина, гипсокартон, кровельные и изоляционные материалы, стекло и пластик.</p></details></div></article>
       <article class="card">${c.picture('03_excavator', 'Экскаватор у насыпи')}<div class="card-body"><h3>Грунт</h3>${list(['Грунт с котлованов и других земляных работ', 'Насыпной грунт с примесью строительных материалов', 'Отходы торфа и буровые шламы — после согласования состава и кода ФККО'])}</div></article>

@@ -113,7 +113,8 @@ assert(!gravelPage.includes('.gravel-fraction-card[data-photo-status='));
 assert(gravelPage.includes('.gravel-fraction-card:hover { border-color: #80ba92;'));
 assert(gravelPage.includes('background: #eff7ee;'));
 for (const [route, html] of pages) if (route !== prefix + 'gravel/') assert(!html.includes('id="gravel-fractions-style"') && !html.includes('class="gravel-fractions"'), 'Блок фракций на чужой странице: ' + route);
-assert(pages.get(prefix + 'waste/')?.includes('<ul class="benefits">'), 'Затронут блок преимуществ страницы отходов');
+assert(!wastePage.includes('<ul class="benefits">'), 'Удалённый блок преимуществ остался на странице отходов');
+assert(wastePage.includes('Что принимаем') && wastePage.includes('Два варианта приёма'), 'Затронуты соседние блоки страницы отходов');
 for (const [route, html] of pages) if (route !== prefix + 'gravel/') {
   assert(!html.includes('class="home-hero gravel-hero"') && !html.includes('id="gravel-hero-style"'), 'Стили щебня попали на другую страницу: ' + route);
 }
