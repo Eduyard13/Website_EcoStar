@@ -115,6 +115,30 @@ export function components(base, active) {
 <link rel="apple-touch-icon" href="${asset('brand/apple-touch-icon.png')}">
 <link rel="stylesheet" href="${asset('site.css')}?v=services-home-link"><script src="${asset('site.js')}?v=services-home-link" defer></script>
 ${body.includes('class="trust-v2"') ? `<style id="home-trust-style">${homeTrustCss}</style>` : ''}
+${body.includes('class="home-hero waste-hero"') ? `<style id="waste-hero-style">
+/* Approved waste hero: full-bleed layout and native Georgia text. */
+.waste-hero { min-height: clamp(440px, 42.85vw, 980px); background: radial-gradient(ellipse at 57% 110%, #d2e6cc 0 29%, transparent 29.3%), linear-gradient(120deg,#e9f2e5,#dcebd7 64%); }
+.waste-hero .home-hero-content { width: 49%; padding-inline-start: clamp(22px, 4.85vw, 110px); font-family: Georgia, 'Liberation Serif', 'Times New Roman', serif; }
+.waste-hero .region { font-family: inherit; color: #12392a; font-size: clamp(.95rem, 1.3vw, 1.5rem); margin-bottom: clamp(18px, 3.2vw, 64px); }
+.waste-hero h1 { font-family: inherit; font-size: clamp(2.2rem, 4.95vw, 6.1rem); line-height: .98; font-weight: 400; letter-spacing: -.038em; margin-bottom: .48em; }
+.waste-hero .home-hero-intro { font-family: inherit; font-size: clamp(1.05rem, 1.72vw, 2rem); max-width: 46ch; margin-bottom: clamp(20px, 2.25vw, 44px); }
+.waste-hero .button { font-family: inherit; font-size: clamp(1rem, 1.5vw, 1.8rem); font-weight: 400; }
+.waste-hero .home-hero-photo { width: 56%; object-position: center center; --photo-fade: linear-gradient(to right,transparent 0%,#000 15%); }
+@media (max-width: 860px) {
+  .waste-hero { min-height: 390px; }
+  .waste-hero .home-hero-content { width: 51%; padding-inline-start: clamp(22px, 4vw, 36px); }
+  .waste-hero h1 { font-size: clamp(1.85rem, 4.9vw, 3rem); }
+  .waste-hero .home-hero-photo { width: 55%; }
+}
+@media (max-width: 640px) {
+  .waste-hero { min-height: 0; }
+  .waste-hero .home-hero-content { width: 100%; padding: 28px 20px 12px; }
+  .waste-hero h1 { font-size: clamp(1.95rem, 7.6vw, 3.2rem); }
+  .waste-hero .region { margin-bottom: 18px; }
+  .waste-hero .home-hero-intro { margin-bottom: 18px; }
+  .waste-hero .home-hero-photo { width: 100%; object-position: right center; aspect-ratio: 1.45; --photo-fade: linear-gradient(to bottom,transparent,#000 20%); }
+}
+</style>` : ''}
 ${body.includes('class="home-hero gravel-hero"') ? `<style id="gravel-hero-style">
 /* Reuse the approved homepage hero and its responsive image mask. Only the gravel page has these refinements. */
 .gravel-hero { min-height: clamp(440px, 42vw, 980px); }

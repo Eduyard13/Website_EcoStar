@@ -95,8 +95,15 @@ export function home(c) {
 export function waste(c) {
   const fields = input('waste', 'Вид отходов или грунта') + input('volume', 'Примерный объём и единица') +
     input('address', 'Адрес объекта') + select('transport', 'Нужен ли вывоз?', ['Уточнить', 'Да', 'Нет']) + input('fkko', 'Код ФККО, если известен');
-  return hero(c, 'Приём и вывоз строительных отходов и грунта', 'Привезите отходы на площадку или согласуйте вывоз с объекта.',
-    '01_camion', 'Самосвал на весовой платформе', c.button('waste/#request', 'Обсудить задачу')) +
+  return `<section class="home-hero waste-hero" aria-labelledby="waste-hero-heading">
+    <div class="home-hero-content">
+      <p class="region">${region}</p>
+      <h1 id="waste-hero-heading">Приём и вывоз <span>строительных</span> <span>отходов и грунта</span></h1>
+      <p class="home-hero-intro">Привезите отходы на площадку или согласуйте вывоз с объекта.</p>
+      <a class="button" href="${c.path('waste/#request')}">Обсудить задачу <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+    </div>
+    ${c.picture('waste-hero-approved', 'Экскаватор и строительные отходы на площадке', 'home-hero-photo', true)}
+  </section>` +
     wrap(benefits([sharedBenefits[0], sharedBenefits[1], sharedBenefits[3]]) +
     section('Что принимаем', `<div class="grid two">
       <article class="card">${c.picture('04_site_panorama', 'Строительные обломки и техника')}<div class="card-body"><h3>Строительные отходы</h3>${list(['Бетон и железобетон', 'Кирпич, асфальт и керамика', 'Отходы песка, щебня и песчано-гравийной смеси'])}

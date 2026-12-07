@@ -22,6 +22,17 @@ async function collect(directory) {
 await collect(root);
 assert(pages.has(prefix), 'Нет главной страницы');
 const homepage = pages.get(prefix);
+const wastePage = pages.get(prefix + 'waste/');
+assert(wastePage, 'Нет страницы отходов');
+const wasteHero = wastePage.match(/<section class="home-hero waste-hero"[\s\S]*?<\/section>/)?.[0];
+assert(wasteHero, 'Нет утверждённого первого экрана отходов');
+assert.match(wasteHero, /<h1 id="waste-hero-heading">Приём и вывоз <span>строительных<\/span> <span>отходов и грунта<\/span><\/h1>/);
+assert.match(wasteHero, /<img class="home-hero-photo" src="[^"]*\/waste-hero-approved\.webp"/);
+assert(wasteHero.includes('Привезите отходы на площадку или согласуйте вывоз с объекта.'));
+assert.match(wasteHero, /href="[^"]*waste\/#request"/);
+assert(wasteHero.includes('Обсудить задачу'));
+assert(wastePage.includes('id="waste-hero-style"'));
+for (const [route, html] of pages) if (route !== prefix + 'waste/') assert(!html.includes('id="waste-hero-style"') && !html.includes('class="home-hero waste-hero"'));
 const gravelPage = pages.get(prefix + 'gravel/');
 assert(gravelPage, 'Нет страницы щебня');
 const gravelHero = gravelPage.match(/<section class="home-hero gravel-hero"[\s\S]*?<\/section>/)?.[0];
