@@ -85,13 +85,33 @@ const labels = {
 };
 for (const form of document.querySelectorAll('.request-form')) {
   form.querySelector('button').disabled = false;
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const status = form.querySelector('.form-status');
+    if (form.dataset.endpoint) {
+      const submit = form.querySelector('button[type="submit"]');
+      submit.disabled = true;
+      status.hidden = false;
+      status.textContent = 'Отправляем заявку…';
+      try {
+        const response = await fetch(form.dataset.endpoint, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({fields: Object.fromEntries(new FormData(form)), page: location.pathname, consent: form.querySelector('.consent input').checked})
+        });
+        if (!response.ok || (await response.json()).ok !== true) throw new Error('Request not accepted');
+        status.textContent = 'Заявка принята. Спасибо за обращение!';
+      } catch {
+        status.textContent = 'Не удалось отправить заявку. Повторите попытку или позвоните менеджеру.';
+      } finally {
+        submit.disabled = false;
+      }
+      return;
+    }
     const lines = [...new FormData(form)].filter(([, value]) => value.trim()).map(([key, value]) => labels[key] + ': ' + value.trim());
     const href = 'mailto:' + form.dataset.email + '?subject=' + encodeURIComponent('Заявка для ЭкоСтар') +
       '&body=' + encodeURIComponent(lines.join('\r\n'));
-    const status = form.querySelector('.form-status');
-    status.textContent = 'Отправьте письмо в почтовом приложении. При необходимости позвоните менеджеру.';
+    status.textContent = 'Для завершения отправки подтвердите письмо в почтовом приложении. При необходимости позвоните менеджеру.';
     status.hidden = false;
     location.href = href;
   });

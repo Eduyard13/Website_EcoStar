@@ -1,5 +1,7 @@
 export const business = {
   email: 'info@oooecostar.ru',
+  // Public HTTPS endpoint: POST JSON {fields, page, consent}; return 2xx and {ok:true} only after acceptance. Never store SMTP credentials here.
+  requestEndpoint: '',
   phones: [
     ['Менеджер', '+7 926 994-59-99', '+79269945999'],
     ['Центр консультационного сопровождения', '+7 902 840-55-55', '+79028405555'],

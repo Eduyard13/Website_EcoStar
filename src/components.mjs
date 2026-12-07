@@ -21,7 +21,7 @@ export function components(base, active) {
   const email = `<a href="mailto:${business.email}">${business.email}</a>`;
   const contacts = business.phones.map(phone).join('') + `<div class="contact-item"><span>Электронная почта</span>${email}</div>`;
   const policies = link('privacy/', 'Политика обработки персональных данных') + link('consent/', 'Согласие на обработку персональных данных');
-  const form = ({ fields = '', compact = false } = {}) => `<form class="request-form" data-email="${business.email}">
+  const form = ({ fields = '', compact = false } = {}) => `<form class="request-form" method="post" data-email="${business.email}" data-endpoint="${escape(business.requestEndpoint || '')}">
     <div class="fields">
     <label>Имя <span aria-hidden="true">*</span><input name="name" autocomplete="name" required maxlength="100"></label>
     <label>Телефон <span aria-hidden="true">*</span><input name="phone" type="tel" autocomplete="tel" required pattern="[+0-9 \\(\\)\\-]{7,25}" maxlength="25"></label>
@@ -31,9 +31,8 @@ export function components(base, active) {
     </div>
     <label class="consent"><input type="checkbox" required><span>Я даю ${link('consent/', 'согласие на обработку персональных данных')} для рассмотрения обращения.</span></label>
     <p class="form-note">${link('privacy/', 'Политика обработки персональных данных')}</p>
-    <p class="form-note">Форма откроет черновик письма. Отправьте его из почтового приложения или позвоните менеджеру.</p>
-    <noscript><p>Для подготовки черновика включите JavaScript или напишите на ${email}.</p></noscript>
-    <button class="button" type="submit" disabled>Открыть черновик письма ↗</button>
+    <noscript><p>Для отправки заявки включите JavaScript или напишите на ${email}.</p></noscript>
+    <button class="button" type="submit" disabled>Отправить заявку</button>
     <p class="form-status" role="status" hidden></p>
   </form>`;
   const cta = (title = 'Обсудим вашу задачу', detail = 'Уточним условия вывоза, поставки или аренды.') =>
@@ -136,6 +135,49 @@ ${body.includes('class="home-hero gravel-hero"') ? `<style id="gravel-heading-fo
 /* Same heading family as the homepage and rental catalogue; preserve UI typography. */
 main#main :is(h1, h2, h3, h4, h5, h6) {
   font-family: Georgia, 'Liberation Serif', 'Times New Roman', serif;
+}
+</style>` : ''}
+${body.includes('class="gravel-pickup"') ? `<style id="gravel-pickup-style">
+/* Approved pickup and request composition; page-local styles. */
+.gravel-pickup { position: relative; isolation: isolate; overflow: hidden; padding: clamp(24px, 3.2vw, 58px) 0 clamp(26px, 3vw, 54px); }
+.gravel-pickup-decor { position: absolute; z-index: -1; pointer-events: none; left: 0; bottom: 0; width: min(42%, 680px); height: clamp(65px, 8vw, 140px); object-fit: cover; object-position: center bottom; opacity: .16; filter: saturate(.35); mask-image: linear-gradient(0deg,#000,transparent), linear-gradient(90deg,#000 45%,transparent); mask-composite: intersect; }
+.gravel-pickup-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: clamp(24px, 2.5vw, 48px); align-items: start; }
+.gravel-pickup-info, .gravel-pickup-request { min-width: 0; }
+.gravel-pickup h2 { font-size: clamp(1.5rem, 2.35vw, 2.55rem); line-height: 1.12; color: #12392a; letter-spacing: -.038em; margin: 0 0 clamp(18px, 2vw, 32px); }
+.gravel-pickup h2::after { content: ''; display: inline-block; vertical-align: .28em; margin-inline-start: .4em; width: clamp(22px, 2.4vw, 44px); height: 3px; border-radius: 2px; background: #83b74d; }
+.gravel-pickup-photo { width: 100%; aspect-ratio: 1.94; object-fit: cover; object-position: center 63%; border-radius: 12px; }
+.gravel-pickup-address { display: flex; gap: 12px; align-items: flex-start; margin: clamp(16px, 1.6vw, 26px) 0; line-height: 1.4; }
+.gravel-pickup-address svg, .gravel-pickup-phone svg { color: #72a94b; width: 27px; height: 27px; flex: 0 0 27px; }
+.gravel-pickup-self { border-top: 1px solid #d5e4d3; padding-top: clamp(20px, 2vw, 34px); }
+.gravel-pickup-self h2 { margin-bottom: 12px; }
+.gravel-pickup-self p { margin-bottom: 18px; }
+.gravel-pickup-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px clamp(16px, 2vw, 28px); }
+.gravel-pickup-phone { display: inline-flex; gap: 9px; align-items: center; white-space: nowrap; font-size: clamp(1rem, 1.45vw, 1.45rem); font-weight: 750; color: #12392a; text-decoration: none; }
+.gravel-pickup-phone:hover { color: #297643; }
+.gravel-pickup .button { background: linear-gradient(155deg, #17603d, #10452d); border-color: #174e34; color: white; border-radius: 10px; text-decoration: none; }
+.gravel-pickup .button:hover { background: #103c28; }
+.gravel-pickup-request { scroll-margin-top: 110px; }
+.gravel-request-panel { background: #ebf2e9; padding: clamp(18px, 2vw, 30px); border-radius: 14px; }
+.gravel-request-panel > p { margin: 0 0 16px; }
+.gravel-request-panel .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.gravel-request-panel .fields label { display: block; min-width: 0; font-size: .9rem; }
+.gravel-request-panel .fields input, .gravel-request-panel .fields select, .gravel-request-panel .fields textarea { display: block; margin-top: 5px; font-size: 1rem; font-weight: 400; border-color: #bccbc0; }
+.gravel-request-panel .fields select { font-weight: 600; }
+.gravel-request-panel .fields textarea { min-height: 76px; }
+.gravel-request-panel .consent, .gravel-request-panel .form-note { font-size: .79rem; line-height: 1.45; }
+.gravel-request-panel .consent input { flex: 0 0 auto; }
+.gravel-request-panel .form-note { margin: 6px 0 9px; }
+.gravel-request-panel button[type="submit"] { width: min(100%, 300px); margin-top: 6px; min-height: 46px; }
+.gravel-request-panel :is(input, select, textarea):focus-visible { outline: 2px solid #80ba92; outline-offset: 1px; }
+@media (max-width: 950px) {
+  .gravel-pickup-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .gravel-pickup h2 { font-size: clamp(1.65rem, 4vw, 2.3rem); }
+}
+@media (max-width: 520px) {
+  .gravel-pickup-grid { width: calc(100% - 32px); }
+  .gravel-request-panel .fields { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .gravel-address-break { display: none; }
+  .gravel-pickup-photo { aspect-ratio: 1.65; }
 }
 </style>` : ''}
 ${body.includes('class="gravel-fractions"') ? `<style id="gravel-fractions-style">

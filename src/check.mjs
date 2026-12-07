@@ -38,6 +38,23 @@ assert(!gravelPage.includes('<ul class="benefits">'), 'Удалённый бло
 assert(gravelPage.includes('Выберите фракцию'), 'Нет выбора фракции');
 assert(!gravelPage.includes('Как происходит доставка'), 'Удалённый блок доставки остался');
 assert(gravelPage.includes('Где применяют') && gravelPage.includes('Рассчитаем стоимость поставки'), 'Затронуты соседние блоки');
+assert(gravelPage.includes('id="gravel-pickup-style"'));
+assert(gravelPage.indexOf('class="gravel-fractions"') < gravelPage.indexOf('class="gravel-pickup"'));
+assert.match(gravelPage, /<img class="gravel-pickup-photo" src="[^"]*\/01_camion\.webp"/);
+assert(gravelPage.includes('Собственный полигон') && gravelPage.includes('Самовывоз щебня') && gravelPage.includes('в районе деревни Кулаково'));
+assert.match(gravelPage, /<a class="gravel-pickup-phone" href="tel:\+79269945999"/);
+assert.match(gravelPage, /<a class="button" href="[^"]*\/contacts\/">Связаться с нами/);
+assert.match(gravelPage, /<section class="gravel-pickup-request" id="request"/);
+assert.equal((gravelPage.match(/id="request"/g)||[]).length,1);
+for (const name of ['name','phone','email','fraction','volume','address','date','message']) assert.match(gravelPage, new RegExp('name="' + name + '"'));
+for (const [route, html] of pages) {
+  if (route !== prefix + 'gravel/') assert(!html.includes('id="gravel-pickup-style"'));
+  if (html.includes('class="request-form"')) {
+    assert(!html.includes('Открыть черновик письма') && !html.includes('Форма откроет черновик письма'));
+    assert(html.includes('data-endpoint="'));
+    assert(html.includes('>Отправить заявку</button>'));
+  }
+}
 const fractionBlock = gravelPage.match(/<section class="gravel-fractions"[\s\S]*?<\/section>/)?.[0];
 assert(fractionBlock, 'Нет нового блока фракций');
 assert(gravelPage.includes('id="gravel-fractions-style"'));

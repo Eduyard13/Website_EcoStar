@@ -138,8 +138,29 @@ export function gravel(c) {
         }).join('')}</div>
       </div>
     </section>` +
-    wrap(section('Рассчитаем стоимость поставки', `<div class="pale"><p>Стоимость партии менее 16 м³ уточняется отдельно.</p>${c.form({fields})}</div>`, 'request') +
-    section('Где применяют', `<div class="grid three">${['Дорожное строительство', 'Подъездные дороги', 'Подготовка площадок'].map((name) =>
+    `<section class="gravel-pickup" aria-label="Самовывоз щебня и расчёт поставки">
+      ${c.picture('02_gravel', '', 'gravel-pickup-decor')}
+      <div class="wrap gravel-pickup-grid">
+        <div class="gravel-pickup-info">
+          <h2>Собственный полигон</h2>
+          ${c.picture('01_camion', 'Самосвал у автомобильных весов на площадке', 'gravel-pickup-photo')}
+          <p class="gravel-pickup-address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Московская область, городской округ Чехов,<br class="gravel-address-break"> в районе деревни Кулаково</span></p>
+          <div class="gravel-pickup-self">
+            <h2>Самовывоз щебня</h2>
+            <p>Самовывоз осуществляется по предварительной заявке через сайт или по телефону.</p>
+            <div class="gravel-pickup-actions">
+              <a class="gravel-pickup-phone" href="tel:${business.phones[0][2]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 4 5c-1 1-1 3 0 5 2 4 6 8 10 10 2 1 4 1 5 0l2-3-5-3-2 2c-3-1-5-3-6-6l2-2-3-5Z"/></svg>${escape(business.phones[0][1])}</a>
+              ${c.button('contacts/', 'Связаться с нами')}
+            </div>
+          </div>
+        </div>
+        <section class="gravel-pickup-request" id="request" aria-labelledby="gravel-request-heading">
+          <h2 id="gravel-request-heading">Рассчитаем стоимость поставки</h2>
+          <div class="pale gravel-request-panel"><p>Стоимость партии менее 16 м³ уточняется отдельно.</p>${c.form({fields})}</div>
+        </section>
+      </div>
+    </section>` +
+    wrap(section('Где применяют', `<div class="grid three">${['Дорожное строительство', 'Подъездные дороги', 'Подготовка площадок'].map((name) =>
       `<article class="pale"><h3>${name}</h3></article>`).join('')}</div>`));
 }
 
