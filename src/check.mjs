@@ -24,6 +24,8 @@ assert(pages.has(prefix), 'Нет главной страницы');
 const homepage = pages.get(prefix);
 const documentsPage = pages.get(prefix + 'documents/');
 assert(documentsPage && documentsPage.includes('id="documents-catalog-style"'));
+assert(!documentsPage.includes('data-filter-group') && !documentsPage.includes('data-filter='), 'Фильтры документов должны быть удалены');
+assert(!documentsPage.includes('Нужна помощь с документами?'), 'Удалённая плашка документов осталась');
 const docCards = [...documentsPage.matchAll(/<article class="card doc-card" id="([^"]+)"[\s\S]*?<\/article>/g)];
 assert.deepEqual(docCards.map(m => m[1]), ['company-card','fkko','waste-license']);
 assert(docCards[0][0].includes('Карточка предприятия'));

@@ -285,7 +285,6 @@ export function documentPage(c) {
       <div class="card-body"><h2>${escape(doc.title)}</h2>
       <div class="document-meta"><span class="document-file-label">${pdfIcon}<span>${doc.file ? 'PDF-документ' + (doc.sizeLabel ? ' · ' + escape(doc.sizeLabel) : '') : 'PDF-документ · ожидается загрузка'}</span></span>
       ${doc.file ? `<a class="document-download" href="${c.asset(doc.file)}" download aria-label="Скачать: ${escape(doc.title)}">${downloadIcon}</a>` : `<span class="document-download document-download-pending" aria-label="Скачивание пока недоступно" title="Документ ещё не загружен">${downloadIcon}</span>`}</div></div></article>`).join('')}</div></section>
-    ${c.cta('Нужна помощь с документами?', 'Уточните доступность документов у менеджера.')}
   </div>`;
 }
 

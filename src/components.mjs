@@ -125,7 +125,7 @@ ${body.includes('class="documents-catalog"') ? `<style id="documents-catalog-sty
 .documents-catalog .filters { margin-bottom: clamp(18px,1.6vw,28px); gap: 10px; }
 .documents-catalog .filters button { font-size: clamp(1rem,1.25vw,1.35rem); }
 .documents-catalog .filters button:hover { border-color: #79a979; }
-.documents-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(16px,1.15vw,24px); align-items: stretch; }
+.documents-grid { margin-bottom: clamp(24px,3vw,52px); display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(16px,1.15vw,24px); align-items: stretch; }
 .documents-catalog .doc-card { display: flex; flex-direction: column; min-width: 0; text-align: left; border: 1px solid #dce5d8; border-radius: 18px; box-shadow: 0 10px 24px -19px #23492a45; transition: border-color .2s,box-shadow .2s,background-color .2s; }
 .documents-catalog .doc-card[hidden] { display: none; }
 .documents-catalog .doc-card:hover { border-color: #83b28a; box-shadow: 0 12px 25px -14px #2b623b45; background: #f8fbf6; }
