@@ -137,6 +137,37 @@ main#main :is(h1, h2, h3, h4, h5, h6) {
   font-family: Georgia, 'Liberation Serif', 'Times New Roman', serif;
 }
 </style>` : ''}
+${body.includes('class="gravel-applications"') ? `<style id="gravel-applications-style">
+/* Approved application cards: native text, balanced image and text rows. */
+.gravel-applications { padding: clamp(28px, 3.5vw, 66px) 0 clamp(38px, 4vw, 74px); background: #fff; }
+.gravel-applications-inner { width: min(calc(100% - clamp(40px, 9.2vw, 180px)), 1740px); margin-inline: auto; container-type: inline-size; }
+.gravel-applications h2 { color: #142d22; font-size: clamp(2rem, 3.5vw, 4rem); line-height: 1.08; letter-spacing: -.038em; margin: 0 0 clamp(28px, 3.1vw, 58px); }
+.gravel-applications h2::after { content: ''; display: inline-block; vertical-align: .28em; margin-inline-start: .4em; width: clamp(28px, 2.8vw, 48px); height: 3px; border-radius: 2px; background: #83b74d; }
+.gravel-applications-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(14px, 1.45vw, 28px); align-items: stretch; }
+.gravel-application-card { display: flex; flex-direction: column; min-width: 0; border-radius: clamp(16px,1.5vw,28px); overflow: hidden; background: #f1f6ef; }
+.gravel-application-photo { display: block; width: 100%; aspect-ratio: 1.875; object-fit: cover; border-radius: clamp(16px,1.5vw,28px); }
+.gravel-application-content { font-family: Georgia, 'Liberation Serif', 'Times New Roman', serif; display: flex; flex: 1; flex-direction: column; min-width: 0; padding: clamp(18px, 2.05cqw, 36px); }
+.gravel-application-content h3 { font-size: clamp(1.25rem, 2.22cqw, 2.5rem); font-weight: 700; line-height: 1.13; letter-spacing: -.035em; color: #142d22; margin: 0 0 .65em; min-height: 2.26em; }
+.gravel-application-description { font-size: clamp(1rem, 1.54cqw, 1.75rem); line-height: 1.25; color: #202b23; margin: 0 0 1.05em; min-height: 3.75em; }
+.gravel-application-audience { font-size: clamp(.85rem, 1.38cqw, 1.6rem); font-weight: 700; color: #174b28; line-height: 1.25; border-top: 1px solid #c8daba; padding-top: .85em; margin: auto 0 0; }
+@media (min-width: 1100px) {
+  .gravel-application-content h3 span, .gravel-application-description span { display: block; }
+}
+@media (max-width: 1099px) and (min-width: 761px) {
+  .gravel-applications-inner { width: calc(100% - 48px); }
+  .gravel-application-content { padding: 16px; }
+  .gravel-application-content h3 { min-height: 3.39em; }
+  .gravel-application-description { min-height: 5em; }
+}
+@media (max-width: 760px) {
+  .gravel-applications-inner { width: calc(100% - 32px); }
+  .gravel-applications-grid { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .gravel-application-content { padding: 20px; }
+  .gravel-application-content h3 { font-size: clamp(1.45rem, 4.5vw, 2rem); min-height: 0; }
+  .gravel-application-description { font-size: 1.1rem; min-height: 0; }
+  .gravel-application-audience { font-size: 1rem; }
+}
+</style>` : ''}
 ${body.includes('class="gravel-pickup"') ? `<style id="gravel-pickup-style">
 /* Approved pickup and request composition; page-local styles. */
 .gravel-pickup { position: relative; isolation: isolate; overflow: hidden; padding: clamp(24px, 3.2vw, 58px) 0 clamp(26px, 3vw, 54px); }

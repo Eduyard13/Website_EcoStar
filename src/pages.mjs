@@ -159,8 +159,25 @@ export function gravel(c) {
         </section>
       </div>
     </section>` +
-    wrap(section('Где применяют', `<div class="grid three">${['Дорожное строительство', 'Подъездные дороги', 'Подготовка площадок'].map((name) =>
-      `<article class="pale"><h3>${name}</h3></article>`).join('')}</div>`));
+    `<section class="gravel-applications" aria-labelledby="gravel-applications-heading">
+      <div class="gravel-applications-inner">
+        <h2 id="gravel-applications-heading">Области применения</h2>
+        <div class="gravel-applications-grid">
+          ${[
+            ['road-construction', 'Дорожный каток уплотняет щебёночное основание', ['Дорожное', 'строительство'], ['Устройство дорожных оснований,', 'временных дорог и подъездных', 'путей.'], 'Дорожно-строительные компании'],
+            ['site-preparation', 'Бульдозер подготавливает основание промышленного объекта', ['Подготовка', 'строительных площадок'], ['Отсыпка территорий, подготовка', 'оснований под строительные', 'и промышленные объекты.'], 'Застройщики и генподрядчики'],
+            ['landscaping', 'Подготовка щебёночного основания пешеходной дорожки', ['Благоустройство', 'территорий'], ['Подготовка парковок,', 'пешеходных дорожек и оснований', 'под тротуарные покрытия.'], 'Подрядчики по благоустройству']
+          ].map(([photo, alt, heading, description, audience]) => `<article class="gravel-application-card">
+            ${c.picture('gravel-applications/' + photo, alt, 'gravel-application-photo')}
+            <div class="gravel-application-content">
+              <h3>${heading.map(line => '<span>' + escape(line) + '</span>').join(' ')}</h3>
+              <p class="gravel-application-description">${description.map(line => '<span>' + escape(line) + '</span>').join(' ')}</p>
+              <p class="gravel-application-audience">${escape(audience)}</p>
+            </div>
+          </article>`).join('')}
+        </div>
+      </div>
+    </section>`;
 }
 
 export function model(c, m) {

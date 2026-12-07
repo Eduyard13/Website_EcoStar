@@ -37,7 +37,24 @@ for (const [route, html] of pages) if (route !== prefix + 'gravel/') assert(!htm
 assert(!gravelPage.includes('<ul class="benefits">'), 'Удалённый блок преимуществ остался на странице щебня');
 assert(gravelPage.includes('Выберите фракцию'), 'Нет выбора фракции');
 assert(!gravelPage.includes('Как происходит доставка'), 'Удалённый блок доставки остался');
-assert(gravelPage.includes('Где применяют') && gravelPage.includes('Рассчитаем стоимость поставки'), 'Затронуты соседние блоки');
+assert(gravelPage.includes('Рассчитаем стоимость поставки'), 'Затронута форма расчёта');
+assert(!gravelPage.includes('Где применяют'));
+const applications = gravelPage.match(/<section class="gravel-applications"[\s\S]*?<\/section>/)?.[0];
+assert(applications, 'Нет утверждённого блока областей применения');
+assert(gravelPage.includes('id="gravel-applications-style"'));
+assert(gravelPage.indexOf('class="gravel-pickup"') < gravelPage.indexOf('class="gravel-applications"'));
+assert(applications.includes('Области применения'));
+const applicationCards = [...applications.matchAll(/<article class="gravel-application-card"[\s\S]*?<\/article>/g)].map(m=>m[0]);
+assert.equal(applicationCards.length,3);
+for (const [i, [photo, audience]] of [['road-construction','Дорожно-строительные компании'], ['site-preparation','Застройщики и генподрядчики'], ['landscaping','Подрядчики по благоустройству']].entries()) {
+  const card = applicationCards[i];
+  assert(card.includes('/gravel-applications/' + photo + '.webp'));
+  assert(card.includes('class="gravel-application-audience">' + audience));
+  assert.equal((card.match(/<h3>([\s\S]*?)<\/h3>/)?.[1].match(/<span>/g)||[]).length,2);
+  assert.equal((card.match(/<p class="gravel-application-description">([\s\S]*?)<\/p>/)?.[1].match(/<span>/g)||[]).length,3);
+  assert(!card.includes('<a '));
+}
+for (const [route, html] of pages) if (route !== prefix + 'gravel/') assert(!html.includes('id="gravel-applications-style"') && !html.includes('class="gravel-applications"'));
 assert(gravelPage.includes('id="gravel-pickup-style"'));
 assert(gravelPage.indexOf('class="gravel-fractions"') < gravelPage.indexOf('class="gravel-pickup"'));
 assert.match(gravelPage, /<img class="gravel-pickup-photo" src="[^"]*\/01_camion\.webp"/);
