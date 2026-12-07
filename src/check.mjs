@@ -133,6 +133,24 @@ assert(acceptanceCards[1].includes('<span>Торф и буровые шламы<
 assert(!wastePage.includes('.waste-acceptance-note::after'), 'Лишняя декоративная полоска в подписи');
 assert(!wastePage.includes('Работаем официально'), 'Удалённый CTA остался на странице отходов');
 assert(wastePage.includes('Оставьте заявку'), 'Затронута форма заявки');
+assert(wastePage.includes('id="waste-request-style"'));
+assert(wastePage.indexOf('class="waste-acceptance"') < wastePage.indexOf('class="waste-request-section"'));
+assert.equal((wastePage.match(/id="request"/g)||[]).length,1);
+const wasteRequestInfo = wastePage.match(/<div class="waste-request-info">([\s\S]*?)<section class="waste-request-panel"/)?.[1];
+assert(wasteRequestInfo, 'Нет утверждённой левой колонки');
+assert.equal((wasteRequestInfo.match(/<article class="waste-request-option">/g)||[]).length,2);
+assert(wasteRequestInfo.includes('Собственный полигон') && wasteRequestInfo.includes('в районе деревни Кулаково'));
+assert.match(wasteRequestInfo, /href="tel:\+79269945999"/);
+assert.match(wasteRequestInfo, /<a class="button" href="[^"]*\/contacts\/">Связаться с нами/);
+assert.match(wasteRequestInfo, /<a class="waste-request-docs" href="[^"]*\/documents\/">/);
+assert(!wasteRequestInfo.includes('<img'));
+const wasteRequest = wastePage.match(/<section class="waste-request-panel"[\s\S]*?<\/section>/)?.[0];
+assert(wasteRequest, 'Нет формы в правой колонке');
+assert(wasteRequest.includes('data-message-label="Описание"'));
+for (const name of ['name','phone','email','waste','volume','address','transport','fkko','message']) assert.match(wasteRequest, new RegExp('name="' + name + '"'));
+assert.match(wasteRequest, /<label class="wide">Описание <span/);
+assert.match(wasteRequest, /<label class="consent"><input type="checkbox" required>/);
+for (const [route, html] of pages) if (route !== prefix + 'waste/') assert(!html.includes('id="waste-request-style"') && !html.includes('class="waste-request-section"'));
 for (const [route, html] of pages) if (route !== prefix + 'waste/') assert(!html.includes('id="waste-acceptance-style"') && !html.includes('class="waste-acceptance"'));
 for (const [route, html] of pages) if (route !== prefix + 'gravel/') {
   assert(!html.includes('class="home-hero gravel-hero"') && !html.includes('id="gravel-hero-style"'), 'Стили щебня попали на другую страницу: ' + route);

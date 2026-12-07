@@ -122,9 +122,44 @@ export function waste(c) {
         </div>
       </div>
     </section>` +
-    wrap(section('Два варианта приёма', `<div class="grid two"><article class="pale"><h3>Привезти на площадку</h3><p>Самостоятельная доставка после согласования состава и условий.</p></article>
-    <article class="pale"><h3>Согласовать вывоз с объекта</h3><p>Обсудим адрес, объём, транспортирование, сроки и стоимость.</p></article></div>`) +
-    section('Оставьте заявку', `<div class="pale">${c.form({fields})}</div>`, 'request'));
+    `<section class="waste-request-section" aria-label="Приём и вывоз отходов — условия и заявка">
+      <div class="waste-request-grid">
+        <div class="waste-request-info">
+          <h2 class="waste-request-heading">Два варианта приёма</h2>
+          <div class="waste-request-options">
+            <article class="waste-request-option">
+              <span class="waste-request-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h17l-2 14H5L3 5Z M20 11h5l4 5v8h-4 M3 19v5h3m8 0h8M23 12v5h6M2 5h-1"/><circle cx="10" cy="24" r="3"/><circle cx="23" cy="24" r="3"/></svg></span>
+              <div><h3>Привезти на площадку</h3><p>Самостоятельная доставка после согласования состава и условий.</p></div>
+            </article>
+            <article class="waste-request-option">
+              <span class="waste-request-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8 6 2-3 12-4-2 1-12Zm28 0-6 2 3 12 4-2-1-12ZM8 12l5-3 4 2m7 1-5-3-7 6c-1 2 1 4 3 3l4-3 7 6-7 7-3-1-8-7m8 2 5 5m-2-8 5 5m-12 0 4 4"/></svg></span>
+              <div><h3>Согласовать вывоз с объекта</h3><p>Обсудим адрес, объём, транспортирование, сроки и стоимость.</p></div>
+            </article>
+          </div>
+          <div class="waste-request-location">
+            <span class="waste-request-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><h3>Собственный полигон</h3><p>Московская область, городской округ Чехов,<br class="waste-request-address-break"> в районе деревни Кулаково</p></div>
+          </div>
+          <div class="waste-request-contact">
+            <h3 class="waste-request-heading">Оформить приём или согласовать вывоз</h3>
+            <p>Свяжитесь с нами по телефону или оставьте заявку на сайте.</p>
+            <div class="waste-request-actions">
+              <a class="waste-request-phone" href="tel:${business.phones[0][2]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 4 5c-1 1-1 3 0 5 2 4 6 8 10 10 2 1 4 1 5 0l2-3-5-3-2 2c-3-1-5-3-6-6l2-2-3-5Z"/></svg>${escape(business.phones[0][1])}</a>
+              ${c.button('contacts/', 'Связаться с нами')}
+            </div>
+          </div>
+          <a class="waste-request-docs" href="${c.path('documents/')}">
+            <span class="waste-request-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h10l4 4v16H5V2Zm10 0v5h4M8 11h8m-8 4h8m-8 4h5"/></svg></span>
+            <span class="waste-request-docs-copy"><strong>Ознакомиться с полным списком ФККО</strong><small>Все принимаемые коды и виды отходов — в документе.</small></span>
+            <svg class="waste-request-docs-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+          </a>
+        </div>
+        <section class="waste-request-panel" id="request" aria-labelledby="waste-request-heading">
+          <h2 class="waste-request-heading" id="waste-request-heading">Оставьте заявку</h2>
+          ${c.form({fields, messageLabel: 'Описание'})}
+        </section>
+      </div>
+    </section>`;
 }
 
 export function gravel(c) {
