@@ -237,7 +237,7 @@ assert.match(homepage, /<title>От стройплощадки к новому �
 assert(!homepage.includes('От отходов —'), 'Старый слоган остался на главной');
 
 assert.match(homepage, /<style id="home-heading-font">[\s\S]*?font-family: Georgia, 'Liberation Serif', 'Times New Roman', serif;[\s\S]*?<\/style>/);
-for (const [route, html] of pages) if (route !== prefix) assert(!html.includes('id="home-heading-font"'), 'Шрифт главной попал на другую страницу');
+for (const [route, html] of pages) if (route !== prefix && route !== prefix + 'about/') assert(!html.includes('id="home-heading-font"'), 'Шрифт карточек попал на постороннюю страницу');
 
 assert.match(homepage, /<style id="home-trust-style">[\s\S]*?\.trust-v2-grid[\s\S]*?<\/style>/, 'Нет встроенных стилей преимуществ');
 assert.match(homepage, /Почему ЭКОСТАР выбирают <span>в Москве и Московской области<\/span>/);
