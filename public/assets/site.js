@@ -169,7 +169,7 @@ function setWidget(open) {
 }
 toggle.addEventListener('click', () => setWidget(panel.hidden));
 document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape' || settings.open) return;
+  if (event.key !== 'Escape' || settings.open || document.querySelector('#phone-copy-dialog')?.open) return;
   if (!servicesSubmenu.hidden) {
     setServices(false);
     if (mobile.matches || !hover.matches) servicesToggle.focus();
@@ -206,5 +206,62 @@ for (const map of document.querySelectorAll('[data-map]')) {
     link.href = frame.src;
     link.textContent = 'Открыть карту';
     map.replaceChildren(frame, link);
+  });
+}
+
+
+// Keep native telephone dialing on smartphones; avoid desktop external protocol handlers.
+const phoneDialog = document.querySelector('#phone-copy-dialog');
+const phoneNumber = document.querySelector('#phone-copy-number');
+const phoneCopyButton = document.querySelector('#phone-copy-button');
+const phoneCopyStatus = document.querySelector('#phone-copy-status');
+let phoneDialogTrigger = null;
+let phoneDialogGeneration = 0;
+function isPhoneDevice() {
+  return navigator.userAgentData?.mobile === true ||
+    /iPhone|iPod|Android.*Mobile|Windows Phone|BlackBerry|Opera Mini/i.test(navigator.userAgent);
+}
+function formatPhoneNumber(number) {
+  return number.replace(/^(\+7)(\d{3})(\d{3})(\d{2})(\d{2})$/, '$1 $2 $3-$4-$5');
+}
+if (phoneDialog && typeof phoneDialog.showModal === 'function') {
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('a[href^="tel:"]');
+    if (!trigger || event.defaultPrevented || isPhoneDevice()) return;
+    event.preventDefault();
+    phoneDialogGeneration++;
+    phoneDialogTrigger = trigger;
+    phoneNumber.value = formatPhoneNumber(trigger.getAttribute('href').slice(4).trim());
+    phoneCopyStatus.textContent = '';
+    if (!phoneDialog.open) phoneDialog.showModal();
+  });
+  phoneCopyButton.addEventListener('click', async () => {
+    const generation = phoneDialogGeneration;
+    const value = phoneNumber.value;
+    let copied = false;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(value);
+        copied = true;
+      }
+    } catch { /* Older browsers or denied clipboard access: try manual selection. */ }
+    if (!phoneDialog.open || generation !== phoneDialogGeneration) return;
+    if (!copied) {
+      phoneNumber.focus();
+      phoneNumber.select();
+      try { copied = document.execCommand('copy'); } catch { /* Manual copying remains available. */ }
+    }
+    phoneCopyStatus.textContent = copied ? 'Номер скопирован' : 'Номер выделен. Нажмите Ctrl+C или ⌘C, чтобы скопировать.';
+  });
+  phoneDialog.addEventListener('close', () => {
+    phoneDialogGeneration++;
+    if (phoneDialogTrigger?.isConnected) phoneDialogTrigger.focus({preventScroll:true});
+    phoneDialogTrigger = null;
+    phoneCopyStatus.textContent = '';
+  });
+  phoneDialog.addEventListener('click', event => {
+    if (event.target !== phoneDialog) return;
+    const bounds = phoneDialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) phoneDialog.close();
   });
 }

@@ -114,6 +114,18 @@ export function components(base, active) {
       <button class="button" type="button" data-choice="save">Сохранить выбор</button></div>
       <form method="dialog"><button class="text-button" type="submit">Закрыть</button></form>
     </div></dialog>
+    <dialog id="phone-copy-dialog" class="phone-copy-dialog" aria-labelledby="phone-copy-title" aria-describedby="phone-copy-description">
+      <div class="phone-copy-top">
+        <span class="phone-copy-icon">${headerPhoneIcon}</span>
+        <div><h2 id="phone-copy-title">Связаться с нами</h2><p class="phone-copy-company">ООО «ЭКОСТАР»</p></div>
+        <form method="dialog" class="phone-copy-close-form"><button type="submit" class="phone-copy-close" aria-label="Закрыть окно">×</button></form>
+      </div>
+      <p id="phone-copy-description">Скопируйте номер и позвоните с телефона.</p>
+      <input id="phone-copy-number" type="text" readonly aria-label="Номер телефона" dir="ltr">
+      <button type="button" class="button phone-copy-button" id="phone-copy-button" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать номер</span></button>
+      <p id="phone-copy-status" role="status" aria-live="polite"></p>
+      <div class="phone-copy-footer">${link('contacts/', 'Все контакты ↗')}</div>
+    </dialog>
     <div class="widget" hidden><section id="contact-panel" class="widget-panel" aria-labelledby="widget-title" hidden>
       <h2 id="widget-title">Связаться с нами</h2><div class="widget-contacts">${contacts}</div>${form({ compact: true })}
     </section><button class="widget-toggle" type="button" aria-controls="contact-panel" aria-expanded="false" aria-label="Открыть панель связи">
@@ -125,7 +137,7 @@ export function components(base, active) {
 <link rel="icon" href="${asset('brand/favicon.ico')}" sizes="16x16 32x32">
 <link rel="icon" href="${asset('brand/favicon-48.png')}" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="${asset('brand/apple-touch-icon.png')}">
-<link rel="stylesheet" href="${asset('site.css')}?v=services-home-link-header-contacts-v1"><script src="${asset('site.js')}?v=services-home-link${body.includes('class="machine-pilot"') ? '-pilot-gallery-1' : ''}" defer></script>
+<link rel="stylesheet" href="${asset('site.css')}?v=services-home-link-header-contacts-v1-phone-copy-v1"><script src="${asset('site.js')}?v=services-home-link${body.includes('class="machine-pilot"') ? '-pilot-gallery-1' : ''}-phone-copy-v1" defer></script>
 ${body.includes('class="trust-v2"') ? `<style id="home-trust-style">${homeTrustCss}</style>` : ''}
 ${body.includes('class="machine-pilot"') ? `<style id="machine-pilot-style">
 /* Approved pilot detail: gallery + applications and specifications share the same grid row. */

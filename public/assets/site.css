@@ -540,3 +540,25 @@ dialog::backdrop { background: #071d14a3; }
   .site-header .header-phone + .header-phone { border-inline-start:0; }
 }
 @media (prefers-reduced-motion:reduce) { .site-header .header-messenger { transition:none; } }
+
+/* Site-wide desktop phone contact dialog; original telephone anchors remain intact. */
+.phone-copy-dialog { box-sizing:border-box; width:min(440px,calc(100% - 32px)); max-height:90vh; max-height:90dvh; overflow:auto; margin:auto; padding:clamp(20px,3vw,30px); border:1px solid #d5e4d8; border-radius:22px; background:linear-gradient(145deg,#fff,#f2f7ef); color:#143c2d; box-shadow:0 24px 80px #0e382d38; font-family:Georgia,'Times New Roman',serif; }
+.phone-copy-dialog::backdrop { background:rgba(13,36,26,.42); }
+.phone-copy-top { display:flex; align-items:center; gap:13px; }
+.phone-copy-icon { display:grid; place-items:center; flex:0 0 46px; height:46px; border-radius:50%; color:#174e34; background:#deeee1; }
+.phone-copy-icon svg { width:24px; height:24px; }
+.phone-copy-top h2 { font:700 clamp(1.35rem,3vw,1.65rem)/1.15 Georgia,'Times New Roman',serif; margin:0; color:#143c2d; letter-spacing:-.02em; }
+.phone-copy-company { margin:4px 0 0; font:500 .8rem/1.3 system-ui,sans-serif; color:#62766a; }
+.phone-copy-close-form { margin:0 0 auto auto; }
+.phone-copy-close { display:grid; place-items:center; width:34px; height:34px; padding:0; border:0; border-radius:50%; background:transparent; color:#36574a; font:400 27px/1 system-ui,sans-serif; cursor:pointer; }
+.phone-copy-close:hover { background:#e2eee2; }
+#phone-copy-description { font-size:1.04rem; line-height:1.45; margin:20px 0 14px; }
+#phone-copy-number { display:block; box-sizing:border-box; width:100%; min-width:0; border:1px solid #d6e3d8; border-radius:12px; background:#fff; color:#143c2d; padding:14px 8px; text-align:center; font:700 clamp(1.22rem,5vw,1.65rem)/1.3 system-ui,sans-serif; font-variant-numeric:tabular-nums; }
+.phone-copy-dialog .phone-copy-button { display:flex; width:100%; margin-top:12px; gap:10px; min-height:46px; border-radius:11px; background:#164c33; color:#fff; font:700 1rem/1.3 system-ui,sans-serif; cursor:pointer; }
+.phone-copy-dialog .phone-copy-button:hover { background:#0f3927; }
+.phone-copy-button svg { width:20px; height:20px; flex-shrink:0; }
+#phone-copy-status { margin:8px 0 0; min-height:1.4em; font:.85rem/1.4 system-ui,sans-serif; color:#276b43; }
+.phone-copy-footer { border-top:1px solid #dce7dc; margin-top:12px; padding-top:14px; text-align:center; }
+.phone-copy-footer a { color:#174e34; font-size:1rem; text-decoration:none; }
+.phone-copy-footer a:hover { text-decoration:underline; }
+.phone-copy-dialog :is(button,input,a):focus-visible { outline:2px solid #80b369; outline-offset:3px; }

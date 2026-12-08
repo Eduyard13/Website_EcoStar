@@ -389,7 +389,12 @@ for (const [route, html] of pages) {
   assert(header.includes('+7 926 994-59-99') && header.includes('+7 902 840-55-55'), route);
   assert.equal((header.match(/class="header-messenger header-messenger-/g)||[]).length,3,route);
   for (const messenger of ['telegram','whatsapp','max']) assert(header.includes('header-messenger-' + messenger),route);
-  assert(html.includes('site.css?v=services-home-link-header-contacts-v1'), route);
+  assert(html.includes('site.css?v=services-home-link-header-contacts-v1-phone-copy-v1'), route);
+  assert.match(html, /site\.js\?v=services-home-link(?:-pilot-gallery-1)?-phone-copy-v1/);
+  assert.equal((html.match(/id="phone-copy-dialog"/g)||[]).length,1,route);
+  const phoneDialog = html.match(/<dialog id="phone-copy-dialog"[\s\S]*?<\/dialog>/)?.[0];
+  assert(phoneDialog?.includes('id="phone-copy-number"') && phoneDialog.includes('readonly') && phoneDialog.includes('Скопировать номер'), route);
+  assert(!phoneDialog.includes('tel:') && !phoneDialog.includes('QR'), route);
 
   const primaryNav = html.match(/<nav id="primary-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert(primaryNav, 'Нет главного меню: ' + route);

@@ -104,6 +104,58 @@ async function checkHeader(page, route) {
   await header.screenshot({path:output+'/header-'+route+'.png'});
 }
 
+async function checkPhoneCopy(page) {
+  await page.context().grantPermissions(['clipboard-read','clipboard-write'], { origin: base.origin });
+  for (const [route, selector] of [
+    ['', '.header-phone'],
+    ['contacts/', 'main a[href^="tel:"]'],
+    ['gravel/', 'main a[href^="tel:"]'],
+    ['waste/', 'main a[href^="tel:"]'],
+    ['equipment/hitachi-zx240-lc3/', 'main a[href^="tel:"]'],
+    ['', '#site-footer a[href^="tel:"]']
+  ]) {
+    await open(page, route);
+    const trigger = page.locator(selector).first();
+    const href = await trigger.getAttribute('href');
+    const expected = href.slice(4).replace(/^(\+7)(\d{3})(\d{3})(\d{2})(\d{2})$/, '$1 $2 $3-$4-$5');
+    const before = page.url();
+    await trigger.click();
+    const dialog = page.locator('#phone-copy-dialog');
+    await dialog.waitFor({state:'visible'});
+    assert.equal(await dialog.locator('#phone-copy-number').inputValue(), expected);
+    await dialog.locator('#phone-copy-button').click();
+    await page.waitForFunction(() => document.querySelector('#phone-copy-status').textContent === 'Номер скопирован');
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected);
+    assert.equal(page.url(), before);
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({state:'hidden'});
+    assert(await trigger.evaluate(el=>document.activeElement===el), 'Phone link must regain focus');
+  }
+  await open(page, '');
+  await page.locator('.header-phone').nth(1).click();
+  assert.equal(await page.locator('#phone-copy-number').inputValue(), '+7 902 840-55-55');
+  await page.locator('#phone-copy-dialog').screenshot({path:output+'/phone-copy-desktop.png'});
+  await page.locator('.phone-copy-close').click();
+}
+
+async function checkPhoneDial(browser) {
+  const page = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'});
+  try {
+    await open(page, '');
+    const native = await page.locator('.header-phone').first().evaluate(link => {
+      // Observe after application click handlers, then stop OS protocol navigation in CI.
+      let allowed = false;
+      document.addEventListener('click', event => {
+        allowed = !event.defaultPrevented;
+        event.preventDefault();
+      }, {once:true});
+      link.click();
+      return allowed && link.getAttribute('href') === 'tel:+79269945999' && !document.querySelector('#phone-copy-dialog').open;
+    });
+    assert(native, 'Smartphones must retain native tel navigation');
+  } finally { await page.context().close(); }
+}
+
 async function main() {
   await mkdir(output, { recursive: true });
   const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN });
@@ -134,6 +186,8 @@ async function main() {
     await mobileFooter.screenshot({ path: output + '/pages-mobile.png' });
     await checkHomeServices(mobile, true);
     await checkCatalogueReturn(mobile);
+    await checkPhoneCopy(desktop);
+    await checkPhoneDial(browser);
     console.log('Published footer, home service cards and navigation verified in Chromium, including hover and a nested 404.');
   } finally {
     await browser.close();
