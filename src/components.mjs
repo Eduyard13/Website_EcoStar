@@ -158,6 +158,48 @@ ${body.includes('class="machine-pilot"') ? `<style id="machine-pilot-style">
 .machine-pilot-specs th { width:40%; font-weight:700; padding-right:clamp(12px,1.1cqw,24px); color:#11271b; }
 .machine-pilot-specs td { font-weight:400; }
 .machine-pilot > .wrap { width:100%; }
+
+/* Approved rental rate and request layout, scoped to the ZX240 pilot. */
+body:has(.machine-pilot), body:has(.machine-pilot) :is(header,main,footer) :is(h1,h2,h3,h4,p,a,span,li,button,input,textarea,select,label,small,strong,dt,dd,th,td) { font-family:Georgia,'Liberation Serif','Times New Roman',serif; }
+.machine-rent-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(20px,1.9cqw,38px); margin:clamp(38px,3.8cqw,74px) 0 clamp(38px,4cqw,80px); align-items:stretch; }
+.machine-rent-info,.machine-rent-request { min-width:0; display:grid; grid-template-rows:auto 1fr; gap:clamp(15px,1.4cqw,28px); }
+.machine-rent-heading { font-family:inherit; font-weight:700; font-size:clamp(1.75rem,2.95cqw,3.6rem); line-height:1.13; letter-spacing:-.025em; color:#10291e; margin:0; padding-inline:clamp(0px,.8cqw,16px); }
+.machine-rent-heading::after { content:''; display:inline-block; width:.82em; height:3px; margin-inline-start:.45em; background:#83b74d; border-radius:3px; vertical-align:.26em; }
+.machine-rent-info-content { display:flex; flex-direction:column; gap:clamp(18px,1.65cqw,32px); padding-bottom:clamp(12px,1.6cqw,30px); border-bottom:1px solid #e6ece5; }
+.machine-rent-price { position:relative; isolation:isolate; overflow:hidden; background:linear-gradient(140deg,#fbfcfa,#f1f7ee); border:1px solid #dfe7df; box-shadow:0 6px 18px rgba(18,60,37,.08); border-radius:clamp(14px,1.15cqw,23px); padding:clamp(18px,2.15cqw,42px) clamp(14px,1.9cqw,36px) clamp(40px,4.2cqw,80px); }
+.machine-rent-price::after { content:''; position:absolute; z-index:-1; inset:auto 0 0; height:clamp(35px,4.8cqw,90px); background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20720%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%23e7f2e4%22%2F%3E%3Cstop%20offset%3D%22.52%22%20stop-color%3D%22%23f0f7ed%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23dfeedd%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%23dcebd7%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23eaf3e6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c5dfbd%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23a)%22%20d%3D%22M0%2013%20C95%2013%20146%2042%20238%2048%20C355%2059%20469%2038%20563%2025%20C624%2016%20671%2018%20720%200%20V60%20H0Z%22%2F%3E%3Cpath%20fill%3D%22url(%23b)%22%20d%3D%22M0%2032%20C79%2028%20151%2052%20263%2057%20C396%2063%20480%2054%20570%2043%20C634%2035%20679%2015%20720%2011%20V60%20H0Z%22%2F%3E%3C%2Fsvg%3E"); background-size:100% 100%; background-repeat:no-repeat; pointer-events:none; }
+.machine-rent-rates { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; padding:0; }
+.machine-rent-rates > div { min-width:0; display:flex; flex-direction:column; padding-inline:clamp(9px,1.15cqw,22px); }
+.machine-rent-rates > div:first-child { padding-left:0; }
+.machine-rent-rates > div:last-child { padding-right:0; }
+.machine-rent-rates > div+div { border-left:1px solid #d5e0d5; }
+.machine-rent-rates dt { min-height:2.45em; display:flex; align-items:center; font-size:clamp(.95rem,1.23cqw,1.5rem); font-weight:700; line-height:1.2; color:#102f20; }
+.machine-rent-rates dd { font-size:clamp(1.45rem,2.47cqw,3rem); color:#103c2b; font-weight:700; line-height:1.16; letter-spacing:-.04em; margin:.2em 0 0; white-space:nowrap; }
+.machine-rent-rates small { font-size:clamp(1.05rem,1.7cqw,2rem); line-height:1.25; color:#617166; font-weight:700; margin-top:.12em; }
+.machine-rent-delivery { border-top:1px solid #d5e0d5; padding-top:.7em; margin:clamp(16px,1.45cqw,28px) 0 0; font-size:clamp(.98rem,1.24cqw,1.5rem); line-height:1.35; font-style:italic; }
+.machine-rent-note { font-size:clamp(1rem,1.25cqw,1.5rem); line-height:1.45; margin:0; padding-inline:clamp(0px,.8cqw,16px); }
+.machine-rent-actions { margin-top:auto; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; padding-inline:clamp(0px,.8cqw,16px); }
+.machine-rent-phone { display:inline-flex; align-items:center; gap:clamp(8px,.7cqw,14px); color:#103b2a; font-size:clamp(1.25rem,2.1cqw,2.6rem); line-height:1.15; font-weight:700; text-decoration:none; white-space:nowrap; }
+.machine-rent-phone svg { width:1.08em; height:1.08em; flex:0 0 1.08em; color:#176342; }
+.machine-rent-phone:hover { color:#2c8349; }
+.machine-rent-grid .button { background:linear-gradient(150deg,#155b3c,#103e2b); border:1px solid #174e34; color:white; border-radius:clamp(9px,.8cqw,16px); font-family:inherit; font-size:clamp(1rem,1.28cqw,1.55rem); padding:.75em 1.25em; min-height:44px; text-decoration:none; }
+.machine-rent-grid .button:hover:not(:disabled) { background:#103c28; }
+.machine-rent-form { background:linear-gradient(145deg,#eff5ed,#eaf2e8); border-radius:clamp(14px,1.15cqw,23px); padding:clamp(18px,1.75cqw,34px); box-shadow:0 6px 18px rgba(18,60,37,.07); display:flex; min-width:0; }
+.machine-rent-form .request-form { display:flex; flex-direction:column; width:100%; min-width:0; }
+.machine-rent-form .fields { grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(10px,.8cqw,16px) clamp(10px,1cqw,20px); }
+.machine-rent-form .fields label { display:block; min-width:0; font-size:clamp(1rem,1.18cqw,1.4rem); line-height:1.22; font-weight:700; }
+.machine-rent-form .fields label > span { display:inline; }
+.machine-rent-form .fields :is(input:not([type=hidden]),textarea) { display:block; margin-top:6px; min-height:44px; font-size:clamp(1rem,1.05cqw,1.2rem); font-weight:400; border-color:#bccbc0; }
+.machine-rent-form .fields textarea { min-height:clamp(88px,5.4cqw,114px); }
+.machine-rent-form :is(input,textarea):focus-visible { outline:2px solid #80ba92; outline-offset:1px; }
+.machine-rent-form .consent,.machine-rent-form .form-note { font-size:clamp(.85rem,1.03cqw,1.2rem); line-height:1.4; }
+.machine-rent-form .consent input { flex:0 0 auto; }
+.machine-rent-form .form-note { margin:8px 0 16px; }
+.machine-rent-form button[type=submit] { align-self:flex-start; margin-top:auto; min-width:min(100%,240px); }
+.machine-rent-request { scroll-margin-top:110px; }
+@media(max-width:1100px) { .machine-rent-grid { grid-template-columns:minmax(0,1fr); gap:32px; } .machine-rent-rates dd { font-size:clamp(1.5rem,4cqw,2.75rem); } .machine-rent-rates dt { font-size:clamp(1rem,2cqw,1.4rem); } .machine-rent-note,.machine-rent-delivery { font-size:clamp(1rem,2.1cqw,1.35rem); } .machine-rent-heading { font-size:clamp(1.75rem,4cqw,3rem); } }
+@media(max-width:480px) { .machine-rent-rates { grid-template-columns:1fr; gap:12px; } .machine-rent-rates > div { padding:0; } .machine-rent-rates > div+div { border-left:0; border-top:1px solid #d5e0d5; padding-top:12px; } .machine-rent-rates dt { min-height:0; } .machine-rent-form .fields { grid-template-columns:minmax(0,1fr); } .machine-rent-phone { font-size:1.55rem; } }
+
 @media (min-width:1101px) { .machine-pilot-heading h1 { white-space:nowrap; } }
 @media (max-width:1100px) { .machine-pilot-heading h1 { font-size:clamp(1.7rem,3.4cqw,3rem); } .machine-pilot-grid { grid-template-columns:minmax(0,1fr); } .machine-pilot-uses li { font-size:clamp(1rem,2.1cqw,1.4rem); } .machine-pilot-specs table { height:auto; font-size:clamp(1rem,2.1cqw,1.35rem); } .machine-pilot-uses h2,.machine-pilot-specs h2 { font-size:clamp(1.45rem,3.4cqw,2.4rem); } }
 @media (max-width:540px) { .machine-pilot { width:calc(100% - 32px); } .machine-pilot-uses ul { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 0; } .machine-pilot-uses li:nth-child(3) { border-inline-start:0; } .machine-pilot-specs th { width:43%; } .machine-pilot-specs th,.machine-pilot-specs td { font-size:.94rem; } }

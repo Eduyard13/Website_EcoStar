@@ -336,6 +336,18 @@ assert.equal((pilot.match(/<th scope="row">/g)||[]).length,7);
 assert.equal((pilot.match(/class="machine-use-icon"/g)||[]).length,4);
 assert(!pilot.includes('Что уточнить и источники') && !pilot.includes('Каталожные сведения.'));
 assert(pilot.includes('name="model" value="HITACHI ZX 240 LC-3"'));
+assert(pilot.includes('class="machine-rent-grid"'));
+assert(pilot.includes('<dd>8 часов</dd>') && pilot.includes('7 ч + 1 ч'));
+assert(pilot.includes('<dd>≈ 3 000 ₽</dd>') && pilot.includes('<dd>≈ 24 000 ₽</dd>'));
+assert(pilot.includes('Доставка техники на объект оплачивается отдельно.'));
+assert(pilot.includes('Цены указаны ориентировочно.'));
+assert.match(pilot, /<a class="button" href="[^"]*\/contacts\/">Связаться с нами ↗<\/a>/);
+assert.match(pilot, /class="machine-rent-phone" href="tel:\+79269945999"/);
+assert.equal((pilot.match(/id="request"/g)||[]).length,1);
+assert(pilot.includes('class="machine-rent-form"') && pilot.includes('name="shifts"') && pilot.includes('name="address"') && pilot.includes('name="date"'));
+assert(!pilot.includes('Ставки за час или смену, длительность смены'));
+for (const [route, html] of pages) if (route !== pilotRoute) assert(!html.includes('class="machine-rent-grid"'));
+
 assert(pilot.includes('site.js?v=services-home-link-pilot-gallery-1'));
 for (const [route, html] of pages) if (route !== pilotRoute) assert(!html.includes('id="machine-pilot-style"') && !html.includes('class="machine-pilot"'));
 let checked = 0;

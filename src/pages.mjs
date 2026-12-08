@@ -263,8 +263,30 @@ function pilotModel(c, m, fields) {
         <table aria-labelledby="machine-specs-heading"><tbody>${m.specs.map(([name,value]) => `<tr><th scope="row">${escape(name)}</th><td>${escape(value)}</td></tr>`).join('')}</tbody></table>
       </section>
     </div>
-    ${wrap(section('Условия аренды', '<div class="pale"><p>Ставки за час или смену, длительность смены, подача техники, оператор и доставка уточняются при расчёте.</p></div>') +
-    section('Запросить аренду', `<div class="pale">${c.form({fields: `<input type="hidden" name="model" value="${escape(m.model)}">` + fields})}</div>`, 'request'))}
+    <section class="machine-rent-grid" aria-label="Условия аренды и заявка">
+      <div class="machine-rent-info">
+        <h2 class="machine-rent-heading">Условия аренды</h2>
+        <div class="machine-rent-info-content">
+          <div class="machine-rent-price">
+            <dl class="machine-rent-rates">
+              <div><dt>Продолжительность смены</dt><dd>8 часов</dd><small>7 ч + 1 ч</small></div>
+              <div><dt>Стоимость часа</dt><dd>≈ 3 000 ₽</dd></div>
+              <div><dt>Стоимость смены</dt><dd>≈ 24 000 ₽</dd></div>
+            </dl>
+            <p class="machine-rent-delivery">Доставка техники на объект оплачивается отдельно.</p>
+          </div>
+          <p class="machine-rent-note">Стоимость аренды зависит от загруженности техники и продолжительности аренды. Цены указаны ориентировочно. Наличие техники и актуальную стоимость на интересующую дату просим уточнять по телефону.</p>
+          <div class="machine-rent-actions">
+            <a class="machine-rent-phone" href="tel:${business.phones[0][2]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 4 5c-1 1-1 3 0 5 2 4 6 8 10 10 2 1 4 1 5 0l2-3-5-3-2 2c-3-1-5-3-6-6l2-2-3-5Z"/></svg><span>${escape(business.phones[0][1])}</span></a>
+            ${c.button('contacts/', 'Связаться с нами')}
+          </div>
+        </div>
+      </div>
+      <div class="machine-rent-request" id="request">
+        <h2 class="machine-rent-heading">Запросить аренду</h2>
+        <div class="machine-rent-form">${c.form({fields: `<input type="hidden" name="model" value="${escape(m.model)}">` + fields})}</div>
+      </div>
+    </section>
   </div>`;
 }
 
