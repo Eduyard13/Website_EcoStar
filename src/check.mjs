@@ -33,6 +33,15 @@ assert(aboutProcessing.includes('«ЭкоСтар» работает со стр
 assert.match(aboutProcessing, /<img class="about-processing-photo" src="[^"]*\/05_recycling_equipment\.webp"/);
 assert.equal((aboutProcessing.match(/<p>/g)||[]).length,2);
 assert(aboutPage.indexOf('class="about-processing"') < aboutPage.indexOf('Площадка и порядок работы'));
+const aboutYard = aboutPage.match(/<section class="about-yard"[\s\S]*?<\/section>/)?.[0];
+assert(aboutYard && aboutPage.includes('id="about-yard-style"'));
+assert(aboutYard.includes('<h2 id="about-yard-heading">Площадка и порядок работы</h2>'));
+assert.match(aboutYard, /<img class="about-yard-photo" src="[^"]*\/ecostar-about-yard\.webp"/);
+assert.equal((aboutYard.match(/class="about-yard-item"/g)||[]).length,3);
+for (const label of ['Площадка и оборудование','Работаем по договору','АИС «ОССиГ» и «Тринити»']) assert(aboutYard.includes('<h3>'+label+'</h3>'));
+assert(aboutPage.indexOf('class="about-yard"') < aboutPage.indexOf('id="about-directions"'));
+for (const [route, html] of pages) if (route !== prefix + 'about/') assert(!html.includes('id="about-yard-style"') && !html.includes('class="about-yard"'));
+
 for (const [route, html] of pages) if (route !== prefix + 'about/') assert(!html.includes('id="about-processing-style"') && !html.includes('class="about-processing"'));
 
 assert(!aboutPage.includes('<ul class="benefits">'), 'Удалённый блок преимуществ остался на странице о компании');

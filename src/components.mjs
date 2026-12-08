@@ -115,6 +115,20 @@ export function components(base, active) {
 <link rel="apple-touch-icon" href="${asset('brand/apple-touch-icon.png')}">
 <link rel="stylesheet" href="${asset('site.css')}?v=services-home-link"><script src="${asset('site.js')}?v=services-home-link" defer></script>
 ${body.includes('class="trust-v2"') ? `<style id="home-trust-style">${homeTrustCss}</style>` : ''}
+${body.includes('class="about-yard"') ? `<style id="about-yard-style">
+/* Approved About yard section: independent scope, native Georgia typography. */
+.about-yard { width:min(93.5%,1840px); margin:clamp(30px,3vw,60px) auto clamp(35px,4vw,80px); background:#fff; container-type:inline-size; color:#14291f; font-family:Georgia,'Liberation Serif','Times New Roman',serif; }
+.about-yard h2 { font-family:inherit; font-size:clamp(1.9rem,3.35cqw,4rem); line-height:1.12; font-weight:700; letter-spacing:-.025em; color:#10291e; margin:0 0 .86em; }
+.about-yard h2::after { content:''; display:inline-block; width:.86em; height:4px; background:#8ab64e; border-radius:3px; margin-inline-start:.43em; vertical-align:.27em; }
+.about-yard-grid { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:clamp(20px,1.7cqw,34px); align-items:center; }
+.about-yard-photo { display:block; width:100%; max-width:100%; height:auto; aspect-ratio:942 / 562; object-fit:cover; object-position:center; border-radius:clamp(14px,1.35cqw,26px); }
+.about-yard-copy { min-width:0; display:flex; flex-direction:column; gap:clamp(22px,2.4cqw,46px); padding:0; }
+.about-yard-item h3 { font-family:inherit; font-size:clamp(1.35rem,2.19cqw,2.7rem); line-height:1.16; font-weight:700; letter-spacing:-.025em; color:#10291e; margin:0 0 .43em; }
+.about-yard-item h3::after { content:''; display:block; width:1.35em; height:4px; background:#8ab64e; border-radius:3px; margin-top:.4em; }
+.about-yard-item p { font-family:inherit; font-size:clamp(1.02rem,1.43cqw,1.75rem); line-height:1.32; color:#17251e; letter-spacing:-.01em; margin:0; }
+@media(max-width:900px) { .about-yard { width:calc(100% - 40px); margin-block:32px; } .about-yard-grid { grid-template-columns:minmax(0,1fr); gap:24px; } .about-yard h2 { font-size:clamp(1.8rem,5.4cqw,3rem); } .about-yard-item h3 { font-size:clamp(1.4rem,4cqw,2.1rem); } .about-yard-item p { font-size:clamp(1.05rem,3.1cqw,1.4rem); } .about-yard-copy { gap:24px; } }
+@media(max-width:480px) { .about-yard { width:calc(100% - 32px); } }
+</style>` : ''}
 ${body.includes('class="about-processing"') ? `<style id="about-processing-style">
 /* Approved About processing layout: white background, original photo, Georgia. */
 .about-processing { width: min(90.6%, 1840px); margin: clamp(32px,5.6vw,112px) auto clamp(28px,4.3vw,86px); display:grid; grid-template-columns: minmax(0,1.21fr) minmax(0,1fr); align-items:start; gap:clamp(22px,2.4vw,50px); container-type:inline-size; background:#fff; }
