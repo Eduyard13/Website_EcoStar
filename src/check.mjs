@@ -323,6 +323,11 @@ assert.equal([...pages.keys()].filter((route) => /^\/Website_EcoStar\/equipment\
 const pilotRoute = prefix + 'equipment/hitachi-zx240-lc3/';
 const pilot = pages.get(pilotRoute);
 assert(pilot?.includes('class="machine-pilot"') && pilot.includes('id="machine-pilot-style"'));
+for (const selector of ['.machine-pilot-uses::after', '.machine-pilot-specs::before']) {
+  const wave = pilot.split('\n').find(line => line.startsWith(selector + ' {'));
+  assert(wave && wave.includes('background-image:url("data:image/svg+xml,') && wave.includes('background-size:100% 100%') && !wave.includes('border-radius:50%') && !wave.includes('transform:rotate'), 'Декоративная волна должна быть плавной SVG-кривой: ' + selector);
+}
+
 assert(pilot.includes('<h1>Гусеничный экскаватор HITACHI ZX 240 LC-3</h1>'));
 assert(pilot.includes('data-gallery-prev') && pilot.includes('data-gallery-next'));
 assert.equal((pilot.match(/data-photo="[12]"/g)||[]).length,2);
