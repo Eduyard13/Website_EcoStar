@@ -492,3 +492,51 @@ dialog::backdrop { background: #071d14a3; }
   #primary-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 0; }
   #primary-nav .primary-nav-item { border-bottom: 1px solid #d5dad6; min-height: 46px; }
 }
+
+
+/* Shared approved contact strip: two live phone links and three brand-colour messenger icons. */
+.site-header .header-inner { width:min(calc(100% - 64px),1840px); gap:clamp(12px,1.35vw,26px); }
+.site-header .header-inner > .brand { width:clamp(108px,10.5vw,170px); }
+.site-header .header-actions { display:flex; align-items:center; justify-content:flex-end; flex:0 0 auto; gap:clamp(7px,.65vw,12px); padding-inline-start:clamp(10px,1vw,20px); position:relative; }
+.site-header .header-actions::before { content:''; position:absolute; inset-inline-start:0; top:15%; bottom:15%; width:1px; background:#d2ded7; }
+.site-header .header-phones { display:flex; align-items:center; padding:6px 5px; background:linear-gradient(165deg,#fbfdfc,#eff5f1); border:1px solid #e4ebe6; border-radius:999px; box-shadow:0 3px 8px #183e2910,0 1px 2px #183e2910; }
+.site-header .header-phone { display:flex; align-items:center; gap:clamp(5px,.45vw,9px); border:0; padding:0 clamp(7px,.65vw,13px); color:#143c2d; text-decoration:none; white-space:nowrap; font:700 clamp(.82rem,1.01vw,1.16rem)/1.2 system-ui,sans-serif !important; }
+.site-header .header-phone span { font-family:inherit !important; }
+.site-header .header-phone + .header-phone { border-inline-start:1px solid #cbd9d1; }
+.site-header .header-phone:hover { color:#278249; }
+.site-header .header-phone-icon { display:grid; place-items:center; width:clamp(23px,2vw,34px); aspect-ratio:1; flex-shrink:0; border-radius:50%; background:#dceee5; color:#164c33; }
+.site-header .header-phone-icon svg { width:54%; height:54%; }
+.site-header .header-messengers { display:flex; align-items:center; gap:clamp(6px,.65vw,12px); }
+.site-header .header-messenger { display:grid; place-items:center; width:clamp(35px,3.35vw,52px); aspect-ratio:1; flex-shrink:0; border-radius:50%; color:#fff; text-decoration:none; transition:transform .18s ease,filter .18s ease; }
+.site-header .header-messenger svg { width:65%; height:65%; }
+.site-header .header-messenger-telegram { background:linear-gradient(155deg,#22b7e9,#0391c8); box-shadow:0 5px 12px #079fce32; }
+.site-header .header-messenger-whatsapp { background:linear-gradient(155deg,#42db36,#008b1b); box-shadow:0 5px 12px #18a82d32; }
+.site-header .header-messenger-max { background:linear-gradient(30deg,#1551ed,#4324d7 55%,#7d20e5); box-shadow:0 5px 12px #4935d932; }
+.site-header .header-messenger-max svg { width:66%; height:78%; }
+.site-header a.header-messenger:hover { transform:translateY(-2px); filter:brightness(1.05); }
+.site-header .header-messenger[aria-disabled="true"] { cursor:default; }
+@media (min-width:1181px) { .site-header .header-inner #primary-nav .primary-nav-item { padding-inline:clamp(.65rem,1vw,1.2rem); } }
+@media (min-width:861px) and (max-width:1180px) {
+  .site-header .header-inner { flex-wrap:wrap; gap:10px 20px; }
+  .site-header .header-actions { flex:0 0 100%; padding-inline-start:0; }
+  .site-header .header-actions::before { display:none; }
+}
+@media (max-width:860px) {
+  .site-header .header-inner { width:calc(100% - 40px); gap:12px; }
+  .site-header .header-actions { order:3; flex:0 0 100%; justify-content:center; padding:0; flex-wrap:wrap; margin:0; }
+  .site-header .header-actions::before { display:none; }
+  .site-header .header-phone { font-size:.86rem !important; }
+}
+@media (max-width:480px) {
+  .site-header .header-inner { width:calc(100% - 32px); }
+  .site-header .header-actions { gap:10px; }
+  .site-header .header-phones { width:100%; justify-content:center; padding:6px 2px; }
+  .site-header .header-phone { justify-content:center; padding-inline:5px; font-size:clamp(.72rem,3.35vw,.86rem) !important; gap:4px; }
+  .site-header .header-phone-icon { width:20px; }
+  .site-header .header-messenger { width:36px; }
+}
+@media (max-width:350px) {
+  .site-header .header-phones { flex-direction:column; gap:6px; border-radius:18px; }
+  .site-header .header-phone + .header-phone { border-inline-start:0; }
+}
+@media (prefers-reduced-motion:reduce) { .site-header .header-messenger { transition:none; } }

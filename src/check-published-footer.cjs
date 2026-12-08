@@ -92,12 +92,25 @@ async function checkCatalogueReturn(page) {
   assert.equal(await page.evaluate(() => scrollY), 0);
 }
 
+async function checkHeader(page, route) {
+  const header = page.locator('.site-header');
+  assert.deepEqual(await header.locator('.header-phone').evaluateAll(links => links.map(a=>a.getAttribute('href'))), ['tel:+79269945999','tel:+79028405555']);
+  assert.equal(await header.locator('.header-messenger:visible').count(),3);
+  assert.equal(await header.getByText('Оставить заявку', {exact:false}).count(),0);
+  assert(await header.locator('.header-phone,.header-messenger').evaluateAll(items=>items.every(el=>{
+    const r=el.getBoundingClientRect();
+    return r.width>0 && r.left>=-1 && r.right<=innerWidth+1;
+  })), 'Header contact overflow: '+route);
+  await header.screenshot({path:output+'/header-'+route+'.png'});
+}
+
 async function main() {
   await mkdir(output, { recursive: true });
   const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN });
   try {
     const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     const footer = await open(desktop, '');
+    await checkHeader(desktop, 'desktop');
     const about = footer.getByRole('navigation', { name: 'Навигация' }).getByRole('link', { name: 'О компании' });
     await desktop.mouse.move(0, 0);
     assert(await about.evaluate((link) => getComputedStyle(link, '::after').opacity === '0'));
@@ -117,6 +130,7 @@ async function main() {
     assert.equal(await notFound.getByRole('link', { name: 'ЭКОСТАР — главная' }).getAttribute('href'), base.pathname);
     const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     const mobileFooter = await open(mobile, '');
+    await checkHeader(mobile, 'mobile');
     await mobileFooter.screenshot({ path: output + '/pages-mobile.png' });
     await checkHomeServices(mobile, true);
     await checkCatalogueReturn(mobile);

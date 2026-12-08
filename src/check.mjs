@@ -382,6 +382,15 @@ for (const [route, html] of pages) if (!modelRoutes.has(route)) {
 let checked = 0;
 for (const [route, html] of pages) {
   assert.match(html, /<h1(?:\s|>)/, route);
+  const header = html.match(/<header class="site-header"[\s\S]*?<\/header>/)?.[0];
+  assert(header, route);
+  assert(!header.includes('Оставить заявку'), route);
+  assert.deepEqual([...header.matchAll(/class="header-phone" href="tel:([^"]+)"/g)].map(m=>m[1]), ['+79269945999','+79028405555'], route);
+  assert(header.includes('+7 926 994-59-99') && header.includes('+7 902 840-55-55'), route);
+  assert.equal((header.match(/class="header-messenger header-messenger-/g)||[]).length,3,route);
+  for (const messenger of ['telegram','whatsapp','max']) assert(header.includes('header-messenger-' + messenger),route);
+  assert(html.includes('site.css?v=services-home-link-header-contacts-v1'), route);
+
   const primaryNav = html.match(/<nav id="primary-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert(primaryNav, 'Нет главного меню: ' + route);
   const submenu = primaryNav.match(/<ul class="services-submenu" id="services-submenu" hidden>([\s\S]*?)<\/ul>/);
