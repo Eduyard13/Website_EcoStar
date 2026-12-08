@@ -263,9 +263,20 @@ for (const [route, image] of [['waste/', '01-waste-truck'], ['gravel/', '02-grav
   assert(serviceSection.includes('href="./' + route + '"'));
   assert(serviceSection.includes('images/home-services/' + image + '.webp'));
 }
-for (const [route, html] of pages) if (route !== prefix) {
-  assert(!html.includes('id="home-services-style"'), 'Стили услуг попали на другую страницу');
-  assert(!html.includes('images/home-services/'), 'Фото карточек попали на другую страницу: ' + route);
+const aboutDirections = aboutPage.match(/<section class="home-services" id="about-directions"[\s\S]*?<\/section>/)?.[0];
+assert(aboutDirections && aboutDirections.includes('<h2 id="home-services-heading">Наши направления</h2>'));
+const sharedCards = html => [...html.matchAll(/<a class="home-service-card"[\s\S]*?<\/a>/g)].map(m => m[0]);
+const normalizeCards = (html, route) => sharedCards(html).map(card => card.replace(/(href|src)="([^"]+)"/g, (_, attr, url) => attr + '="' + new URL(url, 'https://example.test' + route).pathname + '"'));
+assert.equal(sharedCards(aboutDirections).length, 3);
+assert.deepEqual(normalizeCards(aboutDirections, prefix + 'about/'), normalizeCards(serviceSection, prefix), 'Карточки на главной и О компании должны совпадать');
+for (const styleId of ['home-services-style','home-heading-font']) {
+  const pattern = new RegExp('<style id="' + styleId + '">[\\s\\S]*?<\\/style>');
+  assert(aboutPage.match(pattern));
+  assert.equal(aboutPage.match(pattern)[0], homepage.match(pattern)[0]);
+}
+for (const [route, html] of pages) if (route !== prefix && route !== prefix + 'about/') {
+  assert(!html.includes('id="home-services-style"'), 'Стили услуг попали на постороннюю страницу');
+  assert(!html.includes('images/home-services/'), 'Фото карточек попали на постороннюю страницу: ' + route);
 }
 
 
