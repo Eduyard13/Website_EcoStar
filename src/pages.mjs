@@ -64,12 +64,12 @@ const homeServices = (c, heading = 'Услуги <span>и материалы</sp
     </a>`).join('')}</div>
 </section>`;
 
-const homeCorporate = (c) => `<section class="home-corporate" id="company-documents" aria-label="О компании и документы">
-  <a class="corporate-card corporate-about" href="${c.path('about/')}" aria-labelledby="corporate-about-title" aria-describedby="corporate-about-detail">
+const homeCorporate = (c, contacts = false) => `<section class="home-corporate" id="company-documents" aria-label="${contacts ? 'Контакты и документы' : 'О компании и документы'}">
+  <a class="corporate-card corporate-about" href="${c.path(contacts ? 'contacts/' : 'about/')}" aria-labelledby="corporate-about-title" aria-describedby="corporate-about-detail">
     <span class="corporate-arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M8 5h11v11"/></svg></span>
-    <h2 id="corporate-about-title">О компании</h2>
-    <p id="corporate-about-detail">Наш опыт, собственная инфраструктура и подход к переработке строительных отходов.</p>
-    <div class="corporate-bottom">10+ лет на рынке</div>
+    <h2 id="corporate-about-title">${contacts ? 'Связаться с нами' : 'О компании'}</h2>
+    <p id="corporate-about-detail">${contacts ? 'Свяжитесь с нами, чтобы обсудить условия сотрудничества и получить консультацию.' : 'Наш опыт, собственная инфраструктура и подход к переработке строительных отходов.'}</p>
+    <div class="corporate-bottom">${contacts ? 'Консультации и заявки' : '10+ лет на рынке'}</div>
   </a>
   <a class="corporate-card corporate-docs" href="${c.path('documents/')}" aria-labelledby="corporate-docs-title" aria-describedby="corporate-docs-detail">
     <span class="corporate-arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M8 5h11v11"/></svg></span>
