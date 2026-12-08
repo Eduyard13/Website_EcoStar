@@ -1,0 +1,140 @@
+[
+  {
+    "slug": "john-deere-850j",
+    "hourRub": 3500,
+    "shiftRub": 28000,
+    "applications": [
+      [
+        "Перемещение грунта",
+        "dozer-push"
+      ],
+      [
+        "Планировка территории",
+        "grading"
+      ],
+      [
+        "Отсыпка и разравнивание материалов",
+        "aggregate"
+      ],
+      [
+        "Подготовка строительных площадок",
+        "site-prep"
+      ]
+    ]
+  },
+  {
+    "slug": "hitachi-zw140",
+    "hourRub": 3000,
+    "shiftRub": 24000,
+    "applications": [
+      [
+        "Погрузка грунта и песка",
+        "soil-loading"
+      ],
+      [
+        "Погрузка щебня",
+        "aggregate-loading"
+      ],
+      [
+        "Перемещение сыпучих материалов",
+        "loader-haul"
+      ],
+      [
+        "Лёгкие земляные работы",
+        "loader-scoop"
+      ]
+    ]
+  },
+  {
+    "slug": "shantui-l55-b5",
+    "hourRub": 3500,
+    "shiftRub": 28000,
+    "applications": [
+      [
+        "Погрузка грунта",
+        "soil-loading"
+      ],
+      [
+        "Погрузка щебня и каменных материалов",
+        "aggregate-loading"
+      ],
+      [
+        "Перемещение сыпучих материалов",
+        "loader-haul"
+      ],
+      [
+        "Подача материалов из насыпей",
+        "stockpile"
+      ]
+    ]
+  },
+  {
+    "slug": "hitachi-zx270-3",
+    "hourRub": 3500,
+    "shiftRub": 28000,
+    "applications": [
+      [
+        "Разработка котлованов и траншей",
+        "excavation"
+      ],
+      [
+        "Погрузка грунта",
+        "soil-loading"
+      ],
+      [
+        "Перемещение и погрузка сыпучих материалов",
+        "aggregate-loading"
+      ],
+      [
+        "Планировка и подготовка площадок",
+        "grading"
+      ]
+    ]
+  },
+  {
+    "slug": "jcb-js260lc",
+    "hourRub": 3500,
+    "shiftRub": 28000,
+    "applications": [
+      [
+        "Разработка котлованов и траншей",
+        "excavation"
+      ],
+      [
+        "Погрузка грунта",
+        "soil-loading"
+      ],
+      [
+        "Перемещение и погрузка сыпучих материалов",
+        "aggregate-loading"
+      ],
+      [
+        "Обратная засыпка выемок",
+        "backfill"
+      ]
+    ]
+  },
+  {
+    "slug": "hitachi-zx240-lc3",
+    "hourRub": 3000,
+    "shiftRub": 24000,
+    "applications": [
+      [
+        "Разработка котлованов и траншей",
+        "excavation"
+      ],
+      [
+        "Погрузка грунта",
+        "soil-loading"
+      ],
+      [
+        "Перемещение и погрузка сыпучих материалов",
+        "aggregate-loading"
+      ],
+      [
+        "Планировка и подготовка площадок",
+        "grading"
+      ]
+    ]
+  }
+]

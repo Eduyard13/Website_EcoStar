@@ -1,3 +1,4 @@
+import { equipmentApplicationIcons } from './equipment-application-icons.mjs';
 import { business, documents, documentCategories, fractions, services } from './data.mjs';
 import { escape } from './components.mjs';
 
@@ -233,14 +234,11 @@ export function gravel(c) {
     </section>`;
 }
 
-function pilotModel(c, m, fields) {
+const rentalPrice = (rubles) => rubles.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+
+export function model(c, m, rental) {
+  const fields = input('shifts', 'Количество смен') + input('address', 'Адрес объекта') + input('date', 'Желаемые сроки');
   const arrow = (direction) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${direction === 'prev' ? 'm15 6-6 6 6 6' : 'm9 6 6 6-6 6'}"/></svg>`;
-  const uses = [
-    ['Разработка котлованов и траншей', '<path d="M3 19h12a2 2 0 0 1 0 4H3a2 2 0 0 1 0-4Zm3 0v-7h5l4 4v3M11 12l5-8 9-2 2 3-8 5-4 6M25 5l5 8-2 5h-5l-2-3 5-2"/>'],
-    ['Погрузка грунта', '<path d="m2 23 10-13 5 5 4-6 9 14H2Z"/><path d="M9 19h.1m5-3h.1m4 5h.1m5-5h.1m2 5h.1"/>'],
-    ['Перемещение и погрузка сыпучих материалов', '<path d="m3 17 6-5 7 4 1 7-8 3-6-4Zm16 1 5-4 5 4-1 6-7 2-3-4ZM12 5l6-3 5 5-3 5-7-1Z"/><path d="m7 18 3-2m13 4 2-1"/>'],
-    ['Планировка и подготовка площадок', '<path d="m3 10 5-5 6 4 5-3 5 4 5-2M3 15h26M3 20h26M3 25h26"/>']
-  ];
   return `<div class="machine-pilot">
     <div class="machine-pilot-heading">${c.link('equipment/', '← Назад в каталог', 'more')}<h1>${escape(m.kind)} ${escape(m.model)}</h1></div>
     <div class="machine-pilot-grid">
@@ -255,7 +253,7 @@ function pilotModel(c, m, fields) {
         </div>
         <section class="machine-pilot-uses" aria-labelledby="machine-uses-heading">
           <h2 id="machine-uses-heading">Для каких видов работ подходит</h2>
-          <ul>${uses.map(([label, svg]) => `<li><span class="machine-use-icon"><svg viewBox="0 0 32 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svg}</svg></span><span>${escape(label)}</span></li>`).join('')}</ul>
+          <ul>${rental.applications.map(([label, icon]) => `<li><span class="machine-use-icon"><svg viewBox="0 0 32 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${equipmentApplicationIcons[icon]}</svg></span><span>${escape(label)}</span></li>`).join('')}</ul>
         </section>
       </div>
       <section class="machine-pilot-specs" aria-labelledby="machine-specs-heading">
@@ -270,8 +268,8 @@ function pilotModel(c, m, fields) {
           <div class="machine-rent-price">
             <dl class="machine-rent-rates">
               <div><dt>Продолжительность смены</dt><dd>8 часов</dd><small>7 ч + 1 ч</small></div>
-              <div><dt>Стоимость часа</dt><dd>≈ 3 000 ₽</dd></div>
-              <div><dt>Стоимость смены</dt><dd>≈ 24 000 ₽</dd></div>
+              <div><dt>Стоимость часа</dt><dd>≈ ${rentalPrice(rental.hourRub)} ₽</dd></div>
+              <div><dt>Стоимость смены</dt><dd>≈ ${rentalPrice(rental.shiftRub)} ₽</dd></div>
             </dl>
             <p class="machine-rent-delivery">Доставка техники на объект оплачивается отдельно.</p>
           </div>
@@ -288,25 +286,6 @@ function pilotModel(c, m, fields) {
       </div>
     </section>
   </div>`;
-}
-
-export function model(c, m) {
-  const fields = input('shifts', 'Количество смен') + input('address', 'Адрес объекта') + input('date', 'Желаемые сроки');
-  if (m.slug === 'hitachi-zx240-lc3') return pilotModel(c, m, fields);
-  return wrap(`<div class="page-heading">${c.link('equipment/', '← Назад в каталог', 'more')}<h1>${m.kind} ${m.model}</h1></div>
-    <div class="grid two model-grid"><div class="gallery" data-gallery>
-    ${c.picture(m.slug + '-1', m.model + ' — фото 1', 'gallery-main', true)}
-    <div class="gallery-thumbs" hidden>${[1,2].map((n) => `<button type="button" aria-pressed="${n === 1}" data-photo="${n}" aria-label="Фото ${n}">
-    ${c.picture(m.slug + '-' + n, m.model + ' — фото ' + n)}</button>`).join('')}</div>
-    <noscript>${c.picture(m.slug + '-2', m.model + ' — фото 2')}</noscript></div>
-    <section><h2>Технические характеристики</h2>
-    <p>Каталожные сведения. Комплектацию конкретной машины уточняйте перед арендой.</p>
-    <dl class="specs">${m.specs.map(([name, value]) => `<div><dt>${escape(name)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>
-    <details><summary>Что уточнить и источники</summary><p>${escape(m.confirm)}</p>${list(m.sources.map(([label, url]) => `<a href="${escape(url)}">${escape(label)}</a>`))}</details>
-    </section></div>` +
-    section('Для каких работ подходит', `<p>${m.purpose}</p>`) +
-    section('Условия аренды', '<div class="pale"><p>Ставки за час или смену, длительность смены, подача техники, оператор и доставка уточняются при расчёте.</p></div>') +
-    section('Запросить аренду', `<div class="pale">${c.form({fields: `<input type="hidden" name="model" value="${m.model}">` + fields})}</div>`, 'request'));
 }
 
 export function about(c) {

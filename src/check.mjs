@@ -320,36 +320,57 @@ for (const [, url] of notFoundPage.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
   assert(!url.startsWith('.') && !url.startsWith('assets/'), 'Относительный путь на странице 404: ' + url);
 }
 assert.equal([...pages.keys()].filter((route) => /^\/Website_EcoStar\/equipment\/[^/]+\/$/.test(route)).length, 6);
-const pilotRoute = prefix + 'equipment/hitachi-zx240-lc3/';
-const pilot = pages.get(pilotRoute);
-assert(pilot?.includes('class="machine-pilot"') && pilot.includes('id="machine-pilot-style"'));
-for (const selector of ['.machine-pilot-uses::after', '.machine-pilot-specs::before']) {
-  const wave = pilot.split('\n').find(line => line.startsWith(selector + ' {'));
-  assert(wave && wave.includes('background-image:url("data:image/svg+xml,') && wave.includes('background-size:100% 100%') && !wave.includes('border-radius:50%') && !wave.includes('transform:rotate'), 'Декоративная волна должна быть плавной SVG-кривой: ' + selector);
+const equipment = JSON.parse(await readFile(new URL('./equipment.json', import.meta.url), 'utf8'));
+const modelRoutes = new Set(equipment.map(({slug}) => prefix + 'equipment/' + slug + '/'));
+const smallRateModels = new Set(['hitachi-zw140', 'hitachi-zx240-lc3']);
+const escapes = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'};
+const escaped = (value) => value.replace(/[&<>"']/g, (character) => escapes[character]);
+for (const {slug, kind, model, specs} of equipment) {
+  const route = prefix + 'equipment/' + slug + '/';
+  const page = pages.get(route);
+  assert(page?.includes('class="machine-pilot"') && page.includes('id="machine-pilot-style"'), route);
+  for (const selector of ['.machine-pilot-uses::after', '.machine-pilot-specs::before', '.machine-rent-price::after']) {
+    const wave = page.split('\n').find((line) => line.startsWith(selector + ' {'));
+    assert(wave && wave.includes('background-image:url("data:image/svg+xml,') &&
+      wave.includes('background-size:100% 100%') && !wave.includes('border-radius:50%') &&
+      !wave.includes('transform:rotate'), route + ' — ' + selector);
+  }
+
+  assert(page.includes('<h1>' + escaped(kind) + ' ' + escaped(model) + '</h1>'), route);
+  assert(page.includes('data-gallery-prev') && page.includes('data-gallery-next'), route);
+  assert.equal((page.match(/data-photo="[12]"/g) || []).length, 2, route);
+  const gallery = page.match(/<div class="gallery machine-pilot-gallery"[\s\S]*?<\/noscript>/)?.[0];
+  const photoPaths = [...(gallery ?? '').matchAll(/src="[^"]*\/images\/([^/"]+\.webp)"/g)].map((match) => match[1]);
+  assert.deepEqual([...new Set(photoPaths)].sort(), [slug + '-1.webp', slug + '-2.webp'], route);
+  const rows = [...page.matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><\/tr>/g)]
+    .map((match) => match.slice(1));
+  assert.equal(rows.length, 7, route);
+  assert.deepEqual(rows, specs.map((row) => row.map(escaped)), route);
+  assert.equal((page.match(/class="machine-use-icon"/g) || []).length, 4, route);
+  assert(!page.includes('Что уточнить и источники') && !page.includes('Каталожные сведения.'), route);
+
+  assert(page.includes('class="machine-rent-grid"'), route);
+  assert(page.includes('<dd>8 часов</dd>') && page.includes('7 ч + 1 ч'), route);
+  const rates = smallRateModels.has(slug) ? ['3 000', '24 000'] : ['3 500', '28 000'];
+  assert.deepEqual([...page.matchAll(/<dd>≈ ([\d ]+) ₽<\/dd>/g)].map((match) => match[1]), rates, route);
+  assert(page.includes('Доставка техники на объект оплачивается отдельно.'), route);
+  assert(page.includes('Цены указаны ориентировочно.'), route);
+  assert.match(page, /<a class="button" href="[^"]*\/contacts\/">Связаться с нами ↗<\/a>/, route);
+  assert.match(page, /class="machine-rent-phone" href="tel:\+79269945999"/, route);
+  assert.equal((page.match(/id="request"/g) || []).length, 1, route);
+  const request = page.match(/id="request"[\s\S]*?<\/form>/)?.[0];
+  assert(request?.includes('class="machine-rent-form"') &&
+    request.includes('type="hidden" name="model" value="' + escaped(model) + '"'), route);
+  for (const name of ['name', 'phone', 'email', 'shifts', 'address', 'date', 'message']) {
+    assert(request.includes('name="' + name + '"'), route + ' — ' + name);
+  }
+  assert(!page.includes('Ставки за час или смену, длительность смены'), route);
+  assert(page.includes('site.js?v=services-home-link-pilot-gallery-1'), route);
 }
-
-assert(pilot.includes('<h1>Гусеничный экскаватор HITACHI ZX 240 LC-3</h1>'));
-assert(pilot.includes('data-gallery-prev') && pilot.includes('data-gallery-next'));
-assert.equal((pilot.match(/data-photo="[12]"/g)||[]).length,2);
-assert(pilot.includes('hitachi-zx240-lc3-1.webp') && pilot.includes('hitachi-zx240-lc3-2.webp'));
-assert.equal((pilot.match(/<th scope="row">/g)||[]).length,7);
-assert.equal((pilot.match(/class="machine-use-icon"/g)||[]).length,4);
-assert(!pilot.includes('Что уточнить и источники') && !pilot.includes('Каталожные сведения.'));
-assert(pilot.includes('name="model" value="HITACHI ZX 240 LC-3"'));
-assert(pilot.includes('class="machine-rent-grid"'));
-assert(pilot.includes('<dd>8 часов</dd>') && pilot.includes('7 ч + 1 ч'));
-assert(pilot.includes('<dd>≈ 3 000 ₽</dd>') && pilot.includes('<dd>≈ 24 000 ₽</dd>'));
-assert(pilot.includes('Доставка техники на объект оплачивается отдельно.'));
-assert(pilot.includes('Цены указаны ориентировочно.'));
-assert.match(pilot, /<a class="button" href="[^"]*\/contacts\/">Связаться с нами ↗<\/a>/);
-assert.match(pilot, /class="machine-rent-phone" href="tel:\+79269945999"/);
-assert.equal((pilot.match(/id="request"/g)||[]).length,1);
-assert(pilot.includes('class="machine-rent-form"') && pilot.includes('name="shifts"') && pilot.includes('name="address"') && pilot.includes('name="date"'));
-assert(!pilot.includes('Ставки за час или смену, длительность смены'));
-for (const [route, html] of pages) if (route !== pilotRoute) assert(!html.includes('class="machine-rent-grid"'));
-
-assert(pilot.includes('site.js?v=services-home-link-pilot-gallery-1'));
-for (const [route, html] of pages) if (route !== pilotRoute) assert(!html.includes('id="machine-pilot-style"') && !html.includes('class="machine-pilot"'));
+for (const [route, html] of pages) if (!modelRoutes.has(route)) {
+  assert(!html.includes('class="machine-rent-grid"') && !html.includes('id="machine-pilot-style"') &&
+    !html.includes('class="machine-pilot"'), route);
+}
 let checked = 0;
 for (const [route, html] of pages) {
   assert.match(html, /<h1(?:\s|>)/, route);
