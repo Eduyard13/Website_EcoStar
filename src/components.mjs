@@ -113,8 +113,55 @@ export function components(base, active) {
 <link rel="icon" href="${asset('brand/favicon.ico')}" sizes="16x16 32x32">
 <link rel="icon" href="${asset('brand/favicon-48.png')}" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="${asset('brand/apple-touch-icon.png')}">
-<link rel="stylesheet" href="${asset('site.css')}?v=services-home-link"><script src="${asset('site.js')}?v=services-home-link" defer></script>
+<link rel="stylesheet" href="${asset('site.css')}?v=services-home-link"><script src="${asset('site.js')}?v=services-home-link${body.includes('class="machine-pilot"') ? '-pilot-gallery-1' : ''}" defer></script>
 ${body.includes('class="trust-v2"') ? `<style id="home-trust-style">${homeTrustCss}</style>` : ''}
+${body.includes('class="machine-pilot"') ? `<style id="machine-pilot-style">
+/* Approved pilot detail: gallery + applications and specifications share the same grid row. */
+.machine-pilot { width:min(94%,1840px); margin:0 auto; container-type:inline-size; color:#14291f; font-family:Georgia,'Liberation Serif','Times New Roman',serif; }
+.machine-pilot h1,.machine-pilot h2,.machine-pilot h3 { font-family:inherit; }
+.machine-pilot-heading { margin:clamp(16px,1.3cqw,26px) 0 clamp(20px,2.1cqw,42px); }
+.machine-pilot-heading .more { display:inline-block; margin-bottom:12px; text-decoration:none; font-size:clamp(1rem,1.1cqw,1.35rem); }
+.machine-pilot-heading h1 { font-size:clamp(1.7rem,3.35cqw,4rem); line-height:1.13; letter-spacing:-.035em; margin:0; color:#10291e; }
+.machine-pilot-heading h1::after,.machine-pilot-uses h2::after { content:''; display:inline-block; width:.9em; height:3px; margin-inline-start:.35em; vertical-align:.26em; border-radius:3px; background:#b99a39; }
+.machine-pilot-grid { display:grid; grid-template-columns:minmax(0,.91fr) minmax(0,1fr); align-items:stretch; gap:clamp(14px,1.25cqw,26px); }
+.machine-pilot-left { display:flex; flex-direction:column; gap:clamp(12px,1cqw,20px); min-width:0; }
+.machine-pilot-gallery,.machine-pilot-uses,.machine-pilot-specs { border:1px solid #dfe7df; border-radius:clamp(15px,1.45cqw,28px); background:#fff; box-shadow:0 6px 18px rgba(18,60,37,.08); overflow:hidden; min-width:0; }
+.machine-pilot-gallery { padding:5px; }
+.machine-pilot-gallery .gallery-main { width:100%; aspect-ratio:1.88; height:auto; object-fit:cover; border-radius:clamp(12px,1.12cqw,22px); }
+.machine-pilot-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:clamp(10px,1cqw,20px); }
+.machine-pilot-gallery .gallery-thumbs { margin:0; display:flex; gap:10px; min-width:0; }
+.machine-pilot-gallery .gallery-thumbs button { width:clamp(66px,8.5cqw,154px); padding:3px; background:#fff; border:2px solid transparent; border-radius:12px; }
+.machine-pilot-gallery .gallery-thumbs img { width:100%; aspect-ratio:1.8; object-fit:cover; border-radius:8px; }
+.machine-pilot-gallery .gallery-thumbs button[aria-pressed="true"] { border-color:#176342; }
+.machine-pilot-gallery .gallery-thumbs button:hover { border-color:#87b26b; }
+.machine-pilot-arrows { display:flex; gap:10px; flex-shrink:0; }
+.machine-pilot-arrows button { display:grid; place-items:center; padding:0; width:clamp(34px,3cqw,52px); aspect-ratio:1; border-radius:50%; border:1px solid #176342; color:white; background:#176342; transition:background .18s ease; }
+.machine-pilot-arrows button:hover:not(:disabled) { background:#23844a; }
+.machine-pilot-arrows button:disabled { background:#f7faf6; color:#9bbf97; border-color:#e1e9df; cursor:default; }
+.machine-pilot-arrows svg { width:55%; height:55%; }
+.machine-pilot button:focus-visible { outline:2px solid #237849; outline-offset:3px; }
+.machine-pilot-fallback { width:100%; height:auto; border-radius:14px; margin-top:10px; }
+.machine-pilot-uses { flex:1; display:flex; flex-direction:column; position:relative; isolation:isolate; padding:clamp(14px,1.55cqw,30px); background:linear-gradient(145deg,#fff 40%,#f0f7ed); }
+.machine-pilot-uses::after { content:''; position:absolute; z-index:-1; inset:auto -9% -65% -12%; height:95%; border-radius:48% 58% 0 0; background:#d8ebd3; transform:rotate(-4deg); pointer-events:none; }
+.machine-pilot-uses h2 { font-size:clamp(1.22rem,2.05cqw,2.45rem); line-height:1.15; letter-spacing:-.035em; margin:0 0 .65em; color:#10291e; }
+.machine-pilot-uses ul { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); flex:1; align-items:stretch; list-style:none; margin:0; padding:0; }
+.machine-pilot-uses li { display:flex; flex-direction:column; align-items:center; text-align:center; gap:9px; padding:0 8px; font-size:clamp(.93rem,1.2cqw,1.45rem); line-height:1.2; }
+.machine-pilot-uses li+li { border-inline-start:1px solid #d7e1d6; }
+.machine-use-icon { width:clamp(44px,4.2cqw,72px); height:clamp(34px,2.9cqw,50px); display:grid; place-items:center; border-radius:12px; background:linear-gradient(140deg,#e9f7e4,#d6edce); color:#125c35; }
+.machine-use-icon svg { width:68%; height:75%; }
+.machine-pilot-specs { display:flex; flex-direction:column; position:relative; isolation:isolate; padding:clamp(16px,1.8cqw,34px); background:linear-gradient(160deg,#fff 58%,#f5f8f4); }
+.machine-pilot-specs::before { content:''; position:absolute; z-index:-1; top:-7%; right:-9%; width:43%; height:18%; border-radius:50%; background:linear-gradient(170deg,#edf7e9,#cce5cb); transform:rotate(-17deg); pointer-events:none; }
+.machine-pilot-specs h2 { font-size:clamp(1.4rem,2.4cqw,2.8rem); line-height:1.12; color:#10291e; letter-spacing:-.035em; margin:0 0 .8em; }
+.machine-pilot-specs h2::after { content:''; display:block; width:1.45em; height:3px; border-radius:2px; margin-top:.4em; background:#b99a39; }
+.machine-pilot-specs table { width:100%; flex:1; height:100%; border-collapse:collapse; table-layout:fixed; font-size:clamp(.98rem,1.25cqw,1.5rem); line-height:1.32; }
+.machine-pilot-specs th,.machine-pilot-specs td { border-top:1px solid #dbe3da; text-align:left; vertical-align:middle; padding:clamp(8px,.85cqw,16px) 0; overflow-wrap:break-word; }
+.machine-pilot-specs th { width:40%; font-weight:700; padding-right:clamp(12px,1.1cqw,24px); color:#11271b; }
+.machine-pilot-specs td { font-weight:400; }
+.machine-pilot > .wrap { width:100%; }
+@media (min-width:1101px) { .machine-pilot-heading h1 { white-space:nowrap; } }
+@media (max-width:1100px) { .machine-pilot-heading h1 { font-size:clamp(1.7rem,3.4cqw,3rem); } .machine-pilot-grid { grid-template-columns:minmax(0,1fr); } .machine-pilot-uses li { font-size:clamp(1rem,2.1cqw,1.4rem); } .machine-pilot-specs table { height:auto; font-size:clamp(1rem,2.1cqw,1.35rem); } .machine-pilot-uses h2,.machine-pilot-specs h2 { font-size:clamp(1.45rem,3.4cqw,2.4rem); } }
+@media (max-width:540px) { .machine-pilot { width:calc(100% - 32px); } .machine-pilot-uses ul { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 0; } .machine-pilot-uses li:nth-child(3) { border-inline-start:0; } .machine-pilot-specs th { width:43%; } .machine-pilot-specs th,.machine-pilot-specs td { font-size:.94rem; } }
+</style>` : ''}
 ${body.includes('class="about-yard"') ? `<style id="about-yard-style">
 /* Approved About yard section: independent scope, native Georgia typography. */
 .about-yard { width:min(93.5%,1840px); margin:clamp(30px,3vw,60px) auto clamp(35px,4vw,80px); background:#fff; container-type:inline-size; color:#14291f; font-family:Georgia,'Liberation Serif','Times New Roman',serif; }

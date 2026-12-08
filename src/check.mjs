@@ -320,6 +320,19 @@ for (const [, url] of notFoundPage.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
   assert(!url.startsWith('.') && !url.startsWith('assets/'), 'Относительный путь на странице 404: ' + url);
 }
 assert.equal([...pages.keys()].filter((route) => /^\/Website_EcoStar\/equipment\/[^/]+\/$/.test(route)).length, 6);
+const pilotRoute = prefix + 'equipment/hitachi-zx240-lc3/';
+const pilot = pages.get(pilotRoute);
+assert(pilot?.includes('class="machine-pilot"') && pilot.includes('id="machine-pilot-style"'));
+assert(pilot.includes('<h1>Гусеничный экскаватор HITACHI ZX 240 LC-3</h1>'));
+assert(pilot.includes('data-gallery-prev') && pilot.includes('data-gallery-next'));
+assert.equal((pilot.match(/data-photo="[12]"/g)||[]).length,2);
+assert(pilot.includes('hitachi-zx240-lc3-1.webp') && pilot.includes('hitachi-zx240-lc3-2.webp'));
+assert.equal((pilot.match(/<th scope="row">/g)||[]).length,7);
+assert.equal((pilot.match(/class="machine-use-icon"/g)||[]).length,4);
+assert(!pilot.includes('Что уточнить и источники') && !pilot.includes('Каталожные сведения.'));
+assert(pilot.includes('name="model" value="HITACHI ZX 240 LC-3"'));
+assert(pilot.includes('site.js?v=services-home-link-pilot-gallery-1'));
+for (const [route, html] of pages) if (route !== pilotRoute) assert(!html.includes('id="machine-pilot-style"') && !html.includes('class="machine-pilot"'));
 let checked = 0;
 for (const [route, html] of pages) {
   assert.match(html, /<h1(?:\s|>)/, route);

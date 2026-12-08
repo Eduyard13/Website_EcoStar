@@ -65,15 +65,37 @@ for (const group of document.querySelectorAll('[data-filter-group]')) {
 for (const gallery of document.querySelectorAll('[data-gallery]')) {
   const thumbs = gallery.querySelector('.gallery-thumbs');
   const main = gallery.querySelector('.gallery-main');
-  thumbs.hidden = false;
-  thumbs.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-photo]');
-    if (!button) return;
-    const photo = button.querySelector('img');
+  const options = [...thumbs.querySelectorAll('[data-photo]')];
+  const toolbar = gallery.querySelector('[data-gallery-toolbar]');
+  const prev = gallery.querySelector('[data-gallery-prev]');
+  const next = gallery.querySelector('[data-gallery-next]');
+  let current = Math.max(0, options.findIndex(option => option.getAttribute('aria-pressed') === 'true'));
+  function show(index) {
+    if (index < 0 || index >= options.length) return;
+    current = index;
+    const photo = options[index].querySelector('img');
     main.src = photo.src;
     main.alt = photo.alt;
-    for (const option of thumbs.children) option.setAttribute('aria-pressed', String(option === button));
+    for (const [i, option] of options.entries()) option.setAttribute('aria-pressed', String(i === current));
+    if (prev) prev.disabled = current === 0;
+    if (next) next.disabled = current === options.length - 1;
+  }
+  thumbs.hidden = false;
+  if (toolbar) toolbar.hidden = false;
+  thumbs.addEventListener('click', event => {
+    const button = event.target.closest('[data-photo]');
+    if (button) show(options.indexOf(button));
   });
+  prev?.addEventListener('click', () => show(current - 1));
+  next?.addEventListener('click', () => show(current + 1));
+  if (toolbar) gallery.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      show(current + (event.key === 'ArrowLeft' ? -1 : 1));
+      options[current].focus();
+    }
+  });
+  if (toolbar) show(current);
 }
 
 for (const link of document.querySelectorAll('[data-fraction]')) {
