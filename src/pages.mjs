@@ -74,7 +74,7 @@ const homeCorporate = (c, contacts = false) => `<section class="home-corporate" 
   <a class="corporate-card corporate-docs" href="${c.path('documents/')}" aria-labelledby="corporate-docs-title" aria-describedby="corporate-docs-detail">
     <span class="corporate-arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M8 5h11v11"/></svg></span>
     <h2 id="corporate-docs-title">Документы</h2>
-    <p id="corporate-docs-detail">Перечни, договоры и формы заявок для работы с компанией ЭКОСТАР.</p>
+    <p id="corporate-docs-detail">Реквизиты компании, полный список кодов ФККО и лицензии.</p>
     <div class="corporate-bottom"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-5 8-8 9-3-1-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg>Официальное сотрудничество</div>
   </a>
 </section>`;
