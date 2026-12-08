@@ -25,6 +25,15 @@ const homepage = pages.get(prefix);
 const aboutPage = pages.get(prefix + 'about/');
 const aboutHero = aboutPage?.match(/<section class="about-hero"[\s\S]*?<\/section>/)?.[0];
 assert(aboutHero && aboutPage.includes('id="about-hero-style"'));
+const aboutProcessing = aboutPage.match(/<section class="about-processing"[\s\S]*?<\/section>/)?.[0];
+assert(aboutProcessing && aboutPage.includes('id="about-processing-style"'));
+assert(aboutProcessing.includes('<h2 id="about-processing-heading">От приёма до переработки</h2>'));
+assert(aboutProcessing.includes('«ЭкоСтар» работает со строительными отходами и грунтом'));
+assert.match(aboutProcessing, /<img class="about-processing-photo" src="[^"]*\/05_recycling_equipment\.webp"/);
+assert.equal((aboutProcessing.match(/<p>/g)||[]).length,2);
+assert(aboutPage.indexOf('class="about-processing"') < aboutPage.indexOf('Площадка и порядок работы'));
+for (const [route, html] of pages) if (route !== prefix + 'about/') assert(!html.includes('id="about-processing-style"') && !html.includes('class="about-processing"'));
+
 assert(!aboutPage.includes('<ul class="benefits">'), 'Удалённый блок преимуществ остался на странице о компании');
 assert(aboutHero.includes('<h1 id="about-hero-heading">О КОМПАНИИ <span>«ЭКОСТАР»</span></h1>'));
 assert(aboutHero.includes('<p>Принимаем строительные отходы, реализуем обработанный щебень и предлагаем спецтехнику в аренду.</p>'));

@@ -115,6 +115,18 @@ export function components(base, active) {
 <link rel="apple-touch-icon" href="${asset('brand/apple-touch-icon.png')}">
 <link rel="stylesheet" href="${asset('site.css')}?v=services-home-link"><script src="${asset('site.js')}?v=services-home-link" defer></script>
 ${body.includes('class="trust-v2"') ? `<style id="home-trust-style">${homeTrustCss}</style>` : ''}
+${body.includes('class="about-processing"') ? `<style id="about-processing-style">
+/* Approved About processing layout: white background, original photo, Georgia. */
+.about-processing { width: min(90.6%, 1840px); margin: clamp(32px,5.6vw,112px) auto clamp(28px,4.3vw,86px); display:grid; grid-template-columns: minmax(0,1.21fr) minmax(0,1fr); align-items:start; gap:clamp(22px,2.4vw,50px); container-type:inline-size; background:#fff; }
+.about-processing-copy { min-width:0; color:#152b20; font-family:Georgia,'Liberation Serif','Times New Roman',serif; }
+.about-processing-copy h2 { font-family:inherit; font-weight:700; font-size:clamp(1.65rem,3.55cqw,4.4rem); line-height:1.12; letter-spacing:-.035em; color:#10291d; margin:0 0 .72em; }
+.about-processing-copy h2::after { content:''; display:inline-block; width:.82em; height:3px; border-radius:2px; margin-inline-start:.34em; vertical-align:.28em; background:#81af4c; }
+.about-processing-copy p { font-family:inherit; font-size:clamp(1.1rem,2.06cqw,2.65rem); line-height:1.31; letter-spacing:-.01em; margin:0 0 1em; }
+.about-processing-copy p:last-child { margin-bottom:0; }
+.about-processing-photo { display:block; width:100%; height:auto; max-width:100%; object-fit:contain; border-radius:clamp(12px,1.25vw,26px); }
+@media(max-width:900px) { .about-processing { grid-template-columns:minmax(0,1fr); width:calc(100% - 40px); gap:22px; margin-block:32px; } .about-processing-copy h2 { font-size:clamp(1.8rem,5.5cqw,3rem); margin-bottom:.65em; } .about-processing-copy p { font-size:clamp(1.1rem,3.4cqw,1.55rem); } }
+@media(max-width:480px) { .about-processing { width:calc(100% - 32px); } }
+</style>` : ''}
 ${body.includes('class="about-hero"') ? `<style id="about-hero-style">
 /* Approved about hero. Keep the existing source photograph and native text. */
 .about-hero { position: relative; display: flex; align-items: center; isolation: isolate; overflow: hidden; width: 100%; min-height: 0; aspect-ratio: 2048 / 575; background: linear-gradient(110deg,#e7f0e2,#e3eedb 54%,#dcebd4); border-radius: 16px; }
