@@ -27,6 +27,7 @@ const aboutHero = aboutPage?.match(/<section class="about-hero"[\s\S]*?<\/sectio
 assert(aboutHero && aboutPage.includes('id="about-hero-style"'));
 const aboutProcessing = aboutPage.match(/<section class="about-processing"[\s\S]*?<\/section>/)?.[0];
 assert(aboutProcessing && aboutPage.includes('id="about-processing-style"'));
+assert(aboutPage.includes('aspect-ratio: 818 / 478; max-width:100%; object-fit:cover; object-position:50% 48%'), 'Утверждённое горизонтальное кадрирование блока переработки нарушено');
 assert(aboutProcessing.includes('<h2 id="about-processing-heading">От приёма до переработки</h2>'));
 assert(aboutProcessing.includes('«ЭкоСтар» работает со строительными отходами и грунтом'));
 assert.match(aboutProcessing, /<img class="about-processing-photo" src="[^"]*\/05_recycling_equipment\.webp"/);

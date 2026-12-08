@@ -123,7 +123,7 @@ ${body.includes('class="about-processing"') ? `<style id="about-processing-style
 .about-processing-copy h2::after { content:''; display:inline-block; width:.82em; height:3px; border-radius:2px; margin-inline-start:.34em; vertical-align:.28em; background:#81af4c; }
 .about-processing-copy p { font-family:inherit; font-size:clamp(1.1rem,2.06cqw,2.65rem); line-height:1.31; letter-spacing:-.01em; margin:0 0 1em; }
 .about-processing-copy p:last-child { margin-bottom:0; }
-.about-processing-photo { display:block; width:100%; height:auto; max-width:100%; object-fit:contain; border-radius:clamp(12px,1.25vw,26px); }
+.about-processing-photo { display:block; width:100%; height:auto; aspect-ratio: 818 / 478; max-width:100%; object-fit:cover; object-position:50% 48%; border-radius:clamp(12px,1.25vw,26px); }
 @media(max-width:900px) { .about-processing { grid-template-columns:minmax(0,1fr); width:calc(100% - 40px); gap:22px; margin-block:32px; } .about-processing-copy h2 { font-size:clamp(1.8rem,5.5cqw,3rem); margin-bottom:.65em; } .about-processing-copy p { font-size:clamp(1.1rem,3.4cqw,1.55rem); } }
 @media(max-width:480px) { .about-processing { width:calc(100% - 32px); } }
 </style>` : ''}
