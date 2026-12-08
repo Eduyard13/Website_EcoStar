@@ -66,6 +66,32 @@ async function checkHomeServices(page, mobile) {
   await page.locator('#services').waitFor();
 }
 
+async function checkCatalogueReturn(page) {
+  await open(page, 'equipment/');
+  await page.locator('[data-rental-type="excavator"]').click();
+  await page.locator('[data-rental-task="loading"]').click();
+  await page.locator('[data-machine="hitachi-zx240-lc3"] [data-compare]').check();
+  const link = page.locator('[data-machine="jcb-js260lc"] .rental-card-link');
+  await link.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const before = await page.evaluate(() => scrollY);
+  assert(before > 0, 'Catalogue test must start below the top');
+  await link.click();
+  await page.waitForURL(url => url.pathname.endsWith('/equipment/jcb-js260lc/'));
+  const saved = await page.evaluate((path) => JSON.parse(sessionStorage.getItem('ecostar-catalogue-return-v1:' + path)), new URL('equipment/', base).pathname);
+  assert(saved && saved.y > 0);
+  await page.getByRole('link', {name:'← Назад в каталог'}).click();
+  await page.waitForURL(url => url.pathname === new URL('equipment/', base).pathname && !url.searchParams.has('resume'));
+  await page.waitForFunction(y => Math.abs(scrollY - y) <= 3, saved.y);
+  assert.equal(await page.locator('[data-rental-type="excavator"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('[data-rental-task="loading"]').getAttribute('aria-pressed'), 'true');
+  assert(await page.locator('[data-machine="hitachi-zx240-lc3"] [data-compare]').isChecked());
+  assert.equal(await page.locator('[data-machine]:visible').count(), 3);
+  // A normal new catalogue visit still opens at the top with default filters.
+  await open(page, 'equipment/');
+  assert.equal(await page.locator('[data-rental-type="all"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.evaluate(() => scrollY), 0);
+}
+
 async function main() {
   await mkdir(output, { recursive: true });
   const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN });
@@ -84,7 +110,7 @@ async function main() {
     });
     await footer.screenshot({ path: output + '/pages-hover.png' });
     await checkHomeServices(desktop, false);
-    await open(desktop, 'equipment/');
+    await checkCatalogueReturn(desktop);
     await open(desktop, 'equipment/hitachi-zx240-lc3/');
     await open(desktop, '404.html');
     const notFound = await open(desktop, 'missing/footer-check/deep/', 404);
@@ -93,6 +119,7 @@ async function main() {
     const mobileFooter = await open(mobile, '');
     await mobileFooter.screenshot({ path: output + '/pages-mobile.png' });
     await checkHomeServices(mobile, true);
+    await checkCatalogueReturn(mobile);
     console.log('Published footer, home service cards and navigation verified in Chromium, including hover and a nested 404.');
   } finally {
     await browser.close();

@@ -240,7 +240,7 @@ export function model(c, m, rental) {
   const fields = input('shifts', 'Количество смен') + input('address', 'Адрес объекта') + input('date', 'Желаемые сроки');
   const arrow = (direction) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${direction === 'prev' ? 'm15 6-6 6 6 6' : 'm9 6 6 6-6 6'}"/></svg>`;
   return `<div class="machine-pilot">
-    <div class="machine-pilot-heading">${c.link('equipment/', '← Назад в каталог', 'more')}<h1>${escape(m.kind)} ${escape(m.model)}</h1></div>
+    <div class="machine-pilot-heading">${c.link('equipment/?resume=' + encodeURIComponent(m.slug), '← Назад в каталог', 'more')}<h1>${escape(m.kind)} ${escape(m.model)}</h1></div>
     <div class="machine-pilot-grid">
       <div class="machine-pilot-left">
         <div class="gallery machine-pilot-gallery" data-gallery>

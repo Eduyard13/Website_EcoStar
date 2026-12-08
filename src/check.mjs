@@ -225,6 +225,9 @@ assert(rentalIntro, 'Нет заголовка аренды');
 assert.match(rentalIntro, /^<h1>Аренда спецтехники<\/h1>\s*<p>Спецтехника для земляных работ, планировки площадок, погрузки и перемещения материалов\. Условия аренды и подачу согласуем под ваш объект\.<\/p>\s*$/);
 assert(!rentalIntro.includes('rental-mark') && !rentalIntro.includes('<svg'));
 assert(rentalPage.includes('rental.css?v=rental-cards-v3'));
+assert(rentalPage.includes('rental.js?v=catalog-return-v1'));
+const catalogueScript = await readFile(new URL('../dist/assets/rental.js', import.meta.url), 'utf8');
+for (const feature of ['captureCatalogue', 'sessionStorage.setItem(catalogueStateKey', 'history.replaceState', 'restoredCatalogue', 'window.scrollTo']) assert(catalogueScript.includes(feature), feature);
 const rentalCards = [...rentalPage.matchAll(/<article class="rental-card" data-machine="([^"]+)"[\s\S]*?<\/article>/g)];
 assert.equal(rentalCards.length, 6);
 for (const [card, slug] of rentalCards) {
@@ -337,6 +340,11 @@ for (const {slug, kind, model, specs} of equipment) {
   }
 
   assert(page.includes('<h1>' + escaped(kind) + ' ' + escaped(model) + '</h1>'), route);
+  const catalogBack = page.match(/<a class="more" href="([^"]+)">← Назад в каталог<\/a>/);
+  assert(catalogBack, route);
+  const catalogBackUrl = new URL(catalogBack[1], origin + route);
+  assert.equal(catalogBackUrl.pathname, prefix + 'equipment/', route);
+  assert.equal(catalogBackUrl.searchParams.get('resume'), slug, route);
   assert(page.includes('data-gallery-prev') && page.includes('data-gallery-next'), route);
   assert.equal((page.match(/data-photo="[12]"/g) || []).length, 2, route);
   const gallery = page.match(/<div class="gallery machine-pilot-gallery"[\s\S]*?<\/noscript>/)?.[0];

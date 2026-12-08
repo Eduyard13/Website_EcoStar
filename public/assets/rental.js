@@ -173,3 +173,68 @@ estimate.addEventListener('submit', (event) => {
 });
 estimate.hidden = false;
 rental.querySelector('.rental-controls').hidden = false;
+
+
+// Keep catalogue state for a trip to a model and back, scoped to this tab.
+const catalogueStateKey = 'ecostar-catalogue-return-v1:' + location.pathname;
+function captureCatalogue(machine) {
+  return {
+    slug: machine.dataset.machine,
+    y: window.scrollY,
+    width: window.innerWidth,
+    offset: machine.getBoundingClientRect().top,
+    type: typeButtons.find(button => button.ariaPressed === 'true').dataset.rentalType,
+    task: taskButtons.find(button => button.ariaPressed === 'true').dataset.rentalTask,
+    compare: [...chosen]
+  };
+}
+function saveCatalogue(machine) {
+  const snapshot = captureCatalogue(machine);
+  try { sessionStorage.setItem(catalogueStateKey, JSON.stringify(snapshot)); } catch {}
+  try { history.replaceState({ ...history.state, ecostarCatalogue: snapshot }, ''); } catch {}
+}
+for (const machine of machines) {
+  machine.querySelector('.rental-card-link').addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    saveCatalogue(machine);
+  });
+}
+function readCatalogue() {
+  const url = new URL(location.href);
+  const resume = url.searchParams.get('resume');
+  let snapshot;
+  if (resume) {
+    try { snapshot = JSON.parse(sessionStorage.getItem(catalogueStateKey)); } catch {}
+    if (snapshot?.slug !== resume) snapshot = undefined;
+    url.searchParams.delete('resume');
+    try { history.replaceState({ ...history.state, ecostarCatalogue: snapshot ?? null }, '', url); } catch {}
+  } else if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
+    snapshot = history.state?.ecostarCatalogue;
+  }
+  return snapshot;
+}
+const restoredCatalogue = readCatalogue();
+if (restoredCatalogue && Number.isFinite(restoredCatalogue.y) && restoredCatalogue.y >= 0) {
+  const machine = machines.find(item => item.dataset.machine === restoredCatalogue.slug);
+  const type = typeButtons.find(button => button.dataset.rentalType === restoredCatalogue.type);
+  const task = taskButtons.find(button => button.dataset.rentalTask === restoredCatalogue.task);
+  if (machine && type && task) {
+    press(typeButtons, type);
+    press(taskButtons, task);
+    applyFilters();
+    if (Array.isArray(restoredCatalogue.compare)) {
+      chosen.clear();
+      for (const slug of restoredCatalogue.compare.filter(slug => bySlug.has(slug)).slice(0, 3)) chosen.add(slug);
+      syncComparison();
+    }
+    const restoreScroll = () => {
+      const target = Math.abs(innerWidth - restoredCatalogue.width) > 40 && !machine.hidden && Number.isFinite(restoredCatalogue.offset)
+        ? window.scrollY + machine.getBoundingClientRect().top - restoredCatalogue.offset
+        : restoredCatalogue.y;
+      window.scrollTo({ top: Math.max(0, target), behavior: 'instant' });
+    };
+    // Controls are visible now; photo aspect ratios reserve the image space.
+    // Wait two frames for layout before restoring, including history navigation.
+    requestAnimationFrame(() => requestAnimationFrame(restoreScroll));
+  }
+}
