@@ -62,14 +62,15 @@ for (const [route, html] of pages) if (route !== prefix + 'contacts/') assert(!h
 const contactAside = contactsPage.match(/<aside class="pale contact-box">[\s\S]*?<\/aside>/)?.[0];
 assert(contactAside && contactAside.includes('Бухгалтерия') && !contactAside.includes('<span>Менеджер</span>'));
 assert.match(contactAside, /Центр консультационного сопровождения[\s\S]*?\+7 902 840-55-55[\s\S]*?Бухгалтерия[\s\S]*?\+7 926 994-59-99/);
-assert(contactAside.includes('Московская область, городской округ Чехов, д. Кулаково, Ланская ул., 2'));
+assert(contactAside.includes('Московская область, городской округ Чехов, в районе д. Кулаково'));
 for (const value of ['7720499234','772001001','1207700124026']) assert(contactAside.includes(value));
 assert(!contactAside.includes('Юридический') && !contactsPage.includes('Юридический и фактический адрес:'));
 assert.equal((contactsPage.match(/id="details"/g)||[]).length,1);
 assert(contactsPage.includes('id="request"') && contactsPage.includes('Расскажите о вашей задаче'));
 assert(contactsPage.indexOf('id="request"') < contactsPage.indexOf('class="contacts-map-section"'));
-assert.match(contactsPage, /data-map="https:\/\/yandex\.ru\/map-widget\/v1\/\?mode=search&amp;text=/);
-assert(contactsPage.includes('Загрузить карту'));
+assert.match(contactsPage, /<iframe src="https:\/\/yandex\.ru\/map-widget\/v1\/\?um=constructor%3Ad4f311ddcbf51138b21d504bf95bb723093098992300585f892a4c1a90fddd4a&amp;source=constructor"/);
+assert(!contactsPage.includes('Загрузить карту'));
+assert(contactsPage.includes('pt=37.45054067538385,55.10220228895567'));
 for(const [route, html] of pages) if(route !== prefix + 'contacts/') assert(!html.includes('id="contacts-layout-style"'));
 
 const documentsPage = pages.get(prefix + 'documents/');

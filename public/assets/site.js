@@ -197,19 +197,6 @@ for (const button of document.querySelectorAll('[data-choice]')) {
   });
 }
 
-for (const map of document.querySelectorAll('[data-map]')) {
-  map.querySelector('button').addEventListener('click', () => {
-    const frame = document.createElement('iframe');
-    frame.title = 'Яндекс Карта площадки';
-    frame.src = map.dataset.map;
-    const link = document.createElement('a');
-    link.href = frame.src;
-    link.textContent = 'Открыть карту';
-    map.replaceChildren(frame, link);
-  });
-}
-
-
 // Keep native telephone dialing on smartphones; avoid desktop external protocol handlers.
 const phoneDialog = document.querySelector('#phone-copy-dialog');
 const phoneNumber = document.querySelector('#phone-copy-number');
