@@ -351,6 +351,9 @@ ${body.includes('class="documents-catalog"') ? `<style id="documents-catalog-sty
 .document-meta { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-top: auto; }
 .document-file-label { display: flex; align-items: center; gap: 10px; color: #546651; font: clamp(.78rem,1vw,1.05rem)/1.4 Arial,sans-serif; }
 .document-pdf-icon { width: 28px; height: 36px; flex: 0 0 28px; color: #337640; }
+.document-actions { display: flex; align-items: center; gap: 12px; }
+.document-open { color: #174e34; font: 600 .95rem/1.3 Arial,sans-serif; white-space: nowrap; }
+.document-open:hover { text-decoration: underline; }
 .document-download { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; color: #236331; background: #e8f1e2; }
 .document-download svg { width: 24px; height: 24px; }
 a.document-download:hover { background: #174e34; color: #fff; }

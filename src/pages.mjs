@@ -316,7 +316,7 @@ export function about(c) {
 }
 
 function documentPreview(c, doc) {
-  if (doc.preview) return `<div class="document-preview"><img class="document-original" loading="lazy" src="${c.asset(doc.preview)}" alt="Первая страница: ${escape(doc.title)}"></div>`;
+  if (doc.preview) return `<a class="document-preview" href="${c.asset(doc.file)}" target="_blank" rel="noopener noreferrer" aria-label="Открыть в новой вкладке: ${escape(doc.title)}"><img class="document-original" loading="lazy" src="${c.asset(doc.preview)}" alt="Первая страница: ${escape(doc.title)}"></a>`;
   const line = '<span class="document-mock-line"></span>';
   const companyTable = ['Полное наименование','Сокращённое наименование','ИНН','КПП','ОГРН'].map(label => `<tr><th>${label}</th><td>${line}</td></tr>`).join('');
   const fkkoTable = Array.from({length: 4}, () => `<tr><td>${line}</td><td>${line}</td><td>${line}</td></tr>`).join('');
@@ -336,7 +336,7 @@ export function documentPage(c) {
       ${documentPreview(c, doc)}
       <div class="card-body"><h2>${escape(doc.title)}</h2>
       <div class="document-meta"><span class="document-file-label">${pdfIcon}<span>${doc.file ? 'PDF-документ' + (doc.sizeLabel ? ' · ' + escape(doc.sizeLabel) : '') : 'PDF-документ · ожидается загрузка'}</span></span>
-      ${doc.file ? `<a class="document-download" href="${c.asset(doc.file)}" download aria-label="Скачать: ${escape(doc.title)}">${downloadIcon}</a>` : `<span class="document-download document-download-pending" aria-label="Скачивание пока недоступно" title="Документ ещё не загружен">${downloadIcon}</span>`}</div></div></article>`).join('')}</div></section>
+      ${doc.file ? `<div class="document-actions"><a class="document-open" href="${c.asset(doc.file)}" target="_blank" rel="noopener noreferrer">Открыть ↗</a><a class="document-download" href="${c.asset(doc.file)}" download aria-label="Скачать: ${escape(doc.title)}" title="Скачать">${downloadIcon}</a></div>` : `<span class="document-download document-download-pending" aria-label="Скачивание пока недоступно" title="Документ ещё не загружен">${downloadIcon}</span>`}</div></div></article>`).join('')}</div></section>
   </div>`;
 }
 

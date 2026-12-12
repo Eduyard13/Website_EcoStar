@@ -81,10 +81,13 @@ assert(!documentsPage.includes('Нужна помощь с документам�
 const docCards = [...documentsPage.matchAll(/<article class="card doc-card" id="([^"]+)"[\s\S]*?<\/article>/g)];
 assert.deepEqual(docCards.map(m => m[1]), ['company-card','fkko','waste-license']);
 assert(docCards[0][0].includes('Карточка предприятия'));
-assert(docCards[1][0].includes('Перечень отходов и кодов ФККО'));
-assert(docCards[2][0].includes('Лицензия на сбор, транспортировку, обработку и утилизацию отходов III–IV класса опасности'));
-for (const card of docCards) {
-  if (!card[0].includes(' download ')) assert(card[0].includes('Образец превью') && card[0].includes('ожидается загрузка'));
+assert(docCards[1][0].includes('Прайс-лист и коды ФККО'));
+assert(docCards[2][0].includes('Выписка из реестра лицензий'));
+for (const [index, card] of docCards.entries()) {
+  const file = ['company-card', 'waste-fkko-price', 'license-extract'][index];
+  assert(card[0].includes(`documents/${file}.pdf`) && card[0].includes(`documents/previews/${file}.webp`));
+  assert(card[0].includes('target="_blank"') && card[0].includes(' download '));
+  assert(!card[0].includes('ожидается загрузка') && !card[0].includes('Образец превью'));
 }
 for (const [route, html] of pages) if (route !== prefix + 'documents/') assert(!html.includes('id="documents-catalog-style"'));
 
