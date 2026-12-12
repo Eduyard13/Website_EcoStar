@@ -138,7 +138,7 @@ assert(!pickupDecorRule.includes('linear-gradient(90deg') && !pickupDecorRule.in
 assert(gravelPage.indexOf('class="gravel-fractions"') < gravelPage.indexOf('class="gravel-pickup"'));
 assert.match(gravelPage, /<img class="gravel-pickup-photo" src="[^"]*\/01_camion\.webp"/);
 assert(gravelPage.includes('Собственный полигон') && gravelPage.includes('Самовывоз щебня') && gravelPage.includes('в районе деревни Кулаково'));
-assert.match(gravelPage, /<a class="gravel-pickup-phone" href="tel:\+79269945999"/);
+assert.match(gravelPage, /<a class="gravel-pickup-phone" href="tel:\+79028405555"/);
 assert.match(gravelPage, /<a class="button" href="[^"]*\/contacts\/">Связаться с нами/);
 assert.match(gravelPage, /<section class="gravel-pickup-request" id="request"/);
 assert.equal((gravelPage.match(/id="request"/g)||[]).length,1);
@@ -203,7 +203,7 @@ const wasteRequestInfo = wastePage.match(/<div class="waste-request-info">([\s\S
 assert(wasteRequestInfo, 'Нет утверждённой левой колонки');
 assert.equal((wasteRequestInfo.match(/<article class="waste-request-option">/g)||[]).length,2);
 assert(wasteRequestInfo.includes('Собственный полигон') && wasteRequestInfo.includes('в районе деревни Кулаково'));
-assert.match(wasteRequestInfo, /href="tel:\+79269945999"/);
+assert.match(wasteRequestInfo, /href="tel:\+79028405555"/);
 assert.match(wasteRequestInfo, /<a class="button" href="[^"]*\/contacts\/">Связаться с нами/);
 assert.match(wasteRequestInfo, /<a class="waste-request-docs" href="[^"]*\/documents\/">/);
 assert(!wasteRequestInfo.includes('<img'));
@@ -364,7 +364,7 @@ for (const {slug, kind, model, specs} of equipment) {
   assert(page.includes('Доставка техники на объект оплачивается отдельно.'), route);
   assert(page.includes('Цены указаны ориентировочно.'), route);
   assert.match(page, /<a class="button" href="[^"]*\/contacts\/">Связаться с нами ↗<\/a>/, route);
-  assert.match(page, /class="machine-rent-phone" href="tel:\+79269945999"/, route);
+  assert.match(page, /class="machine-rent-phone" href="tel:\+79028405555"/, route);
   assert.equal((page.match(/id="request"/g) || []).length, 1, route);
   const request = page.match(/id="request"[\s\S]*?<\/form>/)?.[0];
   assert(request?.includes('class="machine-rent-form"') &&
@@ -382,13 +382,14 @@ for (const [route, html] of pages) if (!modelRoutes.has(route)) {
 let checked = 0;
 for (const [route, html] of pages) {
   assert.match(html, /<h1(?:\s|>)/, route);
+  assert(!/telegram|телеграм/i.test(html), 'Telegram must not be visible: ' + route);
   const header = html.match(/<header class="site-header"[\s\S]*?<\/header>/)?.[0];
   assert(header, route);
   assert(!header.includes('Оставить заявку'), route);
-  assert.deepEqual([...header.matchAll(/class="header-phone" href="tel:([^"]+)"/g)].map(m=>m[1]), ['+79269945999','+79028405555'], route);
-  assert(header.includes('+7 926 994-59-99') && header.includes('+7 902 840-55-55'), route);
-  assert.equal((header.match(/class="header-messenger header-messenger-/g)||[]).length,3,route);
-  for (const messenger of ['telegram','whatsapp','max']) assert(header.includes('header-messenger-' + messenger),route);
+  assert.deepEqual([...header.matchAll(/class="header-phone" href="tel:([^"]+)"/g)].map(m=>m[1]), ['+79028405555'], route);
+  assert(!header.includes('+7 926 994-59-99') && header.includes('+7 902 840-55-55'), route);
+  assert.equal((header.match(/class="header-messenger header-messenger-/g)||[]).length,2,route);
+  for (const messenger of ['whatsapp','max']) assert(header.includes('header-messenger-' + messenger),route);
   assert(html.includes('site.css?v=services-home-link-header-contacts-v1-phone-copy-v1'), route);
   assert.match(html, /site\.js\?v=services-home-link(?:-pilot-gallery-1)?-phone-copy-v1/);
   assert.equal((html.match(/id="phone-copy-dialog"/g)||[]).length,1,route);
@@ -427,8 +428,8 @@ for (const [route, html] of pages) {
   assert.equal((html.match(/id="site-footer"/g) || []).length, 1, route);
   assert(!footer.includes('Адреса уточняются'));
   assert.match(footer, /<img src="[^"]*assets\/brand\/footer-logo-emerald\.webp\?v=2"/);
-  assert.equal((footer.match(/class="footer-messenger-pill messenger-/g) || []).length, 3);
-  for (const messenger of ['telegram','whatsapp','max']) assert(footer.includes('messenger-' + messenger));
+  assert.equal((footer.match(/class="footer-messenger-pill messenger-/g) || []).length, 2);
+  for (const messenger of ['whatsapp','max']) assert(footer.includes('messenger-' + messenger));
   for (const contact of ['+7 926 994-59-99','+7 902 840-55-55','info@oooecostar.ru']) assert(footer.includes(contact));
 
   for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {

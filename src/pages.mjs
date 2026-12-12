@@ -145,7 +145,7 @@ export function waste(c) {
             <h3 class="waste-request-heading">Оформить приём или согласовать вывоз</h3>
             <p>Свяжитесь с нами по телефону или оставьте заявку на сайте.</p>
             <div class="waste-request-actions">
-              <a class="waste-request-phone" href="tel:${business.phones[0][2]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 4 5c-1 1-1 3 0 5 2 4 6 8 10 10 2 1 4 1 5 0l2-3-5-3-2 2c-3-1-5-3-6-6l2-2-3-5Z"/></svg>${escape(business.phones[0][1])}</a>
+              <a class="waste-request-phone" href="tel:${business.phones[1][2]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 4 5c-1 1-1 3 0 5 2 4 6 8 10 10 2 1 4 1 5 0l2-3-5-3-2 2c-3-1-5-3-6-6l2-2-3-5Z"/></svg>${escape(business.phones[1][1])}</a>
               ${c.button('contacts/', 'Связаться с нами')}
             </div>
           </div>
@@ -202,7 +202,7 @@ export function gravel(c) {
             <h2>Самовывоз щебня</h2>
             <p>Самовывоз осуществляется по предварительной заявке через сайт или по телефону.</p>
             <div class="gravel-pickup-actions">
-              <a class="gravel-pickup-phone" href="tel:${business.phones[0][2]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 4 5c-1 1-1 3 0 5 2 4 6 8 10 10 2 1 4 1 5 0l2-3-5-3-2 2c-3-1-5-3-6-6l2-2-3-5Z"/></svg>${escape(business.phones[0][1])}</a>
+              <a class="gravel-pickup-phone" href="tel:${business.phones[1][2]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 4 5c-1 1-1 3 0 5 2 4 6 8 10 10 2 1 4 1 5 0l2-3-5-3-2 2c-3-1-5-3-6-6l2-2-3-5Z"/></svg>${escape(business.phones[1][1])}</a>
               ${c.button('contacts/', 'Связаться с нами')}
             </div>
           </div>
@@ -275,7 +275,7 @@ export function model(c, m, rental) {
           </div>
           <p class="machine-rent-note">Стоимость аренды зависит от загруженности техники и продолжительности аренды. Цены указаны ориентировочно. Наличие техники и актуальную стоимость на интересующую дату просим уточнять по телефону.</p>
           <div class="machine-rent-actions">
-            <a class="machine-rent-phone" href="tel:${business.phones[0][2]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 4 5c-1 1-1 3 0 5 2 4 6 8 10 10 2 1 4 1 5 0l2-3-5-3-2 2c-3-1-5-3-6-6l2-2-3-5Z"/></svg><span>${escape(business.phones[0][1])}</span></a>
+            <a class="machine-rent-phone" href="tel:${business.phones[1][2]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 4 5c-1 1-1 3 0 5 2 4 6 8 10 10 2 1 4 1 5 0l2-3-5-3-2 2c-3-1-5-3-6-6l2-2-3-5Z"/></svg><span>${escape(business.phones[1][1])}</span></a>
             ${c.button('contacts/', 'Связаться с нами')}
           </div>
         </div>

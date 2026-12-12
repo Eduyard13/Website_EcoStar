@@ -94,8 +94,8 @@ async function checkCatalogueReturn(page) {
 
 async function checkHeader(page, route) {
   const header = page.locator('.site-header');
-  assert.deepEqual(await header.locator('.header-phone').evaluateAll(links => links.map(a=>a.getAttribute('href'))), ['tel:+79269945999','tel:+79028405555']);
-  assert.equal(await header.locator('.header-messenger:visible').count(),3);
+  assert.deepEqual(await header.locator('.header-phone').evaluateAll(links => links.map(a=>a.getAttribute('href'))), ['tel:+79028405555']);
+  assert.equal(await header.locator('.header-messenger:visible').count(),2);
   assert.equal(await header.getByText('Оставить заявку', {exact:false}).count(),0);
   assert(await header.locator('.header-phone,.header-messenger').evaluateAll(items=>items.every(el=>{
     const r=el.getBoundingClientRect();
@@ -132,7 +132,7 @@ async function checkPhoneCopy(page) {
     assert(await trigger.evaluate(el=>document.activeElement===el), 'Phone link must regain focus');
   }
   await open(page, '');
-  await page.locator('.header-phone').nth(1).click();
+  await page.locator('.header-phone').first().click();
   assert.equal(await page.locator('#phone-copy-number').inputValue(), '+7 902 840-55-55');
   await page.locator('#phone-copy-dialog').screenshot({path:output+'/phone-copy-desktop.png'});
   await page.locator('.phone-copy-close').click();
@@ -150,7 +150,7 @@ async function checkPhoneDial(browser) {
         event.preventDefault();
       }, {once:true});
       link.click();
-      return allowed && link.getAttribute('href') === 'tel:+79269945999' && !document.querySelector('#phone-copy-dialog').open;
+      return allowed && link.getAttribute('href') === 'tel:+79028405555' && !document.querySelector('#phone-copy-dialog').open;
     });
     assert(native, 'Smartphones must retain native tel navigation');
   } finally { await page.context().close(); }
