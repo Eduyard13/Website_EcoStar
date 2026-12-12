@@ -54,8 +54,8 @@ export function components(base, active) {
   const headerPhoneIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6.6 2.8c.7-.3 1.4 0 1.8.6l2.4 4c.4.7.3 1.4-.3 2l-1.6 1.5a15.7 15.7 0 0 0 4.2 4.2l1.5-1.6c.6-.6 1.3-.7 2-.3l4 2.4c.6.4.9 1.1.6 1.8l-1.1 3c-.3.8-1 1.2-1.8 1.1C9.7 20.9 3.1 14.3 2.5 5.7c-.1-.8.3-1.5 1.1-1.8z"/></svg>';
   const headerPhones = business.phones.slice(1, 2).map(([, number, tel]) => `<a class="header-phone" href="tel:${escape(tel)}"><span class="header-phone-icon">${headerPhoneIcon}</span><span>${escape(number)}</span></a>`).join('');
   const headerMessengerIcons = [
-    ['whatsapp', 'WhatsApp', '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M5.2 23.7 3.5 29l5.5-1.6a13 13 0 1 0-3.8-3.7Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.5 8.5c-.7-.5-2.1-.2-2.8 1.2-1.7 3.6 1.5 8.3 5.3 10.8 3.1 2.1 6.3 2.6 7.8.9.7-.8.9-2.3.4-2.6l-3.9-2c-.5-.2-.9-.1-1.2.4l-1 1.2c-2.4-1.1-4-2.6-5-4.9l1.2-1.1c.4-.4.5-.8.3-1.2z" fill="currentColor"/></svg>'],
-    ['max', 'MAX', '<svg viewBox="0 0 32 38" aria-hidden="true"><path d="M16 3C8.6 3 3 8.6 3 15.8c0 3.2 1.2 5.9 1.7 9.1.2 1.1 1 1.4 2 .9l4.3-1.6a13 13 0 1 0 5-21.2Zm0 5.2a7.7 7.7 0 1 1-3.1 14.7l-3.2 1 .5-3.4a7.7 7.7 0 0 1 5.8-12.3Z" fill="currentColor" fill-rule="evenodd"/><text x="16" y="35" text-anchor="middle" fill="currentColor" font-family="Arial,sans-serif" font-size="9.5" font-weight="700">Max</text></svg>'],
+    ['whatsapp', 'WhatsApp', `<img src="${asset('brand/messengers/whatsapp.svg')}" alt="" aria-hidden="true">`],
+    ['max', 'MAX', `<img src="${asset('brand/messengers/max.svg')}" alt="" aria-hidden="true">`],
   ];
   const headerMessengers = headerMessengerIcons.map(([key, name, icon]) => {
     const url = business.messengers?.[key];
@@ -69,14 +69,11 @@ export function components(base, active) {
   </div></header>`;
   const footerIcon = (shape) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${shape}"/></svg>`;
   const phoneIcon = footerIcon('M7 3 4 5c-1 1-1 3 0 5 2 4 6 8 10 10 2 1 4 1 5 0l2-3-5-3-2 2c-3-1-5-3-6-6l2-2-3-5Z');
-  const footerContacts = business.phones.map(([label, number, tel]) => `<li><a href="tel:${tel}">${phoneIcon}<span><span class="footer-contact-role">${label}</span>${number}</span></a></li>`).join('');
-  const messengers = [
-    ['whatsapp', 'WhatsApp', '<path d="M4 20l1-4a8 8 0 1 1 4 3l-5 1Z"/><path d="M9 8c0 3 3 6 6 6l1-2-2-1-1 1-2-2 1-1-1-2Z"/>'],
-    ['max', 'MAX', '<path d="M12 2.5a9.5 9.5 0 0 0-9.5 9.7c0 3.2 1.4 6 1.5 8.6.1.7.7.9 1.3.6l3.3-1.2a9.5 9.5 0 1 0 3.4-17.7Z" fill="currentColor" stroke="none"/><path d="M12 6.6a5.4 5.4 0 0 0-5.3 5.5c0 1.7.6 3.1.8 4.7l2.4-.8a5.5 5.5 0 1 0 2.1-9.4Z" fill="#192b4d" stroke="none"/>'],
-  ];
-  const messengerPills = messengers.map(([key, name, shape]) => {
+  const footerContacts = [business.phones[1], ['Бухгалтерия', ...business.phones[0].slice(1)]].map(([label, number, tel]) => `<li><a href="tel:${tel}">${phoneIcon}<span><span class="footer-contact-role">${label}</span>${number}</span></a></li>`).join('');
+  const messengers = [['whatsapp', 'WhatsApp'], ['max', 'MAX']];
+  const messengerPills = messengers.map(([key, name]) => {
     const url = business.messengers?.[key];
-    const icon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape}</svg>`;
+    const icon = `<img src="${asset('brand/messengers/' + key + '.svg')}" alt="" aria-hidden="true">`;
     const content = `${icon}<span>${name}</span>`;
     const cls = `footer-messenger-pill messenger-${key}`;
     return `<li>${url ? `<a class="${cls}" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${content}</a>` : `<span class="${cls}" role="link" aria-disabled="true" aria-label="${name} — ссылка пока не подключена">${content}</span>`}</li>`;
@@ -135,7 +132,7 @@ export function components(base, active) {
 <link rel="icon" href="${asset('brand/favicon.ico')}" sizes="16x16 32x32">
 <link rel="icon" href="${asset('brand/favicon-48.png')}" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="${asset('brand/apple-touch-icon.png')}">
-<link rel="stylesheet" href="${asset('site.css')}?v=services-home-link-header-contacts-v1-phone-copy-v1"><script src="${asset('site.js')}?v=services-home-link${body.includes('class="machine-pilot"') ? '-pilot-gallery-1' : ''}-phone-copy-v1" defer></script>
+<link rel="stylesheet" href="${asset('site.css')}?v=services-home-link-header-contacts-v2-phone-copy-v1"><script src="${asset('site.js')}?v=services-home-link${body.includes('class="machine-pilot"') ? '-pilot-gallery-1' : ''}-phone-copy-v1" defer></script>
 ${body.includes('class="trust-v2"') ? `<style id="home-trust-style">${homeTrustCss}</style>` : ''}
 ${body.includes('class="machine-pilot"') ? `<style id="machine-pilot-style">
 /* Approved pilot detail: gallery + applications and specifications share the same grid row. */

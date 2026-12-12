@@ -365,15 +365,14 @@ input[type="checkbox"] { accent-color: var(--green); margin-top: .25em; }
 .footer-column svg { width: 21px; height: 21px; flex: 0 0 21px; }
 .footer-contacts svg { color: var(--footer-lime); }
 .footer-contact-role {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  display: block;
+  color: #c1e3cc;
+  font-size: .68em;
+  line-height: 1.25;
+  margin-bottom: 2px;
+  overflow-wrap: anywhere;
 }
+
 .footer-messenger-note { margin: 6px 0 0; color: #c1d9c7; font-size: .75rem; }
 .legal {
   display: flex;
@@ -561,3 +560,11 @@ dialog::backdrop { background: #071d14a3; }
 .phone-copy-footer a { color:#174e34; font-size:1rem; text-decoration:none; }
 .phone-copy-footer a:hover { text-decoration:underline; }
 .phone-copy-dialog :is(button,input,a):focus-visible { outline:2px solid #80b369; outline-offset:3px; }
+
+/* Official messenger marks in header and footer. */
+.site-header .header-messenger { background: transparent; box-shadow: none; }
+.site-header .header-messenger-whatsapp, .site-header .header-messenger-max { background: transparent; box-shadow: none; }
+.site-header .header-messenger img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.footer-emerald .footer-messenger-pill img { display: block; width: 1.6em; height: 1.6em; flex: 0 0 1.6em; object-fit: contain; }
+.footer-emerald .footer-contacts a { align-items: flex-start; }
+.footer-emerald .footer-contacts svg { margin-top: .2em; }
