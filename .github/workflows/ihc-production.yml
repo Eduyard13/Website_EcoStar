@@ -1,0 +1,65 @@
+name: IHC production package
+
+on:
+  push:
+    branches:
+      - release/ihc-production
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Adapt build and checks to the domain root
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          build = Path('src/build.mjs')
+          s = build.read_text()
+          assert "components('/Website_EcoStar/', null)" in s
+          build.write_text(s.replace("components('/Website_EcoStar/', null)", "components('/', null)"))
+          check = Path('src/check.mjs')
+          s = check.read_text()
+          assert "'/Website_EcoStar/'" in s
+          s = s.replace("'/Website_EcoStar/'", "'/'").replace(r"\/Website_EcoStar\/", r"\/")
+          check.write_text(s)
+          PY
+      - name: Build and verify all root-domain pages
+        run: |
+          node src/build.mjs
+          node src/check.mjs
+      - name: Package website for IHC
+        run: |
+          printf 'DirectoryIndex index.html\nErrorDocument 404 /404.html\nOptions -Indexes\n' > dist/.htaccess
+          rm -f dist/.nojekyll
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, ZIP_DEFLATED
+          root = Path('dist')
+          assert (root / 'index.html').is_file()
+          assert (root / '404.html').is_file()
+          assert len(list((root / 'assets/documents').glob('*.pdf'))) == 3
+          for p in root.rglob('*.html'):
+              assert '/Website_EcoStar/' not in p.read_text(), str(p)
+          output = Path('EcoStar_IHC_Production.zip')
+          with ZipFile(output, 'w', ZIP_DEFLATED) as z:
+              for p in sorted(root.rglob('*')):
+                  if p.is_file():
+                      z.write(p, p.relative_to(root))
+          with ZipFile(output) as z:
+              assert z.testzip() is None
+              assert {'index.html','404.html','.htaccess'} <= set(z.namelist())
+              print(f'{len(z.namelist())} files; {output.stat().st_size} bytes')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EcoStar-IHC-Production
+          path: EcoStar_IHC_Production.zip
+          retention-days: 30
