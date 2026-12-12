@@ -71,6 +71,7 @@ assert(contactsPage.indexOf('id="request"') < contactsPage.indexOf('class="conta
 assert.match(contactsPage, /<iframe src="https:\/\/yandex\.ru\/map-widget\/v1\/\?um=constructor%3Ad4f311ddcbf51138b21d504bf95bb723093098992300585f892a4c1a90fddd4a&amp;source=constructor"/);
 assert(!contactsPage.includes('Загрузить карту'));
 assert(contactsPage.includes('pt=37.45054067538385,55.10220228895567'));
+assert(contactsPage.includes('href="https://yandex.ru/maps/?rtext=~55.10220228895567,37.45054067538385&amp;rtt=auto" target="_blank" rel="noopener noreferrer">Построить маршрут ↗</a>'));
 for(const [route, html] of pages) if(route !== prefix + 'contacts/') assert(!html.includes('id="contacts-layout-style"'));
 
 const documentsPage = pages.get(prefix + 'documents/');
@@ -395,6 +396,7 @@ for (const [route, html] of pages) {
   assert.equal((header.match(/class="header-messenger header-messenger-/g)||[]).length,2,route);
   for (const messenger of ['whatsapp','max']) assert(header.includes('header-messenger-' + messenger),route);
   assert.match(header, /class="header-messenger header-messenger-whatsapp" href="https:\/\/wa\.me\/79028405555"/);
+  assert(header.includes('class="header-messenger header-messenger-max" href="https://max.ru/u/f9LHodD0cOKnU4AIK_x-NP142bc9HHT0ur8n4B7KerdNt_AX0rLaYvGfL8Y"'), route);
   assert(html.includes('site.css?v=services-home-link-header-contacts-v2-phone-copy-v1'), route);
   assert.match(html, /site\.js\?v=services-home-link(?:-pilot-gallery-1)?-phone-copy-v1/);
   assert.equal((html.match(/id="phone-copy-dialog"/g)||[]).length,1,route);
@@ -436,6 +438,7 @@ for (const [route, html] of pages) {
   assert.equal((footer.match(/class="footer-messenger-pill messenger-/g) || []).length, 2);
   for (const messenger of ['whatsapp','max']) assert(footer.includes('messenger-' + messenger));
   assert.match(footer, /class="footer-messenger-pill messenger-whatsapp" href="https:\/\/wa\.me\/79028405555"/);
+  assert(footer.includes('class="footer-messenger-pill messenger-max" href="https://max.ru/u/f9LHodD0cOKnU4AIK_x-NP142bc9HHT0ur8n4B7KerdNt_AX0rLaYvGfL8Y"'), route);
   for (const contact of ['+7 926 994-59-99','+7 902 840-55-55','info@oooecostar.ru']) assert(footer.includes(contact));
   assert(footer.indexOf('+7 902 840-55-55') < footer.indexOf('+7 926 994-59-99'));
   assert(footer.includes('Центр консультационного сопровождения') && footer.includes('Бухгалтерия'));

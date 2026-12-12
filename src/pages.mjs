@@ -344,6 +344,7 @@ export function contactsPage(c) {
   const fields = select('topic', 'Направление', ['Общий вопрос', ...services.map((service) => service[1])]);
   const address = 'Московская область, городской округ Чехов, в районе д. Кулаково';
   const mapUrl = 'https://yandex.ru/maps/?pt=37.45054067538385,55.10220228895567&z=16&l=map';
+  const routeUrl = 'https://yandex.ru/maps/?rtext=~55.10220228895567,37.45054067538385&rtt=auto';
   const widgetUrl = business.map;
   const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
   return `<section class="contacts-hero" aria-labelledby="contacts-hero-heading">
@@ -359,7 +360,7 @@ export function contactsPage(c) {
       <section class="pale" id="request"><h2>Расскажите о вашей задаче</h2>${c.form({fields})}</section>
     </div>`) +
     `<section class="contacts-map-section" aria-labelledby="contacts-map-heading">
-      <div class="contacts-map-header"><div><h2 id="contacts-map-heading">Как нас найти</h2><p>${pin}<span>${escape(address)}</span></p></div><a class="button" href="${escape(mapUrl)}" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах ↗</a></div>
+      <div class="contacts-map-header"><div><h2 id="contacts-map-heading">Как нас найти</h2><p>${pin}<span>${escape(address)}</span></p></div><a class="button" href="${escape(routeUrl)}" target="_blank" rel="noopener noreferrer">Построить маршрут ↗</a></div>
       <div class="map-placeholder contacts-map"><iframe src="${escape(widgetUrl)}" title="Яндекс Карта объекта приёма отходов" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe><noscript><a href="${escape(mapUrl)}">Открыть карту площадки</a></noscript></div>
     </section>`;
 }

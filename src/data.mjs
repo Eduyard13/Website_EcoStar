@@ -11,7 +11,7 @@ export const business = {
   map: 'https://yandex.ru/map-widget/v1/?um=constructor%3Ad4f311ddcbf51138b21d504bf95bb723093098992300585f892a4c1a90fddd4a&source=constructor',
   mapVerified: false,
   // Set only confirmed public messenger links.
-  messengers: { whatsapp: 'https://wa.me/79028405555', max: null },
+  messengers: { whatsapp: 'https://wa.me/79028405555', max: 'https://max.ru/u/f9LHodD0cOKnU4AIK_x-NP142bc9HHT0ur8n4B7KerdNt_AX0rLaYvGfL8Y' },
 };
 
 export const menu = [
