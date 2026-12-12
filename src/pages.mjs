@@ -353,7 +353,7 @@ export function contactsPage(c) {
   </section>` +
     wrap(`<div class="grid contact-grid section contacts-layout">
       <aside class="pale contact-box">
-        ${c.contacts.replace('<span>Менеджер</span>', '<span>Бухгалтерия</span>')}
+        ${c.contacts}
         <div class="contact-item contacts-address"><span>Собственный полигон</span><a href="${escape(mapUrl)}" target="_blank" rel="noopener noreferrer">${pin}<span>${escape(address)}</span></a></div>
         <div class="contacts-details" id="details"><h3>Реквизиты</h3><strong>ООО «ЭКОСТАР»</strong><dl><div><dt>ИНН</dt><dd>7720499234</dd></div><div><dt>КПП</dt><dd>772001001</dd></div><div><dt>ОГРН</dt><dd>1207700124026</dd></div></dl></div>
       </aside>

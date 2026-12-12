@@ -61,6 +61,7 @@ for (const [route, html] of pages) if (route !== prefix + 'contacts/') assert(!h
 
 const contactAside = contactsPage.match(/<aside class="pale contact-box">[\s\S]*?<\/aside>/)?.[0];
 assert(contactAside && contactAside.includes('Бухгалтерия') && !contactAside.includes('<span>Менеджер</span>'));
+assert.match(contactAside, /Центр консультационного сопровождения[\s\S]*?\+7 902 840-55-55[\s\S]*?Бухгалтерия[\s\S]*?\+7 926 994-59-99/);
 assert(contactAside.includes('Московская область, городской округ Чехов, д. Кулаково, Ланская ул., 2'));
 for (const value of ['7720499234','772001001','1207700124026']) assert(contactAside.includes(value));
 assert(!contactAside.includes('Юридический') && !contactsPage.includes('Юридический и фактический адрес:'));
@@ -382,6 +383,8 @@ for (const [route, html] of pages) if (!modelRoutes.has(route)) {
 let checked = 0;
 for (const [route, html] of pages) {
   assert.match(html, /<h1(?:\s|>)/, route);
+  const widgetContacts = html.match(/<div class="widget-contacts">([\s\S]*?)<\/div>\s*<form class="request-form"/)?.[1];
+  assert(widgetContacts && /Центр консультационного сопровождения[\s\S]*?\+7 902 840-55-55[\s\S]*?Бухгалтерия[\s\S]*?\+7 926 994-59-99/.test(widgetContacts), 'Порядок контактов в форме: ' + route);
   assert(!/telegram|телеграм/i.test(html), 'Telegram must not be visible: ' + route);
   const header = html.match(/<header class="site-header"[\s\S]*?<\/header>/)?.[0];
   assert(header, route);

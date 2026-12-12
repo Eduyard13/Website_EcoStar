@@ -19,7 +19,8 @@ export function components(base, active) {
   const nav = menu.map(([route, label]) => `<a href="${path(route)}" ${route === active ? 'aria-current="page"' : ''}>${label}</a>`).join('');
   const phone = ([label, number, tel]) => `<div class="contact-item"><span>${label}</span><a href="tel:${tel}">${number}</a></div>`;
   const email = `<a href="mailto:${business.email}">${business.email}</a>`;
-  const contacts = business.phones.map(phone).join('') + `<div class="contact-item"><span>Электронная почта</span>${email}</div>`;
+  const orderedContacts = [business.phones[1], ['Бухгалтерия', ...business.phones[0].slice(1)]];
+  const contacts = orderedContacts.map(phone).join('') + `<div class="contact-item"><span>Электронная почта</span>${email}</div>`;
   const policies = link('privacy/', 'Политика обработки персональных данных') + link('consent/', 'Согласие на обработку персональных данных');
   const form = ({ fields = '', compact = false, messageLabel = 'Ваш вопрос' } = {}) => `<form class="request-form" method="post" data-email="${business.email}" data-endpoint="${escape(business.requestEndpoint || '')}" data-message-label="${escape(messageLabel)}">
     <div class="fields">
@@ -69,7 +70,7 @@ export function components(base, active) {
   </div></header>`;
   const footerIcon = (shape) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${shape}"/></svg>`;
   const phoneIcon = footerIcon('M7 3 4 5c-1 1-1 3 0 5 2 4 6 8 10 10 2 1 4 1 5 0l2-3-5-3-2 2c-3-1-5-3-6-6l2-2-3-5Z');
-  const footerContacts = [business.phones[1], ['Бухгалтерия', ...business.phones[0].slice(1)]].map(([label, number, tel]) => `<li><a href="tel:${tel}">${phoneIcon}<span><span class="footer-contact-role">${label}</span>${number}</span></a></li>`).join('');
+  const footerContacts = orderedContacts.map(([label, number, tel]) => `<li><a href="tel:${tel}">${phoneIcon}<span><span class="footer-contact-role">${label}</span>${number}</span></a></li>`).join('');
   const messengers = [['whatsapp', 'WhatsApp'], ['max', 'MAX']];
   const messengerPills = messengers.map(([key, name]) => {
     const url = business.messengers?.[key];
