@@ -390,6 +390,7 @@ for (const [route, html] of pages) {
   assert(!header.includes('+7 926 994-59-99') && header.includes('+7 902 840-55-55'), route);
   assert.equal((header.match(/class="header-messenger header-messenger-/g)||[]).length,2,route);
   for (const messenger of ['whatsapp','max']) assert(header.includes('header-messenger-' + messenger),route);
+  assert.match(header, /class="header-messenger header-messenger-whatsapp" href="https:\/\/wa\.me\/79028405555"/);
   assert(html.includes('site.css?v=services-home-link-header-contacts-v2-phone-copy-v1'), route);
   assert.match(html, /site\.js\?v=services-home-link(?:-pilot-gallery-1)?-phone-copy-v1/);
   assert.equal((html.match(/id="phone-copy-dialog"/g)||[]).length,1,route);
@@ -430,6 +431,7 @@ for (const [route, html] of pages) {
   assert.match(footer, /<img src="[^"]*assets\/brand\/footer-logo-emerald\.webp\?v=2"/);
   assert.equal((footer.match(/class="footer-messenger-pill messenger-/g) || []).length, 2);
   for (const messenger of ['whatsapp','max']) assert(footer.includes('messenger-' + messenger));
+  assert.match(footer, /class="footer-messenger-pill messenger-whatsapp" href="https:\/\/wa\.me\/79028405555"/);
   for (const contact of ['+7 926 994-59-99','+7 902 840-55-55','info@oooecostar.ru']) assert(footer.includes(contact));
   assert(footer.indexOf('+7 902 840-55-55') < footer.indexOf('+7 926 994-59-99'));
   assert(footer.includes('Центр консультационного сопровождения') && footer.includes('Бухгалтерия'));
