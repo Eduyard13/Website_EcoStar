@@ -95,7 +95,7 @@ export function components(base, active) {
         <section class="footer-column"><h2>Связь</h2><ul class="footer-messengers">${messengerPills}</ul></section>
       </div>
     </div></div>
-    <div class="wrap legal"><span>© ЭКОСТАР</span>${policies}${link('contacts/#details', 'Реквизиты')}${link('cookies/', 'Политика cookies')}<button class="text-button cookie-open" type="button" hidden>Настройки cookies</button></div>
+    <div class="wrap legal"><span>© ООО «ЭКОСТАР», 2026</span>${policies}${link('contacts/#details', 'Реквизиты')}${link('cookies/', 'Политика cookies')}<button class="text-button cookie-open" type="button" hidden>Настройки cookies</button></div>
   </footer>`;
   const overlays = `<aside class="cookie-banner" aria-label="Выбор cookies" hidden>
       <p><strong>Настройки cookies</strong><br>Сохраняем ваш выбор в браузере. ${link('cookies/', 'Подробнее о cookies')}</p>
